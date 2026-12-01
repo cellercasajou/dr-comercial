@@ -2205,12 +2205,8 @@ function renderDetailModal() {
               </a>
             `}
 
-            <!-- Botó WhatsApp ràpid si hi ha telèfon -->
+            <!-- Botó trucar si hi ha telèfon -->
             ${phoneNum ? `
-              <a href="https://wa.me/${phoneNum.replace(/[^0-9]/g, '')}" target="_blank" 
-                 class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-2xs transition-all active:scale-95">
-                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-              </a>
               <a href="tel:${phoneNum}" 
                  class="px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-2xs transition-all active:scale-95">
                 <i data-lucide="phone" class="w-3.5 h-3.5"></i> Trucar
@@ -2364,7 +2360,7 @@ function renderDetailModal() {
             <input id="new-contact-name" placeholder="Nom complet *" class="p-2.5 rounded-xl border border-stone-300 bg-white" required>
             <input id="new-contact-role" placeholder="Càrrec (ex: Director de Compres, Sommelier)" class="p-2.5 rounded-xl border border-stone-300 bg-white">
             <input id="new-contact-email" placeholder="Correu electrònic" class="p-2.5 rounded-xl border border-stone-300 bg-white">
-            <input id="new-contact-mobile" placeholder="Mòbil / WhatsApp" class="p-2.5 rounded-xl border border-stone-300 bg-white">
+            <input id="new-contact-mobile" placeholder="Telèfon / Mòbil" class="p-2.5 rounded-xl border border-stone-300 bg-white">
           </div>
           <div class="flex justify-end gap-2 mt-3">
             <button onclick="document.getElementById('add-contact-form').classList.add('hidden')" class="px-3.5 py-1.5 bg-stone-200 text-stone-700 rounded-xl text-xs font-semibold">Cancel·lar</button>
@@ -2391,9 +2387,6 @@ function renderDetailModal() {
                 
                 <div class="flex items-center gap-2 shrink-0">
                   ${p ? `
-                    <a href="https://wa.me/${p.replace(/[^0-9]/g, '')}" target="_blank" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-2xs transition-colors">
-                      <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
-                    </a>
                     <a href="tel:${p}" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-2xs transition-colors">
                       <i data-lucide="phone" class="w-3.5 h-3.5"></i> Trucar
                     </a>
