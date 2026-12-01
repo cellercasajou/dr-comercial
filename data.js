@@ -4132,51 +4132,6 @@ window.INITIAL_DISTRIBUTORS = [
     "geo_precision": "city"
   },
   {
-    "id": "dist-105",
-    "name": "Montardit S.A.",
-    "legal_name": "Montardit S.A.",
-    "country": "Espanya",
-    "city": "Barcelona",
-    "address": "Londres, 69",
-    "website": "",
-    "instagram": "",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Distribuïdor",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Clàssics de prestigi, escumosos de gran reserva per a HORECA",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Mitjana",
-    "specialty_tags": [
-      "Importació & Distribució"
-    ],
-    "notes": "Més de 40 anys de distribució consolidada a Barcelona.",
-    "contacts": [
-      {
-        "id": "c-dist-105-1",
-        "name": "Contacte Principal",
-        "role": "Comercial / Compres",
-        "email": "",
-        "phone": "934196740",
-        "mobile": "934196740",
-        "is_primary": true
-      }
-    ],
-    "interactions": [],
-    "documents": [],
-    "province": "Barcelona Ciutat",
-    "region": "Catalunya",
-    "lat": 41.38258,
-    "lng": 2.17707,
-    "geo_precision": "city"
-  },
-  {
     "id": "dist-106",
     "name": "Batonnage Wine",
     "legal_name": "Batonnage Wine",
@@ -4412,41 +4367,6 @@ window.INITIAL_DISTRIBUTORS = [
       "Distribuïdor Provincial"
     ],
     "notes": "Pioners del vi natural a Barcelona, distribució per a bistrós i wine bars.",
-    "contacts": [],
-    "interactions": [],
-    "documents": [],
-    "province": "Barcelona Ciutat",
-    "region": "Catalunya",
-    "lat": 41.38258,
-    "lng": 2.17707,
-    "geo_precision": "city"
-  },
-  {
-    "id": "dist-113",
-    "name": "Barcelona Vinos",
-    "legal_name": "Barcelona Vinos",
-    "country": "Espanya",
-    "city": "Barcelona",
-    "address": "",
-    "website": "",
-    "instagram": "https://www.instagram.com/vinosbarcelonacom/",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Distribuïdor",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Barcelona Ciutat.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Mitjana",
-    "specialty_tags": [
-      "Distribuïdor Provincial"
-    ],
-    "notes": "Perfil comercial verificat. Treballa amb cartes de vi d'alta qualitat a Barcelona Ciutat.",
     "contacts": [],
     "interactions": [],
     "documents": [],
@@ -4922,41 +4842,6 @@ window.INITIAL_DISTRIBUTORS = [
     "geo_precision": "city"
   },
   {
-    "id": "dist-128",
-    "name": "Batussa",
-    "legal_name": "Batussa",
-    "country": "Espanya",
-    "city": "Barcelona",
-    "address": "",
-    "website": "",
-    "instagram": "https://www.instagram.com/batussavins/",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Distribuïdor",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Barcelona Ciutat.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Mitjana",
-    "specialty_tags": [
-      "Distribuïdor Provincial"
-    ],
-    "notes": "Perfil comercial verificat. Treballa amb cartes de vi d'alta qualitat a Barcelona Ciutat.",
-    "contacts": [],
-    "interactions": [],
-    "documents": [],
-    "province": "Barcelona Ciutat",
-    "region": "Catalunya",
-    "lat": 41.38258,
-    "lng": 2.17707,
-    "geo_precision": "city"
-  },
-  {
     "id": "dist-129",
     "name": "Celler Vallès",
     "legal_name": "Celler Vallès",
@@ -5011,7 +4896,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Màxim - Especialista absolut en Corpinnat i Mètode Tradicional",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Recaredo, Gramona, Corpinnat",
+    "related_wineries": "Celler Casajou, Recaredo, Gramona, Llopart, Nadal, Sabaté i Coca, Torelló, Huguet de Can Feixes, Pardas, Júlia Bernet, Rovellats, Bollinger",
     "priority": "Mitjana",
     "specialty_tags": [
       "Xarxa Casajou",
@@ -5053,7 +4938,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Penedès.",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, Can Descregut, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Gramona, Nadal, Parés Baltà, Bertha, Oriol Rossell, Finca Viladellops, Mas Candí, Avgvstvs Forvm, U MES U (1+1=3), Billecart-Salmon, Bruno Paillard, Champagne Monmarthe",
     "priority": "Mitjana",
     "specialty_tags": [
       "Penedès Gourmet"
@@ -5088,7 +4973,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Penedès.",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, Pardas, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Recaredo, Llopart, Nadal, Gramona, Torelló, Can Feixes, Loxarel, Acústic, Celler Cairons, Celler Can Pagès",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució Penedès"
@@ -5123,7 +5008,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Tarragona / Reus.",
     "annual_volume": "",
-    "related_wineries": "Torelló, Júlia Bernet, Bufadors, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Bodega Loxarel, Heretat Montrubí, Caves Canals Canals, Mas La Mola, Cellers Alimara, Declara Wine, Casa Rojo, Tomás Postigo, Finca La Emperatriz, Viña Ijalba, Paco & Lola, Champagne Jean Dumangin",
     "priority": "Mitjana",
     "specialty_tags": [
       "Tarragona HORECA"
@@ -5168,7 +5053,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Tarragona / Reus.",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca, Mas Candí, AT Roca, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Mas Bertran, Oriol Artigas, Ferrer Bobet, Terroir al Límit, Vall Llach, Celler de Capçanes, Escoda Sanahuja, L'Olivera, Carlania, Celler 9+, Tuets",
     "priority": "Mitjana",
     "specialty_tags": [
       "Gourmet Tarragona"
@@ -5213,7 +5098,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Tarragona / Reus.",
     "annual_volume": "",
-    "related_wineries": "Huguet de Can Feixes, Can Descregut, Celler Kripta, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Torelló Viticultors, Champagne Jean-Noël Haton, Adernats, Carles Andreu, Joan Colet Rius, Mascaró, Buil & Giné, Celler Sabaté, Celler Masroig, Declara Winery, Mas de l'Abundància, Altavins",
     "priority": "Mitjana",
     "specialty_tags": [
       "Comerç Gourmet"
@@ -5248,7 +5133,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Tarragona / Reus.",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Pardas, Juvé & Camps, vins de terrer i cellers de parcel·la",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribuïdor Provincial"
@@ -5283,7 +5168,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Tarragona / Reus.",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Bufadors, Celler Casajou, vins de terrer i cellers de parcel·la",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribuïdor Provincial"
@@ -5318,7 +5203,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Xarxa de més de 30 botigues especialitzades i distribució HORECA a Girona",
     "annual_volume": "",
-    "related_wineries": "Gramona, Torelló, Nadal, Juvé & Camps",
+    "related_wineries": "Gramona, Llopart, Torelló, AT Roca, Recaredo, Raventós i Blanc, Juvé & Camps, Perelada, Espelt Viticultors, Mas Doix, Álvaro Palacios, Bollinger",
     "priority": "Mitjana",
     "specialty_tags": [
       "Girona / Catalunya",
@@ -5364,7 +5249,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Girona.",
     "annual_volume": "",
-    "related_wineries": "Pardas, Celler Kripta, Recaredo, vins de terrer i cellers de parcel·la",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Vinateria Girona"
@@ -5409,7 +5294,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Girona.",
     "annual_volume": "",
-    "related_wineries": "Bufadors, Juvé & Camps, Llopart, vins de terrer i cellers de parcel·la",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Gourmet Girona"
@@ -5454,7 +5339,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "La major vinoteca i distribuïdora de Catalunya (més de 12.000 referències)",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Gramona, AT Roca, Torelló, Llopart, Nadal, Dom Pérignon, Krug",
+    "related_wineries": "Recaredo, Gramona, Llopart, Nadal, Mas Candí, Castillo Perelada, Álvaro Palacios, Cellers Scala Dei, Vega Sicilia, Bollinger, Larmandier-Bernier, Benoît Lahaye",
     "priority": "Mitjana",
     "specialty_tags": [
       "Girona / Catalunya",
@@ -5491,7 +5376,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Girona.",
     "annual_volume": "",
-    "related_wineries": "Celler Kripta, Gramona, Torelló, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Mas Candí, Mas Bertran, Heretat Mestres, Cava Guilera, Cellers Parató, Maria Rigol Ordi, Costers del Priorat, Celler Pascona, Terra Remota, Mas Estela, Clandestin, Barons de Rothschild",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribuïdor Provincial"
@@ -5526,7 +5411,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Girona.",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps, Recaredo, Sabaté i Coca, vins de terrer i cellers de parcel·la",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribuïdor Provincial"
@@ -5561,7 +5446,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Girona.",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, Huguet de Can Feixes, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Recaredo, Alta Alella, Clos Figueras, Mas Igneus, Celler Arché Pagès, Celler Mas Pòlit, La Vinyeta, Martí Fabra, Vins de Taller, Pere Guardiola, Mas Geli, El Grifo",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribuïdor Provincial"
@@ -5596,7 +5481,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Girona.",
     "annual_volume": "",
-    "related_wineries": "Gramona, Nadal, Júlia Bernet, vins de terrer i cellers de parcel·la",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribuïdor Provincial"
@@ -5631,7 +5516,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Girona.",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Torelló, Mas Candí, vins de terrer i cellers de parcel·la",
+    "related_wineries": "U Mes U Fan Tres",
     "priority": "Mitjana",
     "specialty_tags": [
       "Cerdanya / Pirineu"
@@ -5666,7 +5551,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Lleida.",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, Can Descregut, vins de terrer i cellers de parcel·la",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Lleida HORECA"
@@ -5711,7 +5596,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Lleida.",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, Pardas, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Agustí Torelló Mata, Alta Alella, Muscàndia, Cava Bertha, Castell d'Encús, Tomàs Cusiné, Castell del Remei, L'Olivera, La Conreria d'Scala Dei, Celler Cal Pla, Coca i Fitó, Bodegas Mustiguillo",
     "priority": "Mitjana",
     "specialty_tags": [
       "Lleida HORECA"
@@ -5756,7 +5641,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Lleida.",
     "annual_volume": "",
-    "related_wineries": "Torelló, Júlia Bernet, Bufadors, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Juvé & Camps, Costers del Sió, Vinya els Vilars, López de Heredia, Ramón Bilbao",
     "priority": "Mitjana",
     "specialty_tags": [
       "Gourmet Lleida"
@@ -5801,7 +5686,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Lleida.",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca, Mas Candí, AT Roca, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Gramona, Vila Corona, Tomàs Cusiné, Carles Andreu, Celler Montsec, Gerida Viticultors, Forns Raventós, Farré Garriga, Cap de Ruc, Lacrima Baccus",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribuïdor Provincial"
@@ -5836,7 +5721,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Osona.",
     "annual_volume": "",
-    "related_wineries": "Huguet de Can Feixes, Can Descregut, Celler Kripta, vins de terrer i cellers de parcel·la",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Catalunya Central"
@@ -5881,7 +5766,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins escumosos mètode tradicional de llarga criança (Corpinnat / Clàssic Penedès), viticultura ecològica i cellers familiars de terrer per a l'alta restauració de Vallès / Baix Llobregat.",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Pardas, Juvé & Camps, vins de terrer i cellers de parcel·la",
+    "related_wineries": "Bodega M.Bosch, Cavas Masachs, Champagne Georges Vesselle, Bodega Arrocal, Bodega Liberalia, Gustave Lorentz, Francis Ford Coppola",
     "priority": "Mitjana",
     "specialty_tags": [
       "Vallès"
@@ -8166,7 +8051,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "E-commerce referent a nivell europeu en vins i escumosos de qualitat",
     "annual_volume": "",
-    "related_wineries": "Gramona, Recaredo, Llopart, Torelló, Celler Casajou",
+    "related_wineries": "Recaredo, Gramona, Llopart, Torelló, Nadal, Sabaté i Coca, Juvé & Camps, Álvaro Palacios, Clos Mogador, Vega Sicilia, Krug, Bollinger",
     "priority": "Mitjana",
     "specialty_tags": [
       "E-commerce Líder",
@@ -17467,52 +17352,6 @@ window.INITIAL_DISTRIBUTORS = [
     "geo_precision": "city"
   },
   {
-    "id": "dist-447",
-    "name": "Disfran, S.L.",
-    "legal_name": "Disfran, S.L.",
-    "country": "Espanya",
-    "city": "Lleida",
-    "province": "Lleida",
-    "region": "Lleida",
-    "address": "",
-    "website": "https://disfran.es",
-    "instagram": "https://www.instagram.com/disfrangourmet/",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Distribuïdor Provincial",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Distribuïdor oficial de Juvé & Camps",
-    "annual_volume": "Mitjà",
-    "related_wineries": "Juvé & Camps",
-    "priority": "Mitjana",
-    "specialty_tags": [
-      "Distribuïdor Provincial",
-      "Corpinnat / Escumosos"
-    ],
-    "notes": "Distribuïdor oficial assignat per Juvé & Camps a la província de Lleida.",
-    "contacts": [
-      {
-        "id": "c-dist-447-1",
-        "name": "Contacte Comercial",
-        "role": "Comercial / Compres",
-        "email": "info@disfran.es",
-        "phone": "",
-        "mobile": "",
-        "is_primary": true
-      }
-    ],
-    "interactions": [],
-    "documents": [],
-    "lat": 41.61476,
-    "lng": 0.62678,
-    "geo_precision": "city"
-  },
-  {
     "id": "dist-448",
     "name": "Islavinos, S.L.",
     "legal_name": "Islavinos, S.L.",
@@ -18312,7 +18151,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "22%",
     "sparkling_focus": "Molt alt - Distribuïdor oficial d'AT Roca a Lleida",
     "annual_volume": "Mitjà-Alt",
-    "related_wineries": "AT Roca",
+    "related_wineries": "AT Roca, Clos Pons, Costers del Priorat, Roger Goulart, Matarromera",
     "priority": "Alta",
     "specialty_tags": [
       "Lleida",

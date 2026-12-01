@@ -1287,8 +1287,8 @@ function formatDistributorLocation(d) {
   }
 }
 
-const DATA_REV = 82;
-const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308'];
+const DATA_REV = 83;
+const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308', 'dist-105', 'dist-113', 'dist-128', 'dist-447'];
 const USER_DELETED_KEY = 'crm_deleted_distributors_v1';
 
 function getUserDeletedIds() {
@@ -1485,6 +1485,14 @@ function sanitizeDistributorsData(list) {
 
     // Rev. 82: carteres reals verificades dels 35 distribuïdors de Barcelona
     if (rev < 82 && ["dist-96", "dist-97", "dist-98", "dist-99", "dist-100", "dist-101", "dist-102", "dist-103", "dist-104", "dist-105", "dist-106", "dist-107", "dist-108", "dist-109", "dist-110", "dist-111", "dist-112", "dist-113", "dist-114", "dist-115", "dist-116", "dist-117", "dist-118", "dist-119", "dist-120", "dist-121", "dist-122", "dist-123", "dist-125", "dist-126", "dist-127", "dist-128", "dist-129", "dist-158", "dist-414"].includes(d.id)) {
+      if (init.related_wineries !== undefined && d.related_wineries !== init.related_wineries) {
+        d.related_wineries = init.related_wineries;
+        changed = true;
+      }
+    }
+
+    // Rev. 83: carteres reals verificades dels 25 distribuïdors de la resta de Catalunya
+    if (rev < 83 && ["dist-130", "dist-131", "dist-132", "dist-133", "dist-134", "dist-135", "dist-136", "dist-137", "dist-138", "dist-139", "dist-140", "dist-141", "dist-142", "dist-143", "dist-144", "dist-145", "dist-146", "dist-147", "dist-148", "dist-149", "dist-150", "dist-151", "dist-152", "dist-206", "dist-465"].includes(d.id)) {
       if (init.related_wineries !== undefined && d.related_wineries !== init.related_wineries) {
         d.related_wineries = init.related_wineries;
         changed = true;
