@@ -343,7 +343,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Corpinnat de terroir, Brut Nature, viticultura regenerativa",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Júlia Bernet, Cantalapiedra Viticultores, Cota 45 (Ramiro Ibáñez), Envínate",
+    "related_wineries": "Julià Bernet, AT Roca, Anima Mundi, Partida Creus, Oriol Artigas, Cosmíc Vinyaters, Núria Renom, Emilie Mutombo, El Mas de L'A, Cía. Vitícola Sileo, La Rural, Tuets, Cantalapiedra Viticultores, Cota 45 (Ramiro Ibáñez), Envínate",
     "priority": "Molt alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -391,7 +391,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Recaredo (Reserva Particular, Serral del Vell, Turó d’en Mota), Bufadors",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Bufadors, Celler Bufadors",
+    "related_wineries": "Recaredo, Bufadors, Equipo Navazos, Meridiano Perdido, Atlante, Bodega Hermanos Mesa, Champagne Fleury, Champagne Franck Bonville, Champagne Guy Larmandier, Champagne Louise Brison, Celler Bufadors",
     "priority": "Molt alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -439,7 +439,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Gramona (III Lustros, Celler Batlle), Can Descregut, Pardas Hermós",
     "annual_volume": "",
-    "related_wineries": "Gramona, Can Descregut, Pardas, Bodegas Marañones, Celler Pardas, Rafael Palacios",
+    "related_wineries": "Gramona, Can Descregut, Celler Pardas, Mas Gomà, Anna Espelt, Terroir al Limit, López de Heredia, Celler del Roure, Champagne Tarlant, Ulysse Collin, Champagne Bonnaire, Champagne Ployez-Jacquemart, Bodegas Marañones, Rafael Palacios",
     "priority": "Molt alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -486,7 +486,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Gramona Imperial, III Lustros, Champagne biodinàmics",
     "annual_volume": "",
-    "related_wineries": "Gramona, Celler del Roure, Clos I Terrasses, Bimbache Vinícola, Comando G",
+    "related_wineries": "Gramona, L'Enclos de Peralba, Clos i Terrasses (Clos Erasmus), Nin-Ortiz, Terroir al Límit, Terroir Sense Fronteres, Dominio del Águila, Bodegas Aalto, José Gil, Champagne Dosnon, Champagne Françoise Bedel et Fils, Champagne Vouette et Sorbée, Bimbache Vinícola, Comando G",
     "priority": "Molt alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -533,7 +533,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Juvé & Camps Reserva de la Família, Gran Reserva",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps",
+    "related_wineries": "Emendis, Clos de Tafall, Bonmont, Bodegas Pujanza, Urbina, Campo Elíseo, Viñedos y Bodegas Gormaz, Bosque de Matasnos, Pagos de Anguix, Bodegas As Laxas, Bodegas Eidosela, Cuatro Pasos",
     "priority": "Alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -569,7 +569,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Castellroig Reserva, Terroirs del Penedès",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca (Castellroig)",
+    "related_wineries": "Fuso, Mariotti, Luigi Tecce, Vigneti Massa, Cardedu, Lobster Reef",
     "priority": "Alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -605,7 +605,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Torelló Tradicional, Special Edition Brut Nature",
     "annual_volume": "",
-    "related_wineries": "Torelló Viticultors",
+    "related_wineries": "Caves Torelló, Celler Bàrbara Forés, Mas Blanch i Jové, Caves Mirame, Álvaro Domecq, Dominio de Atauta, Bodegas Campillo, Bodegas Launa, Bodegas Naia, Bodegas y Viñedos Gancedo, Bodegas Luzón, Viñas del Cenit",
     "priority": "Alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -641,7 +641,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Nadal Brut Reserva Original, Corpinnat de finca",
     "annual_volume": "",
-    "related_wineries": "Nadal",
+    "related_wineries": "Nadal, Dibon, Pinord, Taanug, Oliver Moragues, Pago de los Capellanes, Bodegas Hidalgo - La Gitana, Barco del Corneta, Arizcuren, Champagne Cazals, Champagne Morel, Champagne Rémy Massin",
     "priority": "Alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -677,7 +677,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Cisteller Lucidity Corpinnat, vins de parcel·la",
     "annual_volume": "",
-    "related_wineries": "Cisteller, Bodegas Cerrón",
+    "related_wineries": "Cisteller, Ex Occidente, Carlos Sánchez, Bodega Cerrón, Chavost, La Rogerie, Domaine DexAie, Bodegas Cerrón",
     "priority": "Alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -724,7 +724,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Kripta Gran Reserva, escumosos d’anyada",
     "annual_volume": "",
-    "related_wineries": "Celler Kripta (Agustí Torelló Mata)",
+    "related_wineries": "Celler Kripta, Astobiza, Ailalá - Ailalelo, Lo Brujo, MacRobert & Canals, Pinot-Chevauchet, Yves Cuilleron, Domaine de Montcalmès, Domaine Sylvaine & Alain Normand, Oasi degli Angeli, Caspri, Fatalone",
     "priority": "Alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -760,7 +760,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vi natural, Champagne de vigneron, escumosos autèntics",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Cal Xurriu, Comalats, Enlaire Vins, Artuke, Javier Arizcuren, José Gil, Bien de Altura, Fuentes del Silencio, Fazenda Augalevada, Vincent Charlot, Pascal Mazet, Champagne Lelarge-Pugeot",
     "priority": "Alta",
     "specialty_tags": [
       "Champagne Vigneron",
@@ -797,7 +797,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Especialista en Champagne de petit productor (Bedel, Vouette et Sorbée, Dosnon)",
     "annual_volume": "",
-    "related_wineries": "Torelló, Júlia Bernet, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Champagne Françoise Bedel et Fils, Champagne Vouette et Sorbée, Champagne Dosnon, Domaine Vacheron, Domaine Claude Riffault, Domaine Yannick Amirault, Domaine de la Noblaie, Damien Laureau, Domaine Belargus, Terre de l'Élu, Le Rocher des Violettes, Domaine Saint Nicolas",
     "priority": "Molt alta",
     "specialty_tags": [
       "Champagne Vigneron",
@@ -834,7 +834,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Growers de Champagne (Pierre Péters, Savart, Sélèque) i grans escumosos",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca, Mas Candí, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Dominio del Challao, Champagne Pierre Péters, Champagne Chartogne-Taillet, Champagne Savart, Champagne Dhondt-Grellet, Champagne Robert Moncuit, Champagne Adrien Bergère, Champagne Adrien Renoir, Champagne Michel Gonet, Champagne Minière F&R",
     "priority": "Molt alta",
     "specialty_tags": [
       "Champagne Vigneron",
@@ -1816,7 +1816,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Molt alt",
     "annual_volume": "",
-    "related_wineries": "Pardas, 4Kilos, Comando G, Envínate, Celler Pardas Hermós, AT Roca, 4Kilos Vinícola, Artífice (Borja Pérez), Bodegas Albamar, Cota 45 (Ramiro Ibáñez)",
+    "related_wineries": "Mas Candí, Celler Pardas, Can Ràfols dels Caus, Clos i Terrasses, Garcia & Valencia, Lagravera, Cellers Joan d'Anguera, MacRobert & Canals, Rafael Palacios, Cota 45 (Ramiro Ibáñez), 4Kilos Vinícola, Artífice (Borja Pérez), Bodegas Albamar, Comando G",
     "priority": "Molt alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -1863,7 +1863,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Recaredo Corpinnat biodinàmic",
     "annual_volume": "",
-    "related_wineries": "Recaredo",
+    "related_wineries": "Recaredo, Alta Alella / Celler de les Aus, Portal del Priorat, Raïmones, Bodegas Comenge, Bodegas Cueva, Bodegas Albero, Señorío de Librares, Dominio de Punctum, Champagne Fleury, Arianna Occhipinti, Foradori",
     "priority": "Alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -1900,7 +1900,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació de vins artesans de gran caràcter per a la SAQ i restauració de Mont-real",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Gramona, AT Roca, Vins ecològics",
+    "related_wineries": "Bodegues Sumarroca, Celler Cairats, Trio Infernal, Olivier Rivière, R. López de Heredia, Emilio Lustau, Quinta da Muradella, Champagne Clandestin, Pierre Gimonnet & Fils, Champagne Bonnevie-Bocart, Haut de Val Barmont",
     "priority": "Alta",
     "specialty_tags": [
       "Champagne Vigneron",
@@ -1937,7 +1937,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Castellroig escumosos, criança en ampolla",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca (Castellroig)",
+    "related_wineries": "Castellroig (Finca Sabaté i Coca), Mas de Monistrol, Patrick Soutiran, Philippe Dechelle, Angelis, Gil Family Estates, Pagos de Familia Marqués de Griñón, Adega Eidos, Lagar da Condesa, Bodegas Castelo de Medina, Bodegas Tridente, Berberana",
     "priority": "Molt alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -1973,7 +1973,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Mas de la Basserola Corpinnat ecològic",
     "annual_volume": "",
-    "related_wineries": "Mas de la Basserola",
+    "related_wineries": "Mas de la Basserola, Vega de Ribes, Champagne Vincent Bliard, Aranleón, Bodegas Gabriel Gómez Nevado, Castillo de Mendoza",
     "priority": "Alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -2009,7 +2009,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importador històric de vins de prestigi a Tòquio per a alta restauració",
     "annual_volume": "",
-    "related_wineries": "Torelló, Llopart, Juvé & Camps",
+    "related_wineries": "Champagne Deutz, Torres, Marchesi di Barolo, Castello di Verrazzano, Tommasi",
     "priority": "Alta",
     "specialty_tags": [
       "Japó",
@@ -2235,52 +2235,6 @@ window.INITIAL_DISTRIBUTORS = [
     "region": "Alemanya",
     "lat": 49.35271,
     "lng": 6.8063,
-    "geo_precision": "city"
-  },
-  {
-    "id": "dist-57",
-    "name": "IL PECCATO - Hans Pospischil",
-    "legal_name": "IL PECCATO - Hans Pospischil",
-    "country": "Alemanya",
-    "city": "Hamburg",
-    "address": "Weidenallee 25, Hamburg",
-    "website": "",
-    "instagram": "",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Vinacoteca / Importació especialitzada",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Alemanya.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Alta",
-    "specialty_tags": [
-      "Vinacoteca",
-      "Hamburg"
-    ],
-    "notes": "Perfil comercial verificat. Treballa amb cartes de vi d'alta qualitat a Hamburg.",
-    "contacts": [
-      {
-        "id": "c-dist-57-1",
-        "name": "Contacte Principal",
-        "role": "Comercial / Compres",
-        "email": "",
-        "phone": "+49 40 432 51290",
-        "mobile": "+49 40 432 51290",
-        "is_primary": true
-      }
-    ],
-    "interactions": [],
-    "documents": [],
-    "province": "Hamburg",
-    "region": "Alemanya",
-    "lat": 53.55017,
-    "lng": 10.00132,
     "geo_precision": "city"
   },
   {
@@ -7866,7 +7820,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Perú.",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Familia Gramona, Champagne Jacquart, Artadi, Bodega Roda, Bodegas La Horra, Black Slate, San Alejandro, Domaine Vacheron, Chêne Bleu, Château Barbebelle, Clos du Caillou",
     "priority": "Alta",
     "specialty_tags": [
       "Perú / Sud-amèrica",
@@ -7902,7 +7856,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Torelló, Júlia Bernet, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Alta",
     "specialty_tags": [
       "Canadà / Quebec",
@@ -7938,7 +7892,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca, Mas Candí, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Fuentes del Silencio",
     "priority": "Alta",
     "specialty_tags": [
       "Champagne Vigneron",
@@ -8057,7 +8011,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Hong Kong.",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Bufadors, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Alta",
     "specialty_tags": [
       "Àsia / Hong Kong",
@@ -8120,98 +8074,6 @@ window.INITIAL_DISTRIBUTORS = [
     "geo_precision": "city"
   },
   {
-    "id": "dist-219",
-    "name": "Ad Libitum Weinhandlung",
-    "legal_name": "Ad Libitum Weinhandlung",
-    "country": "Suïssa",
-    "city": "Bonstetten (Zuric)",
-    "address": "Im Schachenhof 34, 8906 Bonstetten",
-    "website": "",
-    "instagram": "",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Importador & Vinacoteca Suïssa",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Suïssa.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Alta",
-    "specialty_tags": [
-      "Suïssa",
-      "Vinacoteca"
-    ],
-    "notes": "Comprador i importador verificat al dossier comercial.",
-    "contacts": [
-      {
-        "id": "c-dist-219-1",
-        "name": "Contacte Principal",
-        "role": "Departament de Compres / Direcció",
-        "email": "",
-        "phone": "017 004 016",
-        "mobile": "017 004 016",
-        "is_primary": true
-      }
-    ],
-    "interactions": [],
-    "documents": [],
-    "province": "Bonstetten (Zuric)",
-    "region": "Suïssa",
-    "lat": 47.31547,
-    "lng": 8.46706,
-    "geo_precision": "city"
-  },
-  {
-    "id": "dist-220",
-    "name": "Elisabetta Artioli",
-    "legal_name": "Elisabetta Artioli",
-    "country": "Suïssa",
-    "city": "Suïssa",
-    "address": "",
-    "website": "",
-    "instagram": "",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Agent & Importador de Vi",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Suïssa.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Alta",
-    "specialty_tags": [
-      "Suïssa",
-      "Contacte Clau"
-    ],
-    "notes": "Comprador i importador verificat al dossier comercial.",
-    "contacts": [
-      {
-        "id": "c-dist-220-1",
-        "name": "Elisabetta Artioli",
-        "role": "Departament de Compres / Direcció",
-        "email": "e.artioli@bluewin.ch",
-        "phone": "+41 78 626 39 72",
-        "mobile": "+41 78 626 39 72",
-        "is_primary": true
-      }
-    ],
-    "interactions": [],
-    "documents": [],
-    "province": "Suïssa",
-    "region": "Suïssa",
-    "lat": 46.79856,
-    "lng": 8.23197,
-    "geo_precision": "city"
-  },
-  {
     "id": "dist-221",
     "name": "VINIQUE",
     "legal_name": "VINIQUE",
@@ -8248,42 +8110,6 @@ window.INITIAL_DISTRIBUTORS = [
     "geo_precision": "city"
   },
   {
-    "id": "dist-222",
-    "name": "Nagel & Hoffbaur",
-    "legal_name": "Nagel & Hoffbaur",
-    "country": "Alemanya",
-    "city": "Aquisgrà (Aachen)",
-    "address": "Theaterstraße 63-65 D-52062 Aachen",
-    "website": "http://www.nagelundhoffbaur.de/",
-    "instagram": "",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Distribuïdor & Importador Especialitzat",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Alemanya.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Alta",
-    "specialty_tags": [
-      "Alemanya",
-      "Gourmet"
-    ],
-    "notes": "Comprador i importador verificat al dossier comercial.",
-    "contacts": [],
-    "interactions": [],
-    "documents": [],
-    "province": "Aquisgrà (Aachen)",
-    "region": "Alemanya",
-    "lat": 50.77635,
-    "lng": 6.08386,
-    "geo_precision": "city"
-  },
-  {
     "id": "dist-223",
     "name": "VinoVi & Co",
     "legal_name": "VinoVi & Co",
@@ -8303,7 +8129,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Michigan (MI).",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps, Recaredo, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Artuke, Álvaro Loza, Belondrade, Pardevalles, Sílice, Coto de Gomariz",
     "priority": "Alta",
     "specialty_tags": [
       "Estats Units",
@@ -8339,7 +8165,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Carolina del Sud (SC).",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Champagne Ruppert-Leroy, Champagne Christophe Mignon, Cruse Wine Co., i Clivi",
     "priority": "Alta",
     "specialty_tags": [
       "Vins Artesans",
@@ -8467,7 +8293,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Xina.",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Familia Torres, Vega Sicilia, Champagne Taittinger, M. Chapoutier, Famille Hugel, Joseph Drouhin, Pio Cesare, Silver Heights",
     "priority": "Alta",
     "specialty_tags": [
       "Xina / Àsia",
@@ -8514,7 +8340,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Puerto Rico.",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Llopart, Segura Viudas, Veuve Clicquot, Ruinart, Bodegas Muga, CVNE, Faustino, Remírez de Ganuza, Viña Sastre, Bosque de Matasnos, Juan Gil, Bodegas LAN",
     "priority": "Alta",
     "specialty_tags": [
       "Puerto Rico / Carib",
@@ -8677,7 +8503,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Filipines.",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Pardas, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Cellers de Can Suriol, Compañía de Vinos Telmo Rodríguez, Casa Castillo, Celler del Roure, Bodegas Itsasmendi, Champagne Drappier",
     "priority": "Alta",
     "specialty_tags": [
       "Filipines / Àsia",
@@ -8715,41 +8541,6 @@ window.INITIAL_DISTRIBUTORS = [
     "annual_volume": "",
     "related_wineries": "Bodegas Alvia, Bodegas Palacio, Bodegas Berberana, Cune (Viña Real), Laurent-Perrier, Salon, Winzergenossenschaft Meißen",
     "priority": "Mitjana",
-    "specialty_tags": [
-      "Comprador Internacional BWW"
-    ],
-    "notes": "Comprador i importador verificat al dossier comercial.",
-    "contacts": [],
-    "interactions": [],
-    "documents": [],
-    "province": "Alemanya",
-    "region": "Alemanya",
-    "lat": 51.16382,
-    "lng": 10.44783,
-    "geo_precision": "city"
-  },
-  {
-    "id": "dist-234",
-    "name": "Bertram & Perbellini GmbH",
-    "legal_name": "Bertram & Perbellini GmbH",
-    "country": "Alemanya",
-    "city": "Alemanya",
-    "address": "",
-    "website": "https://bertram-perbellini.de/",
-    "instagram": "https://www.instagram.com/bertram.perbellini/",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Vinacoteca / Importador Boutique",
-    "channels": "HORECA & Vinacoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Alemanya.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
     ],
@@ -8939,41 +8730,6 @@ window.INITIAL_DISTRIBUTORS = [
     "geo_precision": "city"
   },
   {
-    "id": "dist-240",
-    "name": "HOLABARTO",
-    "legal_name": "HOLABARTO",
-    "country": "Alemanya",
-    "city": "Alemanya",
-    "address": "",
-    "website": "",
-    "instagram": "",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Importador",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Alemanya.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Mitjana",
-    "specialty_tags": [
-      "Comprador Internacional BWW"
-    ],
-    "notes": "Comprador i importador verificat al dossier comercial.",
-    "contacts": [],
-    "interactions": [],
-    "documents": [],
-    "province": "Alemanya",
-    "region": "Alemanya",
-    "lat": 51.16382,
-    "lng": 10.44783,
-    "geo_precision": "city"
-  },
-  {
     "id": "dist-241",
     "name": "M.A.X.X. Weine GmbH",
     "legal_name": "M.A.X.X. Weine GmbH",
@@ -9030,76 +8786,6 @@ window.INITIAL_DISTRIBUTORS = [
     "annual_volume": "",
     "related_wineries": "Bodegas Rasgón, Bodegas Barahonda, Bodegas Navarro López, Bodegas Volver, Campo Viejo, Champagne Lanson, Champagne Mailly, Champagne Nicolas Feuillatte, Château de Beaucastel, Famille Perrin, Frescobaldi, Fontanafredda",
     "priority": "Mitjana",
-    "specialty_tags": [
-      "Comprador Internacional BWW"
-    ],
-    "notes": "Comprador i importador verificat al dossier comercial.",
-    "contacts": [],
-    "interactions": [],
-    "documents": [],
-    "province": "Alemanya",
-    "region": "Alemanya",
-    "lat": 51.16382,
-    "lng": 10.44783,
-    "geo_precision": "city"
-  },
-  {
-    "id": "dist-243",
-    "name": "Macro Selection e.K.",
-    "legal_name": "Macro Selection e.K.",
-    "country": "Alemanya",
-    "city": "Alemanya",
-    "address": "",
-    "website": "",
-    "instagram": "",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Importador & Cash&Carry",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Alemanya.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Mitjana",
-    "specialty_tags": [
-      "Comprador Internacional BWW"
-    ],
-    "notes": "Comprador i importador verificat al dossier comercial.",
-    "contacts": [],
-    "interactions": [],
-    "documents": [],
-    "province": "Alemanya",
-    "region": "Alemanya",
-    "lat": 51.16382,
-    "lng": 10.44783,
-    "geo_precision": "city"
-  },
-  {
-    "id": "dist-244",
-    "name": "MSA Gastronomie GmbH",
-    "legal_name": "MSA Gastronomie GmbH",
-    "country": "Alemanya",
-    "city": "Alemanya",
-    "address": "",
-    "website": "https://do-restaurant.com/",
-    "instagram": "https://www.instagram.com/d.o.restaurant/",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Trader de vins i espumosos per gastronomia",
-    "channels": "HORECA",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Alemanya.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
     ],
@@ -9709,41 +9395,6 @@ window.INITIAL_DISTRIBUTORS = [
     "geo_precision": "city"
   },
   {
-    "id": "dist-262",
-    "name": "Solsitges",
-    "legal_name": "Solsitges",
-    "country": "Països Baixos",
-    "city": "Països Baixos",
-    "address": "",
-    "website": "",
-    "instagram": "",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Vinacoteca & Vins Catalans",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Països Baixos.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Alta",
-    "specialty_tags": [
-      "Especialista Vi Català"
-    ],
-    "notes": "Comprador i importador verificat al dossier comercial.",
-    "contacts": [],
-    "interactions": [],
-    "documents": [],
-    "province": "Països Baixos",
-    "region": "Països Baixos",
-    "lat": 52.2435,
-    "lng": 5.63432,
-    "geo_precision": "city"
-  },
-  {
     "id": "dist-263",
     "name": "Spanjewijn.nl",
     "legal_name": "Spanjewijn.nl",
@@ -10140,41 +9791,6 @@ window.INITIAL_DISTRIBUTORS = [
     "geo_precision": "city"
   },
   {
-    "id": "dist-275",
-    "name": "Hidden Vines UK",
-    "legal_name": "Hidden Vines UK",
-    "country": "Regne Unit",
-    "city": "Londres",
-    "address": "",
-    "website": "",
-    "instagram": "",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Importador de Petits Productors",
-    "channels": "HORECA, Vinoteques",
-    "incoterm": "EXW",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Regne Unit.",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Alta",
-    "specialty_tags": [
-      "Comprador Internacional BWW"
-    ],
-    "notes": "Comprador i importador verificat al dossier comercial.",
-    "contacts": [],
-    "interactions": [],
-    "documents": [],
-    "province": "Londres",
-    "region": "Regne Unit",
-    "lat": 51.50745,
-    "lng": -0.12777,
-    "geo_precision": "city"
-  },
-  {
     "id": "dist-276",
     "name": "Jascots Wine Merchants",
     "legal_name": "Jascots Wine Merchants",
@@ -10344,7 +9960,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importador i distribuïdor de vins orgànics i biodinàmics a Califòrnia",
     "annual_volume": "",
-    "related_wineries": "Gramona, Llopart, Vins catalans de terrer",
+    "related_wineries": "Giró i Giró, Viña Elena, Tantaka, Fento - Eulogio Pomares, Prosecco Il Colle, Donkey and Goat, Eden Rift, Alta Colina, Sandar & Hem, Kelley Fox",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10379,7 +9995,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Connecticut (CT).",
     "annual_volume": "",
-    "related_wineries": "Pardas, Celler Kripta, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Ramón Bilbao, Mar de Frades, Cruz de Alba, Casas del Mar, Miraval",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10414,7 +10030,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Nova York (NY).",
     "annual_volume": "",
-    "related_wineries": "Bufadors, Juvé & Camps, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10449,7 +10065,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Texas (TX) & CA.",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Celler Casajou, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Ronco Calino, Riecine, Podere Giodo, Collemattoni, Tenuta Valdipiatta, Fattoria Della Aiola, Tenuta Monteti, Aurelio Settimo, Vite Colte, Villa Raiano, Andrea Felici, Fattori",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10484,7 +10100,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Nova York.",
     "annual_volume": "",
-    "related_wineries": "Celler Kripta, Gramona, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10519,7 +10135,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Nova Orleans, Louisiana.",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Aymar, AV Bodeguers, Raices Ibericas, BoWines, Hacienda San Juan, FANOA, Santa Rosa de Lavaderos, Clos Andino, DAGAZ",
     "priority": "Mitjana",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10554,7 +10170,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importador de vins artesanals i biodinàmics a les Muntanyes Rocoses (Colorado)",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Gramona, Vins de mínima intervenció",
+    "related_wineries": "Champagne Arnaud Moreau, Bodegas y Viñedos Blanco Nieva, Tardencuba, Lecea, Anónimas Viticultoras, Décima, Errella, Viña Aliaga, Viña Elena, Bodega Don Juan del Águila",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10589,7 +10205,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Distribuïdor de vins de petits productors artesanals a Virgínia i Washington DC",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Can Feixes, Pardas, Enric Soler",
+    "related_wineries": "Suertes del Marqués, Remelluri, Bodegas Luis Pérez, El Maestro Sierra, Ameztoi, Antoine Graillot & Raúl Pérez, Ulysse Collin, Champagne Tarlant, Waris-Larmandier, Champagne Philippe Gonet, Champagne Éric Taillet, Champagne Christian Gosset, Enric Soler",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10634,7 +10250,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Alta gastronomia espanyola als EUA, màxim ambaixador de Corpinnat",
     "annual_volume": "",
-    "related_wineries": "Gramona, Recaredo, Torelló, Juvé & Camps",
+    "related_wineries": "",
     "priority": "Molt alta",
     "specialty_tags": [
       "Especialista Vi Espanyol",
@@ -10670,7 +10286,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "El minorista de vins fins més influent de la Costa Oest americana",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Gramona, Llopart, Nadal, Champagne",
+    "related_wineries": "Mas Codina, Bodegas Puelles, Miguel Merino, Honorio Rubio, MacRobert & Canals, Pierre Paillard, Nicolas Maillart, Fleury, Franck Bonville, Damien Hugot, Fallet-Dart, Louise Brison",
     "priority": "Molt alta",
     "specialty_tags": [
       "Califòrnia Top",
@@ -10706,7 +10322,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Distribuïdor independent de vins familiars al Midwest americà (Michigan)",
     "annual_volume": "",
-    "related_wineries": "Torelló, Sabaté i Coca, Vins de finca",
+    "related_wineries": "Ameztoi, Georges Laval, Agrapart, Domaine A.F. Gros, Elena Walch, Domaine de la Côte, St. Innocent Winery, Ancient Peaks Winery",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10741,7 +10357,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Utah (UT).",
     "annual_volume": "",
-    "related_wineries": "Huguet de Can Feixes, Can Descregut, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10776,7 +10392,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Nova York (NY).",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Pardas, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10811,7 +10427,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Califòrnia (CA).",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Bufadors, vins ecològics de petita producció i selecció de terroir, Celler Pardas",
+    "related_wineries": "Pere Mata, Celler Pardas, Lectores Vini, César Márquez, Sílice Viticultores, Viña Zorzal, Barrat-Masson, André Clouet, Guiborat Fils, Matthieu Godmé-Guillaume, Marie Demets, Bertrand-Delespierre",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10846,7 +10462,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Nova York (NY).",
     "annual_volume": "",
-    "related_wineries": "Can Descregut, AT Roca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Dominio de Punctum, Bodegas Albero, Bodegas Barrero, Matarromera, Bouza do Rei, Hika Bodega",
     "priority": "Alta",
     "specialty_tags": [
       "Especialista Vi Espanyol",
@@ -10882,7 +10498,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Gran distribuïdor de vins d'alta gamma a Texas i Califòrnia",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Gramona, Vins mediterranis",
+    "related_wineries": "Raventós i Blanc, Codorníu, La Rioja Alta, S.A., Viña Pomal, Raimat, Domaine Jean Marc Boillot, Chateau Musar, Dalla Valle Vineyards, Staglin Family Vineyard, Spottswoode Estate, Larkmead Vineyards",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10917,7 +10533,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importador emblemàtic de Nova York amb gran focus en viticultura orgànica",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Mas Candí, Can Feixes, 4Kilos Vinícola",
+    "related_wineries": "Albet i Noya, Celler Bàrbara Forés, Sara i René Viticultors, 4 Kilos, Artuke, Bodegas Ponce, Bodegas Santalba, Gómez Cruzado, Bodegas Arzuaga, Champagne Billecart-Salmon, Champagne Pertois-Moriset, Champagne André Heucq, 4Kilos Vinícola",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10962,7 +10578,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Texas (TX) - Nacional.",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Celler Casajou, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -10997,7 +10613,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Especialistes en viticultura de mínima intervenció i biodinàmica a Washington DC i Virgínia",
     "annual_volume": "",
-    "related_wineries": "Pardas, Mas Candí, Vins naturals catalans",
+    "related_wineries": "Castell d'Age, Celler Jordi Llorens, Vinicola de Nulles, Emilio Miró, Antxiola, Bodega Cerrón, Charles Dufour / Domaine Françoise Martinot, Waris-Hubert, Stéphane Fèvre, Salima & Alain Cordeuil, Aurélien Lemaire, Aurore & Florian Laval",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11032,7 +10648,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Importació especialitzada en mètode tradicional, Brut Nature Gran Reserva, vins de mínima intervenció i biodinàmica europea per a wine bars i restaurants de Califòrnia (CA) - Nacional.",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps, Recaredo, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Gramona, Recaredo, Juvé & Camps, Raventós i Blanc, Llopart, Vega Sicilia, Marqués de Murrieta, Dom Pérignon, Krug, Bollinger",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11067,7 +10683,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Recaredo, Llopart, Descregut, Juvé & Camps, Familia Torres, Vega Sicilia, Marqués de Riscal, Bollinger, Dom Pérignon, Louis Roederer, Krug, Pol Roger",
     "priority": "Molt alta",
     "specialty_tags": [
       "Monopoli Canadà"
@@ -11102,7 +10718,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Gramona, Nadal, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Champagne Charpentier, Domaine Massin, Domaine Les Rassembleurs, Domaine Alain Gueneau, Domaine Eric Cottat, Domaine Damien Pinon, Domaine de la Madone, Les Esthètes du vin, Château de Cartes, Cantina Massara, Weingut Emil Bauer",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11137,7 +10753,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Torelló, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Perinet Winery",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11172,7 +10788,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Champagne Taittinger, Remelluri, Bollinger",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11207,7 +10823,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Torelló, Júlia Bernet, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Molt alta",
     "specialty_tags": [
       "Especialista Vi Espanyol"
@@ -11242,7 +10858,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca, Mas Candí, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Bodegas Barahonda, Isaac Fernandez Seleccion, Biutiful Cava, Señorio de Astobiza, Champagne Larmandier-Bernier, Château Tour des Gendres, Quinta do Ameal, Benjamin Bridge, Cantina di Soliera",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11277,7 +10893,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Pardas, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Charles Dufour, Matassa, Domaine de Majas, Clos de Tue-Boeuf, Antoine Sanzay, Vin Noé, Maison Harbour, Domaine Vinci, António Madeira, Johannes Zillinger, Fattoria San Lorenzo, Tenuta di Carleone",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11312,7 +10928,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Bufadors, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Casa Vinicola Triacca, Felipe Staiti Wines",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11347,7 +10963,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Can Descregut, AT Roca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Clos Lentiscus, Julià & Navinès, Josep Grau Viticultor, Bodegas Zárate, Terra de Asorei, Bodegas Hermanos Peciña, Olivier Rivière, Champagne Pierre Gimonnet et Fils, Champagne Leclerc Briant, Champagne Gosset, Champagne Nominé-Renard, Champagne Marie Copinet",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11382,7 +10998,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Pardas, Celler Kripta, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Adernats, Montrubí, Terroir al Límit, Terroir Sense Fronteres, Camille Saves, Dehours, Georges Laval, Henri Giraud, Champagne Gaston Chiquet, Roses de Jeanne, Aubry, A. Margaine",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11417,7 +11033,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Bufadors, Juvé & Camps, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Bodega Clandestina, Gut Oggau, Koppitsch, 2Naturkinder, Weingut Brand, Domaine Bobinet, Laurent Saillard, A&A Durrmann, Clau de Nell, Luciano Saetti, Beck-Hartweg, Arndorfer",
     "priority": "Molt alta",
     "specialty_tags": [
       "Vi Natural"
@@ -11452,7 +11068,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps",
+    "related_wineries": "Remírez de Ganuza, Bodegas LAN, Bodegas Altanza, Bodega Sierra Norte, Bodegas Ateca, Duquesa de Valladolid, Champagne Laurent-Perrier, Champagne Charles Ellner, Champagne Michel Mailliard",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11487,7 +11103,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Canadà.",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps",
+    "related_wineries": "Juvé y Camps, Acústic Celler, Autòcton Celler, Bouquet d'Alella, Herència Altés, Bodegas Muga, Champagne Leclerc-Briant, Champagne Paul Lebrun, Champagne Vignier-Lebrun",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -11522,7 +11138,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Mèxic.",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps, Recaredo, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Bodegas Pinord, Bodegas Leza García, Bodegas Gallegas",
     "priority": "Alta",
     "specialty_tags": [
       "Especialista Vi Espanyol"
@@ -11557,7 +11173,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Mèxic.",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Alta",
     "specialty_tags": [
       "Vi Modern"
@@ -11592,7 +11208,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Mèxic.",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps",
+    "related_wineries": "Juvé & Camps, Freixenet, Vega Sicilia, Protos, Pesquera (Familia Fernández Rivera), Marqués de Cáceres, Marqués de Riscal, Dom Pérignon, Veuve Clicquot, Moët & Chandon",
     "priority": "Molt alta",
     "specialty_tags": [
       "Mèxic Líder"
@@ -11627,7 +11243,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Mèxic.",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Torelló, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Vallformosa, Abadía Retuerta, Monteabellón, Otazu, Pagos de Quintana, El Grillo y la Luna, Convento Oreja, Grandes Vinos, Rioja Vega, Fernando de Castilla, Señorío de Villarrica, Umberto Cesari",
     "priority": "Alta",
     "specialty_tags": [
       "Especialista Vi Espanyol"
@@ -11662,7 +11278,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Mèxic.",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Llopart, Can Sumoi, Alta Alella, Celler de les Aus, Mas Alta, Lindes de Remelluri, Malasenda",
     "priority": "Mitjana",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12047,7 +11663,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Japó.",
     "annual_volume": "",
-    "related_wineries": "Celler Kripta, Gramona, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Bodegas Cuatro Rayas, Vicente Gandía, Champagne Marie Stuart",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12082,7 +11698,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Japó.",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps, Recaredo, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Castell d'Age, Enric Soler, Escoda Sanahuja, Laureano Serres (Mendall), Goyo García Viadero, Las Pedreras, Rubén Díaz, Franck Bonville, Mouzon Leroux et Fils, Thomas Perseval",
     "priority": "Molt alta",
     "specialty_tags": [
       "Vi Natural / Japó"
@@ -12117,7 +11733,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Japó.",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Finca Valldosera, Blancher, Vinyes dels Aspres, Cellers Unió, Bodegas Perica, Bodegas Vilano, Pomar Viñedos, Bodega Gotica, Bodegas Bernardo Álvarez, Bodega de Moya, Viña Cartín, Amprius Lagar",
     "priority": "Alta",
     "specialty_tags": [
       "Especialista Vi Espanyol"
@@ -12152,7 +11768,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Japó.",
     "annual_volume": "",
-    "related_wineries": "Gramona, Nadal, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Raventós i Blanc, Grifoll Declara, Bollinger, Pascal Doquet, Domaine Chanson, Verget, Domaine des Nugues, Flowers Vineyards & Winery, Honig Vineyard & Winery, Markus Molitor, Mahi",
     "priority": "Molt alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12187,7 +11803,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Japó.",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps",
+    "related_wineries": "Juvé & Camps, Jean-Noël Haton, Bodegas Victorianas, Nyetimber, J.J. Mortier, Wente Vineyards, Lungarotti, Albinea Canali, Viña Bisquertt",
     "priority": "Molt alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12222,7 +11838,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Japó.",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Moli Parellada, Bodegas Roda, Bodegas La Horra, Bodegas Hidalgo La Gitana, Ramón Bilbao, Ameztoi, Artomaña Txakolina, Mar de Frades, Condes de Albarei, Bodegas Valdelana, Bodegas Neleman, Félix Lorenzo Cachazo",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12257,7 +11873,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Hong Kong.",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Alta Alella, Champagne Henri Billiot, Champagne François Secondé, Champagne Henin Delouvin, Champagne Moutard, Champagne Philippe Gonet, Champagne J-B Hery, Domaine Boris Champy, Gros Frère et Sœur, Château Lafite Rothschild, Château Cos d'Estournel",
     "priority": "Molt alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12292,7 +11908,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Hong Kong.",
     "annual_volume": "",
-    "related_wineries": "Torelló, Júlia Bernet, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Alta Alella, Valdespino, Taittinger, Dopff au Moulin, Domaine Ramonet, Domaine Perrot-Minot, Domaine Henri Gouges, Domaine Thibault Liger-Belair, Domaine Albert Grivault, Domaine Louis Michel & Fils, Domaine Lignier-Michelot, Travaglini",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12327,7 +11943,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Hong Kong.",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca, Mas Candí, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Molt alta",
     "specialty_tags": [
       "Especialista Vi Espanyol"
@@ -12362,7 +11978,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Hong Kong.",
     "annual_volume": "",
-    "related_wineries": "Huguet de Can Feixes, Can Descregut, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Segura Viudas, Álvaro Palacios, Cims de Porrera, La Rioja Alta, Remelluri, Viñedos de Páganos, Vega Sicilia, Krug, Dom Pérignon, Bollinger, Pol Roger, Billecart-Salmon",
     "priority": "Molt alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12397,7 +12013,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Corea del Sud.",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Pardas, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Sumarroca, Mas Martinet, Charles Heidsieck, Soutiran, Léguillette-Romelot, Domaine Leroy, Domaine d'Auvenay, Domaine Louis Michel et Fils, Domaine Vincent Girardin, Ornellaia, Biondi Santi, W.J. Graham's",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12432,7 +12048,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Corea del Sud.",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Bufadors, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12467,7 +12083,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Corea del Sud.",
     "annual_volume": "",
-    "related_wineries": "Can Descregut, AT Roca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Juan Gil, Bodegas Mauro, Bodegas Ateca, Kopke, Wairau River",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12502,7 +12118,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Austràlia.",
     "annual_volume": "",
-    "related_wineries": "Pardas, Celler Kripta, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Raventós i Blanc, Can Sumoi, Alfredo Maestro, Dominio de la Vega, Bodegas de Forlong, Gran Linaje, Bodegas Gallegas, Bodegas Chaves, Champagne Francis Orban, Champagne Allouchery-Deguerne, Champagne Jacquart, Champagne Etienne Sandrin",
     "priority": "Alta",
     "specialty_tags": [
       "Comprador Internacional BWW"
@@ -12537,7 +12153,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció prèmium d'escumosos artesans de terrer, viticultura sostenible de vinya vella i projectes de viticultors independents per a mercats d'exportació a Austràlia.",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Celler Casajou, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Bollinger, Pol Roger, Krug, Dom Pérignon, Louis Roederer, Taittinger, Billecart-Salmon, Vega Sicilia, Álvaro Palacios, La Rioja Alta, R. López de Heredia, Penfolds",
     "priority": "Alta",
     "specialty_tags": [
       "Especialista Vi Espanyol"
@@ -12574,7 +12190,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Distribuïdor d'autor a Los Angeles i San Francisco",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Celler Kripta, Vins catalans d'autor",
+    "related_wineries": "Mont Rubí, Joan Colet Ruis, Mestratge, Gusto Wines, Ontañón, Talai Berri, Vincent Couche, Hervé Brisson, Champagne Louis Nicaise, Champagne Caze Thibaut",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -12619,7 +12235,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Selecció molt refinada de vins de terrer i vinyataires independents",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca, Terroirs del Penedès",
+    "related_wineries": "Flavien Nowack, Benoît Déhu, Marie Courtin, Julien Sunier, Pattes Loup, Domaine de la Tournelle, Domaine des Ronces, Domaine Gonon, Sylvain Dittière, Domaine de l'Austral, Laurent Herlin, Domaine Rimbert",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -12665,7 +12281,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "GRE2, Domaine Danjou-Banessy, Élise Bougy, José Dhondt, Domaine Vincey, Pierre Gerbais, Hugues Godmé, Camille Savès, Le Brun Servenay, Bruno Gobillard, Demière-Ansiot, Vazart-Coquart",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -12710,7 +12326,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Gramona, Nadal, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Júlia Bernet, AT Roca, Partida Creus, Anima Mundi, Oriol Artigas, Nuria Renom, Puny de Ángel, Ca N'Estruc BI, Cédric Bouchard, Ulysse Collin, Jacques Lassaigne, Benoît Marguet",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -12756,7 +12372,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Torelló, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "A.R. Lenoble, Jérôme Prévost, Vilmart, Domaine d'Eugénie, Domaine Joseph Roty, Pierre-Yves Colin-Morey, Domaine Robert Groffier, Paul Pillot, Ballot-Millot, Le Tertre Rôteboeuf, Roc de Cambes",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -12801,7 +12417,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Mestres, Castell d'Age, Frontonio, Pérez Pascuas, Bodegas Proelio, Nivarius, Casal de Armán, Txakoli Zudugarai, Jérôme Coessens, Dehours & Fils, Diebolt-Vallois, Lacourte-Godbillon",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -12846,7 +12462,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Balea, Bodega Gil Berzal, Bodegas Bagordi, Bodegas Bhilar, Bodegas Navarrsotillo, Jean-Philippe Padié, Sylvain Bock, Séléné, Christophe Lindenlaub, Château Brandeau, Stéphanie Olmeta, Holger Koch",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -12891,7 +12507,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Mas Candí",
+    "related_wineries": "Can Descregut, Rimarts, Celler La Salada, Mas Candi, Ramon Jané, Succés Vinícola, Celler Frisach, Enric Soler, Etienne Calsac, Ruppert-Leroy, Stéphane Regnault, Vadin-Plateau",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -12936,7 +12552,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Celler Kripta",
+    "related_wineries": "Celler Kripta, Mas Doix, La Rioja Alta, Bodegas Arzuaga, Cosme Palacio, Bodega Enate, Bodegas Peñascal, Champagne Yannick Prévoteau",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -12981,7 +12597,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Gramona",
+    "related_wineries": "Bodegas Hidalgo, Bodegas Faustino, Bodegas Volver, Alvaredos-Hobbs, Champagne Leclerc Briant, Champagne Mandois, Champagne Laurent-Perrier",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13026,7 +12642,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Un dels importadors i distribuïdors de vins fins més potents dels EUA",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Gramona, Recaredo, Raventós i Blanc, Bimbache Vinícola, Bodegas Albamar, Bodegas Cerrón, Bodegas Frontonio, Comando G",
+    "related_wineries": "Raventós i Blanc (Mas del Serral), Can Sumoi, Conquilla, Biutiful, Clos Mogador, Venus La Universal, La Rioja Alta, CVNE, Egly-Ouriet, Vilmart & Cie, Champagne Pierre Gimonnet & Fils, Champagne Doyard, Bimbache Vinícola, Bodegas Albamar, Bodegas Cerrón, Bodegas Frontonio, Comando G",
     "priority": "Molt alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -13074,7 +12690,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Referent de vins de màxim prestigi a Nova York i Nova Jersey",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Raventós i Blanc, Vins de parcel·la, Rafael Palacios",
+    "related_wineries": "Bohigas, Álvaro Palacios, Descendientes de J. Palacios, Bernabeleva, Suertes del Marqués, Zárate, Muchada-Leclapart, Agrapart, Larmandier-Bernier, Laherte Frères, Selosse, La Closerie (Jérôme Prévost), Rafael Palacios",
     "priority": "Molt alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -13121,7 +12737,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Can Descregut, AT Roca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Esmeralda García, Champagne Piollot, Domaine Dame Jeanne, Champagne Marie Courtin, Domaine de Saint Pierre, Domaine Laguerre, Domaine de la Marinière, Domaine du Chapitre, Domaine de la Barbinière, Château Fontvert, Château Farizeau, Domaine de la Bregeonnette",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -13167,7 +12783,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Enric Soler",
+    "related_wineries": "Mas Candí, Mata i Coloma, Enric Soler, Anna Serra, Succés Vinícola, Celler Frisach, RIM, Champagne Marguet, Flavien Nowack, Étienne Calsac, Charles Dufour, Romain Henin",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13212,7 +12828,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Bufadors, Juvé & Camps, vins ecològics de petita producció i selecció de terroir, Bodegas Albamar",
+    "related_wineries": "Vinyes Tortuga, Clovis Ochin, Vía de la Plata, Partida Creus, Joan Rubio, Champagne Bonnet-Ponson, Champagne Stroebel, Bodegas Albamar",
     "priority": "Molt alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -13258,7 +12874,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Celler Casajou, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13303,7 +12919,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Celler Kripta, Gramona, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Julia Bernet, Anima Mundi, AT Roca, Ca N'Estruc, Cia Viticola Sileo, Akutain, Guy Larmandier, Roger Coulon, Robert Moncuit, Dhondt-Grellet, Michel Gonet, Savart",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13348,7 +12964,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps, Recaredo, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Llopart, Mestres, Álvaro Palacios, Bérêche et Fils, Jacques Selosse, Ulysse Collin, Laherte Frères, R. Pouillon et Fils, Philipponnat, Deutz, Bruno Paillard, A.R. Lenoble",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13393,7 +13009,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Maloof Wines, Barbichette",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13438,7 +13054,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Gramona, Nadal, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -13484,7 +13100,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Torelló, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Germán Gilabert, Stéphane Fèvre, Philippe Gonet, Laurianne Lejour, A. Lamblot, Arnot-Roberts, Bedrock Wine Company, Littorai, Antica Terra, Emmerich Knoll, Peter Veyder-Malberg",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -13530,7 +13146,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Bodegas Gil Berzal, Pierre Arnold, Château Fontvert, Lapo Berti, The Austin Winery",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13575,7 +13191,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Moët & Chandon, Veuve Clicquot, Freixenet, Segura Viudas, Ramón Bilbao, Cruz de Alba, Mar de Frades",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13620,7 +13236,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Torelló, Júlia Bernet, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Albet i Noya, Champagne André Heucq, Champagne Lelarge-Pugeot, Champagne Pertois-Moriset, 4 Kilos, Alonso & Pedrajo, Bodegas Arzuaga Navarro, Gómez Cruzado, Gulp / Hablo, Rico Nuevo",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -13666,7 +13282,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Recaredo",
+    "related_wineries": "Recaredo, Raventós i Blanc, Mas Del Serral, Clos Lentiscus, Celler Credo, Can Ràfols dels Caus, Can Sumoi, Champagne Laherte Frères, Champagne Vadin-Plateau, Alvaro Palacios, Bodegas Zárate, Forjas del Salnés",
     "priority": "Molt alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13711,7 +13327,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Huguet de Can Feixes, Can Descregut, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Mata i Coloma, Clos Figueras, Domaine Eric Forest, Domaine de la Monette, Domaine Curveux, Domaine Grégoire Hoppenot, Caves de Jean Bourdy, Domaine Labet, Tremonti",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13756,7 +13372,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Pardas, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Castell d'Age, Celler Pardas, Milsetentayseis, Pago de Carraovejas, Emilio Rojo, Viña Meín, Ossian, Tenuta delle Terre Nere, Fratelli Cigliuti, Domaine Kientzler, Anne-Sophie Dubois, Antica Terra",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13801,7 +13417,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Bufadors, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Destinos Cruzados Vinos, Champagne Bonnet-Ponson, Clos Béru, François de Nicolay, Marigny Wines, Margins Wines, Swick Wines, Raft Wines, Alta Marfa, Fallen Grape, Buona Notte Wines, Little Trouble Wine Co.",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -13847,7 +13463,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Can Descregut, AT Roca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Pere Mata, Guímaro, Envínate, Viña Zorzal, Akutain, Remírez de Ganuza, Bérêche et Fils, Cédric Bouchard, Jérôme Prévost, Jacques Lassaigne, Georges Laval, Larmandier-Bernier",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13892,7 +13508,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Pardas, Celler Kripta, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Comando G, Pago de Carraovejas, Ossian, Milsetentayseis, Viña Meín – Emilio Rojo, Aiurri, Bodega Marañones, Matthieu Barret, Ettore Germano, Monteraponi, ColleStefano, Martin Woods",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13937,7 +13553,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Can Descregut",
+    "related_wineries": "Fermi Bohigas, Pere Mata (Mata i Coloma), Alvaro Palacios, Clos Figueras, Descendientes de José Palacios, Valdespino, Dominio Pingus, Bodegas Bernabeleva, Agrapart, Barrat-Masson, Maison Bérêche, Cazé-Thibaut",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -13982,7 +13598,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Celler Casajou, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Clos des Vignes du Maynes, Hubert & Heidi Hausherr, Laurent Bannwarth, Côte de la Molière, Domaine David-Beaupère, Domaine Les Grandes Vignes, Domaine Achard-Vincent, Domaine du Pech, Domaine Traginer, Domaine Ray-Jane, Domaine du Petit Oratoire",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14027,7 +13643,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Celler Kripta, Gramona, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Can Feixes, Black Slate, Mercat Cava, Mont Marçal, Gramona, Clos Erasmus, Bodegas Franco-Españolas, Michel Mailliard",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14072,7 +13688,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps, Recaredo, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Vinos del Panorámico, Chozas Carrascal, Pierre Paillard, Michel Gonet, Frederic Savart, Jean Vesselle, Robert Moncuit, Bergère, Domaine G. Roumier, Domaine Roulot, Domaine des Comtes Lafon, Bodega Chacra",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14117,7 +13733,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Meinklang, Bodegas Chacra, Château de Béru, Gaspard, Devium",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14162,7 +13778,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Gramona, Nadal, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Jacques Lassaigne, Salon, Delamotte, Pol Roger, Paolo Scavino, Bénédicte & Stéphane Tissot, Remoissenet Père et Fils, Paul Pernot, Cavatappi Winery",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14207,7 +13823,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Recaredo, Torelló, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14252,7 +13868,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Hofgut Falkenstein",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14297,7 +13913,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Bérêche, Chartogne-Taillet, Benoît Déhu, Pierre Peters, Marie-Noëlle Ledru, Gatinois, J-M Sélèque, Mouzon-Leroux, Martin Woods, Arnot-Roberts, Emmerich Knoll, Bodega Chacra",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14342,7 +13958,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Torelló, Júlia Bernet, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Familia Torres, Champagne Gosset, Champagne Jacquesson, Champagne Louis de Sacy, Domaine Les Monts Fournois, Bergström Wines, Schramsberg Vineyards, Domaine de la Romanée-Conti, Domaine Leflaive, Gaja, Biondi-Santi",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14387,7 +14003,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca, Mas Candí, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Avinyó, Mas de Serral, Joan d'Anguera, Pere Mata, Champagne Pierre Gerbais, Martin Woods Winery, Day Wines, Drew Wines, Kanzler Family Vineyards, Failla, Quilceda Creek",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14432,7 +14048,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Huguet de Can Feixes, Can Descregut, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Dominio del Challao, Champagne Suenen, Champagne Marguet, Champagne Michel Gonet, Champagne Adrien Renoir, Champagne Robert Barbichon, Champagne Robert Moncuit, Champagne Saint Chamant, Quinta de Santiago, Arnot-Roberts, Sandlands, Ceritas",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14477,7 +14093,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Pardas, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Mas Foraster (Josep Foraster), Empordalia, Edetaria, Clos Mogador, Castro Ventosa, Bodegas Ponce, Lagar de Costa, Alexandre Penet (Maison Penet), Domaine Rolet, Maison Yves Duport",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14522,7 +14138,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Bufadors, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Raventós i Blanc, Can Sumoi, Celler Eudald Massana, Mata i Coloma, Champagne Bérèche et Fils, Champagne Georges Laval, Champagne Jacques Lassaigne, Champagne Marguet, Champagne Pierre Paillard, Champagne Roses de Jeanne, Champagne La Closerie, Champagne Olivier Marteaux",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14567,7 +14183,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Can Descregut, AT Roca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Hervé Rafflin, Champagne Chavost, Bourgeois-Diaz, Piollot, Ruppert-Leroy, Thomas Perseval, Lelarge-Pugeot, Domaine Thillardon, Frédéric Cossard, Château Peybonhomme-Les Tours, Marnes Blanches, Domaine de Saint Pierre",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats",
@@ -14613,7 +14229,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Pardas, Celler Kripta, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Alta Alella, Enric Soler, Champagne Bérêche & Fils, Champagne Emmanuel Brochet, Champagne Dhondt-Grellet, Champagne Benoît Lahaye, Champagne Frédéric Savart, Champagne A. Bergère, Champagne Etienne Calsac, Champagne Robert Moncuit, Champagne Adrien Renoir, Champagne Christophe Mignon",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14658,7 +14274,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Bufadors, Juvé & Camps, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Huguet de Can Feixes, Alsina & Sardà, Laherte Frères, Champagne Marie Courtin, Champagne Piollot, Lelarge-Pugeot, Ployez-Jacquemart, Valenciso, Torremilanos, Los Bermejos, Benito Santos, Martinsancho",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14703,7 +14319,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "AT Roca, Celler Casajou, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Pere Mata, Champagne Marguet, Champagne Nowack, Champagne Vadin-Plateau, Champagne Agrapart et Fils, Fanny Sabre, Jean-Marc Bouley, Domaine Fontaine-Gagnard, Famille Isabel Ferrando, Antoniolo, Elio Altare, Sottimano",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14748,7 +14364,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Pardas, Celler Pardas",
+    "related_wineries": "Mas Fi (Masachs Estate), Clos Mogador, Clos Figueras, Celler Pardas, Casa Mariol, La Rioja Alta S.A., Bodegas Bhilar, Dominio de Atauta, Benoît Marguet, Bérêche et Fils, Benoît Déhu, Le Brun de Neuville",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14793,7 +14409,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Juvé & Camps, Recaredo, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Laherte Frères, Clos Mogador, Clos Figueras, Bodegas Vega Sicilia, Bodegas Alión, Bodegas Riojanas, Tentenublo, Ulacia, Agro de Bazán, Guy Roulot, Hubert Lamy",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14838,7 +14454,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, Llopart, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "G.D. Vajra, VIK Wines",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14883,7 +14499,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Gramona, Nadal, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Bodegas Care, Tomada de Castro, Egly-Ouriet, Pierre Péters, Jean Vesselle, JM Sélèque, A. Bergère, Dhondt-Grellet, Chartogne-Taillet, François Cotat, Monteraponi, Eva Fricke",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14928,7 +14544,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Nadal",
+    "related_wineries": "Nadal, Julià & Navinès, Les Vinyes del Convent, Bodegas Corral (Don Jacobo), Bodegas La Remediadora, Bodegas Xenysel, Château de la Jousselinière, Château Gaudrelle, Domaine de l'Agramante, Benegas Estate, Ca' di Rajo",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -14973,7 +14589,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Llopart, Sabaté i Coca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Two Shepherds, Teutonic Wine Company",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -15018,7 +14634,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Nadal, Huguet de Can Feixes, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Albet i Noya, Avinyó, Vallformosa, Álvaro Palacios, Bodegas Hermanos Peciña, Bodegas Zarate, Palacios Remondo, Buil & Giné, Champagne Bruno Paillard, Champagne Aubry, Champagne Rene Geoffroy, André Clouet",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -15063,7 +14679,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Torelló, Júlia Bernet, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -15108,7 +14724,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Sabaté i Coca, Mas Candí, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Champagne Tribaut Schloesser, Nine Oaks Estate, Arnot-Roberts Wines, Cliff Lede Vineyards, Patricia Green Cellars, Forge Cellars, Ovum Wines, Presqu'ile Winery, Mauritson Family Winery, Stoller Family Estate, Bennett Valley Cellars, Elyse Winery",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -15153,7 +14769,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Huguet de Can Feixes, Can Descregut, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Dasca Vives, Bodegas Larchago, Bodegas Ondalan, The Black Bellow, Barrat Masson, Bérêche et Fils, Coessens, Guiborat, Louis Nicaise, Marguet",
     "priority": "Alta",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -15198,7 +14814,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Júlia Bernet, Pardas, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Billecart-Salmon, Remelluri, Bernabeleva, Ameztoi, Walter Scott Wines, Château Anthonic, Wonderwerk Wine, Claus Preisinger, Clos du Mont-Olivet",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -15243,7 +14859,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Bufadors, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Andrew Will Winery, Aperture Cellars, Beaux Frères, Broc Cellars, Cayuse Vineyards",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -15288,7 +14904,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins d’autor, escumosos mètode tradicional",
     "annual_volume": "",
-    "related_wineries": "Can Descregut, AT Roca, vins ecològics de petita producció i selecció de terroir",
+    "related_wineries": "Domaine Benoît Marguet, Domaine Alain Hudelot-Noëllat, Jean-Jacques Girard",
     "priority": "Mitjana",
     "specialty_tags": [
       "Distribució EUA per Estats"
@@ -17448,7 +17064,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "30-35%",
     "sparkling_focus": "Importador d'autor a la Costa Oest (Califòrnia)",
     "annual_volume": "Mitjà-Alt",
-    "related_wineries": "AT Roca, escumosos de vinya vella, Artífice (Borja Pérez), Cantalapiedra Viticultores",
+    "related_wineries": "AT Roca, Celler de les Aus, Anima Mundi, Sileo, Champagne Lelarge-Pugeot, Champagne Emmanuel Brochet, Champagne Laurent Bénard, Envínate, Bodegas de la Riva, Nanclares y Prieto, Daterra Viticultores, Bodegas Akutain, Artífice (Borja Pérez), Cantalapiedra Viticultores",
     "priority": "Alta",
     "specialty_tags": [
       "Importador EUA",
@@ -17636,7 +17252,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "30%",
     "sparkling_focus": "Molt alt - Especialista absolut en grans viticultors d'Espanya i escumosos d'AT Roca",
     "annual_volume": "Mitjà-Alt",
-    "related_wineries": "AT Roca, 4Kilos Vinícola",
+    "related_wineries": "Agustí Torelló Mata, AT Roca, Álvaro Palacios, Celler Capçanes, Celler Aixalà i Alcait, Celler Cecilio, Blai Ferré i Just, Bodegas Roda, C.V.N.E., Dominio de Pingus, Descendientes de J. Palacios, Bodegas Luis Pérez, 4Kilos Vinícola",
     "priority": "Alta",
     "specialty_tags": [
       "Importador Regne Unit",
@@ -17684,7 +17300,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "20-25%",
     "sparkling_focus": "Importadora especialitzada en vins de petits productors de la conca mediterrània",
     "annual_volume": "Gran volum",
-    "related_wineries": "AT Roca, Celler del Roure, Vins mediterranis",
+    "related_wineries": "Julia Bernet, AT Roca, Anima Mundi, Partida Creus, Oriol Artigas, El Mas de l'A, La Rural, Tuets, Suriol, Envínate",
     "priority": "Alta",
     "specialty_tags": [
       "Importador EUA",
@@ -17921,7 +17537,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins de mínima intervenció, mètode tradicional, terroirs catalans",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou (anunciat oficialment a xarxes)",
+    "related_wineries": "Champagne Gardet, Domaine Claudie Jobard, Domaine Tortochot, Château de La Font du Loup, Martin Woods Winery, Raptor Ridge Winery, Trespass Vineyard, Alma Rosa Winery, Beckmen Vineyards, Buoncristiani Family Winery, Foxen Vineyard & Winery, Guardian Cellars",
     "priority": "Molt alta",
     "specialty_tags": [
       "Xarxa Casajou",
@@ -18094,54 +17710,6 @@ window.INITIAL_DISTRIBUTORS = [
     "geo_precision": "city"
   },
   {
-    "id": "dist-473",
-    "name": "Botiga.dk (Amir Kuckovic)",
-    "legal_name": "Botiga ApS",
-    "country": "Dinamarca",
-    "city": "Copenhaguen",
-    "address": "Copenhaguen, Dinamarca",
-    "website": "https://botiga.dk/",
-    "instagram": "https://www.instagram.com/botiga.dk/",
-    "tax_id": "",
-    "status": "Actiu",
-    "distribution_type": "Importador Nòrdic",
-    "channels": "HORECA, B2B, Botiga especialitzada Copenhaguen",
-    "incoterm": "FOB / DDP Copenhaguen",
-    "payment_terms": "30 dies",
-    "currency": "EUR",
-    "moq": "1 Palet",
-    "margin_commission": "Estàndard",
-    "sparkling_focus": "Productes i vins catalans d'alta gamma i artesania",
-    "annual_volume": "",
-    "related_wineries": "",
-    "priority": "Alta",
-    "specialty_tags": [
-      "Xarxa Casajou",
-      "Dinamarca",
-      "Escandinàvia",
-      "Instagram Verificat"
-    ],
-    "notes": "Importador als països nòrdics (@amirkuckovic). Importa vins, vermuts i gastronomia catalana cap a Dinamarca i restaurants de Copenhaguen.",
-    "contacts": [
-      {
-        "name": "Amir Kuckovic",
-        "role": "Director d'Importació",
-        "email": "info@botiga.dk",
-        "phone": "+45 20 00 00 00",
-        "is_primary": true
-      }
-    ],
-    "interactions": [],
-    "documents": [],
-    "province": "Copenhaguen",
-    "region": "Dinamarca",
-    "is_casajou": true,
-    "casajou_role": "Importador Dinamarca & Països Nòrdics",
-    "lat": 55.68672,
-    "lng": 12.57007,
-    "geo_precision": "city"
-  },
-  {
     "id": "dist-474",
     "name": "Bodega Abierta",
     "legal_name": "Bodega Abierta Madrid",
@@ -18305,7 +17873,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Vins de mínima intervenció catalans i espanyols",
     "annual_volume": "",
-    "related_wineries": "Celler Casajou, petits cellers de Penedès",
+    "related_wineries": "Casa Jou, Dumenge, Balaguer i Cabré, Raúl Moreno, Boas Vides, Adega O Cabalin",
     "priority": "Alta",
     "specialty_tags": [
       "Xarxa Casajou",
@@ -18353,7 +17921,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "35% - 40%",
     "sparkling_focus": "Champagne de petits productors, escumosos de vigneron, bombolles de terrer i mínima intervenció",
     "annual_volume": "Mitjà (Distribució selecta de vignerons)",
-    "related_wineries": "Domaine Adrien Emond (Séguret Rhône), Domaine Viollet-Guillemard (Borgonya), Louis Boillard, Maison A&S, Sassicaia, C&R Buillot, Abbot-Claimer, La Tour Saint-Hilaire, Pierre-Olivier Garcia",
+    "related_wineries": "Cantalapiedra Viticultores, La Furtiva, Champagne Guenin, Champagne Leclaire-Thiefaine, Domaine Carré Frères, Domaine Lagille, Domaine Limar, Matthieu Godmé-Guillaume, Amiot-Servelle, Pierre-Olivier Garcia, Maison Glandien, Emilio Vada",
     "priority": "Alta",
     "specialty_tags": [
       "Vignerons Independents",

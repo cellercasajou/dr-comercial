@@ -1287,8 +1287,8 @@ function formatDistributorLocation(d) {
   }
 }
 
-const DATA_REV = 85;
-const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308', 'dist-105', 'dist-113', 'dist-128', 'dist-447', 'dist-136', 'dist-137', 'dist-139', 'dist-140', 'dist-143', 'dist-147', 'dist-151', 'dist-192', 'dist-185', 'dist-61'];
+const DATA_REV = 86;
+const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308', 'dist-105', 'dist-113', 'dist-128', 'dist-447', 'dist-136', 'dist-137', 'dist-139', 'dist-140', 'dist-143', 'dist-147', 'dist-151', 'dist-192', 'dist-185', 'dist-61', 'dist-234', 'dist-240', 'dist-57', 'dist-244', 'dist-243', 'dist-222', 'dist-473', 'dist-262', 'dist-275', 'dist-219', 'dist-220'];
 const USER_DELETED_KEY = 'crm_deleted_distributors_v1';
 
 function getUserDeletedIds() {
@@ -1509,6 +1509,14 @@ function sanitizeDistributorsData(list) {
 
     // Rev. 85: carteres reals verificades dels 118 distribuïdors d'Europa
     if (rev < 85 && ["dist-1", "dist-2", "dist-3", "dist-4", "dist-5", "dist-6", "dist-8", "dist-9", "dist-23", "dist-24", "dist-25", "dist-26", "dist-27", "dist-28", "dist-29", "dist-30", "dist-31", "dist-32", "dist-33", "dist-34", "dist-35", "dist-36", "dist-37", "dist-38", "dist-39", "dist-40", "dist-41", "dist-42", "dist-43", "dist-44", "dist-45", "dist-52", "dist-53", "dist-54", "dist-55", "dist-56", "dist-57", "dist-58", "dist-207", "dist-208", "dist-209", "dist-210", "dist-211", "dist-215", "dist-216", "dist-218", "dist-219", "dist-220", "dist-221", "dist-222", "dist-225", "dist-226", "dist-229", "dist-230", "dist-231", "dist-233", "dist-234", "dist-235", "dist-236", "dist-237", "dist-238", "dist-239", "dist-240", "dist-241", "dist-242", "dist-243", "dist-244", "dist-245", "dist-246", "dist-247", "dist-248", "dist-249", "dist-250", "dist-251", "dist-252", "dist-253", "dist-254", "dist-255", "dist-256", "dist-257", "dist-258", "dist-259", "dist-260", "dist-261", "dist-262", "dist-263", "dist-264", "dist-265", "dist-266", "dist-267", "dist-268", "dist-269", "dist-270", "dist-271", "dist-272", "dist-273", "dist-275", "dist-276", "dist-277", "dist-279", "dist-280", "dist-324", "dist-325", "dist-326", "dist-327", "dist-328", "dist-329", "dist-330", "dist-331", "dist-332", "dist-333", "dist-460", "dist-461", "dist-462", "dist-471", "dist-473", "dist-475", "dist-476"].includes(d.id)) {
+      if (init.related_wineries !== undefined && d.related_wineries !== init.related_wineries) {
+        d.related_wineries = init.related_wineries;
+        changed = true;
+      }
+    }
+
+    // Rev. 86: carteres reals verificades dels 148 distribuïdors d'EUA i resta del món
+    if (rev < 86 && ["dist-10", "dist-11", "dist-12", "dist-13", "dist-14", "dist-15", "dist-16", "dist-17", "dist-18", "dist-19", "dist-20", "dist-21", "dist-22", "dist-46", "dist-47", "dist-48", "dist-49", "dist-50", "dist-51", "dist-212", "dist-213", "dist-214", "dist-217", "dist-223", "dist-224", "dist-227", "dist-228", "dist-232", "dist-281", "dist-283", "dist-284", "dist-285", "dist-286", "dist-288", "dist-289", "dist-290", "dist-291", "dist-292", "dist-294", "dist-295", "dist-296", "dist-297", "dist-298", "dist-299", "dist-300", "dist-301", "dist-302", "dist-303", "dist-304", "dist-305", "dist-306", "dist-307", "dist-309", "dist-310", "dist-312", "dist-313", "dist-314", "dist-315", "dist-316", "dist-317", "dist-318", "dist-319", "dist-320", "dist-321", "dist-322", "dist-323", "dist-334", "dist-335", "dist-336", "dist-337", "dist-338", "dist-339", "dist-340", "dist-341", "dist-342", "dist-343", "dist-344", "dist-345", "dist-346", "dist-347", "dist-349", "dist-350", "dist-351", "dist-352", "dist-353", "dist-354", "dist-355", "dist-356", "dist-357", "dist-358", "dist-359", "dist-360", "dist-361", "dist-362", "dist-363", "dist-364", "dist-365", "dist-366", "dist-367", "dist-368", "dist-369", "dist-370", "dist-371", "dist-372", "dist-373", "dist-374", "dist-375", "dist-376", "dist-377", "dist-378", "dist-379", "dist-380", "dist-381", "dist-382", "dist-383", "dist-384", "dist-385", "dist-386", "dist-387", "dist-388", "dist-389", "dist-390", "dist-391", "dist-392", "dist-393", "dist-394", "dist-395", "dist-396", "dist-397", "dist-398", "dist-399", "dist-400", "dist-401", "dist-402", "dist-403", "dist-404", "dist-405", "dist-406", "dist-407", "dist-408", "dist-409", "dist-410", "dist-459", "dist-463", "dist-464", "dist-469", "dist-477", "dist-stelle-wine-co"].includes(d.id)) {
       if (init.related_wineries !== undefined && d.related_wineries !== init.related_wineries) {
         d.related_wineries = init.related_wineries;
         changed = true;
