@@ -113,6 +113,7 @@ function initApp() {
 
   render();
   updateSyncIndicator();
+  if (typeof loadRadarNews === 'function') loadRadarNews();
 
   // Si Google Firebase està connectat, arrencar sincronització en temps real
   if (state.firebaseConfig && state.firebaseDb) {
@@ -2055,6 +2056,14 @@ function renderTableView(distributors, container) {
                     ${d.status}
                   </span>
                   ${d.priority === 'Molt alta' ? '<span class="text-[9px] text-rose-700 font-extrabold">⭐ Prioritat Màxima</span>' : ''}
+                  ${(typeof getUnreadRadarCountForDistributor === 'function' && getUnreadRadarCountForDistributor(d.id) > 0) ? `
+                    <button type="button" onclick="event.stopPropagation(); openRadarForDistributor('${d.id}')"
+                      class="mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[10px] font-extrabold transition-colors"
+                      title="Veure novetats d'aquest distribuïdor al Radar">
+                      <span>📡</span>
+                      <span>${getUnreadRadarCountForDistributor(d.id) > 1 ? getUnreadRadarCountForDistributor(d.id) + ' Novetats' : 'Novetat'}</span>
+                    </button>
+                  ` : ''}
                 </div>
               </td>
               <td class="py-3 px-4 max-w-xs">
@@ -3731,6 +3740,7 @@ document.addEventListener('DOMContentLoaded', initApp);
 // NATIVE iOS & MOBILE ENHANCEMENTS
 // ==========================================
 function mobileNavSelect(tab) {
+  if (typeof switchMainSection === 'function' && typeof radarState !== 'undefined' && radarState.activeSection === 'radar') switchMainSection('directori');
   setMainTab(tab);
   
   // Desplaçament suau cap al selector de filtres o distribuïdors

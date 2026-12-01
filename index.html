@@ -44,7 +44,7 @@
   <!-- Leaflet (mapa interactiu, gratuït, sense API key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="map.css?v=97">
+  <link rel="stylesheet" href="map.css?v=98">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
@@ -139,6 +139,21 @@
         </div>
       </div>
 
+      <!-- Navegació Principal: Directori vs Radar de Notícies -->
+      <div class="flex items-center bg-stone-800/90 p-1 rounded-xl border border-stone-700/80 shrink-0">
+        <button id="nav-sec-directori" type="button" onclick="switchMainSection('directori')"
+          class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-700 text-white shadow-xs transition-all flex items-center gap-1.5">
+          <span>📋</span>
+          <span class="hidden sm:inline">Directori</span>
+        </button>
+        <button id="nav-sec-radar" type="button" onclick="switchMainSection('radar')"
+          class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-stone-300 hover:text-white transition-all flex items-center gap-1.5">
+          <span>📡</span>
+          <span class="hidden sm:inline">Radar</span>
+          <span id="radar-unread-badge" class="hidden px-1.5 py-0.5 text-[10px] font-black leading-none bg-rose-600 text-white rounded-full">0</span>
+        </button>
+      </div>
+
       <!-- Cloud Sync & Main Actions (Disseny responsive fluid per PC, iPad i iPhone) -->
       <div class="flex items-center gap-1 sm:gap-2 lg:gap-2.5 shrink-0 ml-auto">
         <!-- Sincronització Firebase 100% interna (invisible a la interfície) -->
@@ -181,6 +196,8 @@
 
   <!-- Main Content Container -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 w-full flex-1">
+    <div id="section-radar" class="hidden space-y-5"></div>
+    <div id="section-directori">
     
     <!-- Stats Bar (Mobile-Optimized) -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
@@ -523,6 +540,7 @@
       <!-- Will be injected by app.js -->
     </div>
 
+    </div>
   </main>
 
   <!-- ========================================== -->
@@ -1105,8 +1123,9 @@ const firebaseConfig = {
         <button id="settab-security" onclick="switchSettingsTab('security')" class="settings-tab px-3.5 py-2 font-bold text-xs rounded-t-xl transition-all text-stone-500 hover:text-stone-800">
           🔐 Contrasenya & Seguretat
         </button>
-        <!-- Pestanya núvol oculta perquè la sincronització és 100% interna -->
-        <button id="settab-cloud" class="hidden"></button>
+        <button id="settab-cloud" onclick="switchSettingsTab('cloud')" class="settings-tab px-3.5 py-2 font-bold text-xs rounded-t-xl transition-all text-stone-500 hover:text-stone-800">
+          ☁️ Supabase (Radar)
+        </button>
         <button id="settab-ai" onclick="switchSettingsTab('ai')" class="settings-tab px-3.5 py-2 font-bold text-xs rounded-t-xl transition-all text-stone-500 hover:text-stone-800">
           ✨ Clau IA Gemini
         </button>
@@ -1315,8 +1334,9 @@ const firebaseConfig = {
   </nav>
 
   <!-- Scripts -->
-  <script src="data.js?v=97"></script>
-  <script src="map.js?v=97"></script>
-  <script src="app.js?v=97"></script>
+  <script src="data.js?v=98"></script>
+  <script src="map.js?v=98"></script>
+  <script src="radar.js?v=98"></script>
+  <script src="app.js?v=98"></script>
 </body>
 </html>

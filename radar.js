@@ -1,0 +1,591 @@
+// ========================================================
+// MÒDUL RADAR DE NOTÍCIES / ACTUALITAT D'IMPORTADORS
+// ========================================================
+
+const RADAR_CACHE_KEY = 'crm_radar_noticies_v1';
+
+const radarState = {
+  activeSection: 'directori', // 'directori' | 'radar'
+  items: [],
+  unreadByDist: new Map(),
+  filterCategory: 'all_unread', // 'all_unread' | 'viatge_espanya' | 'nou_celler' | 'esdeveniment'
+  filterDistributorId: null,
+  searchQuery: '',
+  showRead: false,
+  loading: false,
+  syncing: false,
+  expandedCaptions: new Set()
+};
+
+const RADAR_CAT_META = {
+  viatge_espanya: {
+    label: '📍 A Catalunya / Espanya',
+    shortLabel: '📍 Viatge a Espanya',
+    badgeClass: 'bg-amber-50 text-amber-900 border-amber-300',
+    accentBorder: 'border-l-amber-600'
+  },
+  nou_celler: {
+    label: '🍾 Nous Cellers',
+    shortLabel: '🍾 Nou Celler',
+    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    accentBorder: 'border-l-emerald-600'
+  },
+  esdeveniment: {
+    label: '🥂 Esdeveniments',
+    shortLabel: '🥂 Esdeveniment',
+    badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
+    accentBorder: 'border-l-sky-600'
+  }
+};
+
+function escRadarHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatRadarDate(isoStr) {
+  if (!isoStr) return '';
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return '';
+  const diffMs = Date.now() - d.getTime();
+  const diffH = Math.floor(diffMs / 3600000);
+  const diffD = Math.floor(diffMs / 86400000);
+  const exact = d.toLocaleDateString('ca-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+  if (diffH < 1) return `Fa menys d'1h · ${exact}`;
+  if (diffH < 24) return `Fa ${diffH}h · ${exact}`;
+  if (diffD === 1) return `Ahir · ${exact}`;
+  if (diffD < 7) return `Fa ${diffD} dies · ${exact}`;
+  return exact;
+}
+
+function rebuildRadarIndex() {
+  const map = new Map();
+  let totalUnread = 0;
+  for (const item of radarState.items) {
+    if (!item.llegit) {
+      totalUnread++;
+      map.set(item.distribuidor_id, (map.get(item.distribuidor_id) || 0) + 1);
+    }
+  }
+  radarState.unreadByDist = map;
+  updateRadarBadges(totalUnread);
+}
+
+function getUnreadRadarCountForDistributor(distId) {
+  return radarState.unreadByDist.get(distId) || 0;
+}
+
+function updateRadarBadges(countOverride) {
+  const totalUnread = typeof countOverride === 'number'
+    ? countOverride
+    : radarState.items.filter(i => !i.llegit).length;
+
+  ['radar-unread-badge', 'radar-unread-badge-mob'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (totalUnread > 0) {
+      el.textContent = totalUnread > 99 ? '99+' : String(totalUnread);
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  });
+}
+
+function saveRadarCache() {
+  try {
+    localStorage.setItem(RADAR_CACHE_KEY, JSON.stringify(radarState.items));
+  } catch (e) {}
+}
+
+function loadRadarCache() {
+  try {
+    const raw = localStorage.getItem(RADAR_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        radarState.items = parsed;
+        rebuildRadarIndex();
+      }
+    }
+  } catch (e) {}
+}
+
+async function loadRadarNews() {
+  loadRadarCache();
+  if (state.supabaseClient) {
+    radarState.loading = true;
+    if (radarState.activeSection === 'radar') renderRadarSection();
+    try {
+      const { data, error } = await state.supabaseClient
+        .from('radar_noticies')
+        .select('*')
+        .order('data_publicacio', { ascending: false })
+        .limit(200);
+      if (error) throw error;
+      radarState.items = Array.isArray(data) ? data : [];
+      saveRadarCache();
+      rebuildRadarIndex();
+    } catch (err) {
+      console.warn('Error carregant radar_noticies de Supabase:', err);
+    } finally {
+      radarState.loading = false;
+    }
+  } else {
+    rebuildRadarIndex();
+  }
+
+  if (radarState.activeSection === 'radar') {
+    renderRadarSection();
+  } else if (typeof renderDistributorsList === 'function' && state.viewMode === 'table') {
+    renderDistributorsList();
+  }
+}
+
+async function triggerRadarSync() {
+  if (radarState.syncing) return;
+  if (!state.supabaseClient) {
+    showToast('Connecta primer el teu projecte Supabase a Configuració → Supabase (Radar).', 'info');
+    if (typeof openSettingsModal === 'function') openSettingsModal('cloud');
+    return;
+  }
+
+  radarState.syncing = true;
+  renderRadarSection();
+  showToast('Actualitzant Radar amb Apify i Gemini 2.5 Flash...', 'info');
+
+  try {
+    const { data, error } = await state.supabaseClient.functions.invoke('sync-radar-noticies', {
+      body: { limit: 20 }
+    });
+    if (error) throw error;
+    if (data && data.ok === false) throw new Error(data.error || 'Error desconegut a la Edge Function');
+
+    await loadRadarNews();
+    const created = data?.alerts_created ?? 0;
+    const scanned = data?.scanned_accounts ?? 0;
+    showToast(
+      created > 0
+        ? `Radar actualitzat: ${created} noves alertes detectades (${scanned} comptes revisats).`
+        : `Radar actualitzat (${scanned} comptes revisats, cap novetat rellevant nova).`,
+      'success'
+    );
+  } catch (err) {
+    console.error('Error sincronitzant Radar:', err);
+    showToast(`No s'ha pogut executar sync-radar-noticies: ${err.message || err}`, 'error');
+  } finally {
+    radarState.syncing = false;
+    renderRadarSection();
+  }
+}
+
+async function toggleRadarRead(id, nextLlegit) {
+  const item = radarState.items.find(x => String(x.id) === String(id));
+  if (!item) return;
+
+  item.llegit = !!nextLlegit;
+  saveRadarCache();
+  rebuildRadarIndex();
+  renderRadarSection();
+
+  if (state.supabaseClient && !String(id).startsWith('demo-')) {
+    try {
+      const { error } = await state.supabaseClient
+        .from('radar_noticies')
+        .update({ llegit: item.llegit })
+        .eq('id', id);
+      if (error) throw error;
+    } catch (err) {
+      console.error('Error actualitzant llegit a Supabase:', err);
+      showToast('Error guardant l\'estat a Supabase', 'error');
+    }
+  }
+}
+
+async function markAllRadarRead() {
+  const unreadIds = radarState.items.filter(x => !x.llegit).map(x => x.id);
+  if (unreadIds.length === 0) return;
+
+  radarState.items.forEach(x => { x.llegit = true; });
+  saveRadarCache();
+  rebuildRadarIndex();
+  renderRadarSection();
+  showToast(`${unreadIds.length} alertes marcades com a llegides.`, 'success');
+
+  if (state.supabaseClient) {
+    const realIds = unreadIds.filter(id => !String(id).startsWith('demo-'));
+    if (realIds.length > 0) {
+      try {
+        await state.supabaseClient
+          .from('radar_noticies')
+          .update({ llegit: true })
+          .in('id', realIds);
+      } catch (err) {
+        console.warn('Error marcant tot com a llegit a Supabase:', err);
+      }
+    }
+  }
+}
+
+function toggleRadarCaption(id) {
+  const sid = String(id);
+  if (radarState.expandedCaptions.has(sid)) {
+    radarState.expandedCaptions.delete(sid);
+  } else {
+    radarState.expandedCaptions.add(sid);
+  }
+  renderRadarSection();
+}
+
+function setRadarCategoryFilter(cat) {
+  radarState.filterCategory = cat;
+  renderRadarSection();
+}
+
+function handleRadarSearch(val) {
+  radarState.searchQuery = val || '';
+  renderRadarSection();
+}
+
+function toggleRadarShowRead() {
+  radarState.showRead = !radarState.showRead;
+  renderRadarSection();
+}
+
+function clearRadarDistributorFilter() {
+  radarState.filterDistributorId = null;
+  renderRadarSection();
+}
+
+function switchMainSection(section) {
+  radarState.activeSection = section === 'radar' ? 'radar' : 'directori';
+  const dirEl = document.getElementById('section-directori');
+  const radEl = document.getElementById('section-radar');
+  const btnDir = document.getElementById('nav-sec-directori');
+  const btnRad = document.getElementById('nav-sec-radar');
+
+  if (radarState.activeSection === 'radar') {
+    if (dirEl) dirEl.classList.add('hidden');
+    if (radEl) radEl.classList.remove('hidden');
+    if (btnDir) btnDir.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-stone-300 hover:text-white transition-all flex items-center gap-1.5';
+    if (btnRad) btnRad.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-700 text-white shadow-xs transition-all flex items-center gap-1.5';
+    renderRadarSection();
+  } else {
+    if (radEl) radEl.classList.add('hidden');
+    if (dirEl) dirEl.classList.remove('hidden');
+    if (btnDir) btnDir.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-700 text-white shadow-xs transition-all flex items-center gap-1.5';
+    if (btnRad) btnRad.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-stone-300 hover:text-white transition-all flex items-center gap-1.5';
+    if (typeof renderDistributorsList === 'function') renderDistributorsList();
+  }
+}
+
+function openRadarForDistributor(distId) {
+  radarState.filterDistributorId = distId;
+  radarState.filterCategory = 'all_unread';
+  radarState.searchQuery = '';
+  radarState.showRead = true; // Mostrar totes les d'aquest distribuïdor (llegides i no llegides)
+  switchMainSection('radar');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function loadDemoRadarItems() {
+  const findByName = (q) => (state.distributors || []).find(d => (d.name || '').toLowerCase().includes(q.toLowerCase()));
+  const d1 = findByName('Indigo Wine') || (state.distributors || [])[0];
+  const d2 = findByName('Skurnik') || (state.distributors || [])[1];
+  const d3 = findByName('La Buena Vida') || (state.distributors || [])[2];
+  const now = Date.now();
+
+  const demos = [
+    d1 && {
+      id: 'demo-1',
+      distribuidor_id: d1.id,
+      categoria: 'viatge_espanya',
+      resum_ia: `L'equip de compres d'${d1.name} viatja al Penedès i a la Barcelona Wine Week la setmana vinent buscant nous projectes d'escumosos ecològics.`,
+      text_original: `Packing our bags for Barcelona & Penedès next week! Looking forward to visiting our growers and discovering new sparkling terroir projects at Barcelona Wine Week. #BWW #Penedes #Corpinnat`,
+      url_post: d1.instagram || 'https://www.instagram.com/',
+      imatge_url: '',
+      data_publicacio: new Date(now - 5 * 3600000).toISOString(),
+      llegit: false
+    },
+    d2 && {
+      id: 'demo-2',
+      distribuidor_id: d2.id,
+      categoria: 'nou_celler',
+      resum_ia: `${d2.name} destaca l'auge d'escumosos de mètode tradicional i vins de mínima intervenció catalans dins la seva selecció de primavera.`,
+      text_original: `Spring sparkling lineup is here! So excited to spotlight artisan long-aged traditional method sparkling wines from Catalonia alongside our grower Champagne portfolio.`,
+      url_post: d2.instagram || 'https://www.instagram.com/',
+      imatge_url: '',
+      data_publicacio: new Date(now - 28 * 3600000).toISOString(),
+      llegit: false
+    },
+    d3 && {
+      id: 'demo-3',
+      distribuidor_id: d3.id,
+      categoria: 'esdeveniment',
+      resum_ia: `${d3.name} organitza el seu tast anual de portfoli professional per a sommeliers i restauradors amb focus en petits vignerons espanyols.`,
+      text_original: `Save the date! Our annual Spring Portfolio Tasting for sommeliers and wine buyers takes place next month featuring over 30 artisan Spanish producers.`,
+      url_post: d3.instagram || 'https://www.instagram.com/',
+      imatge_url: '',
+      data_publicacio: new Date(now - 64 * 3600000).toISOString(),
+      llegit: false
+    }
+  ].filter(Boolean);
+
+  radarState.items = demos;
+  saveRadarCache();
+  rebuildRadarIndex();
+  renderRadarSection();
+  showToast('Carregats 3 exemples de prova del Radar (només locals).', 'success');
+}
+
+function getDistributorByIdSafe(distId) {
+  return (state.distributors || []).find(d => d.id === distId) || null;
+}
+
+function renderRadarSection() {
+  const container = document.getElementById('section-radar');
+  if (!container) return;
+
+  const items = radarState.items || [];
+  const unreadItems = items.filter(i => !i.llegit);
+  const countUnread = unreadItems.length;
+  const countViatge = unreadItems.filter(i => i.categoria === 'viatge_espanya').length;
+  const countCeller = unreadItems.filter(i => i.categoria === 'nou_celler').length;
+  const countEvent = unreadItems.filter(i => i.categoria === 'esdeveniment').length;
+
+  // Filtrar items per mostrar al mur cronològic
+  const q = (radarState.searchQuery || '').toLowerCase().trim();
+  const filtered = items.filter(item => {
+    if (radarState.filterDistributorId && item.distribuidor_id !== radarState.filterDistributorId) {
+      return false;
+    }
+    if (!radarState.showRead && item.llegit) {
+      return false;
+    }
+    if (radarState.filterCategory === 'viatge_espanya' && item.categoria !== 'viatge_espanya') return false;
+    if (radarState.filterCategory === 'nou_celler' && item.categoria !== 'nou_celler') return false;
+    if (radarState.filterCategory === 'esdeveniment' && item.categoria !== 'esdeveniment') return false;
+
+    if (q) {
+      const dist = getDistributorByIdSafe(item.distribuidor_id);
+      const hay = [
+        dist ? dist.name : '',
+        dist ? dist.country : '',
+        dist ? dist.city : '',
+        item.resum_ia || '',
+        item.text_original || ''
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const activeDistFilter = radarState.filterDistributorId ? getDistributorByIdSafe(radarState.filterDistributorId) : null;
+  const supabaseConnected = !!(state.supabaseClient && state.supabaseConfig && state.supabaseConfig.connected);
+
+  const kpiCard = (catKey, icon, title, count, activeRing, iconBg) => {
+    const isActive = radarState.filterCategory === catKey;
+    return `
+      <button type="button" onclick="setRadarCategoryFilter('${catKey}')"
+        class="text-left p-4 rounded-2xl border transition-all active:scale-[0.99] ${
+          isActive
+            ? 'bg-amber-50/80 border-amber-600 ring-2 ' + activeRing + ' shadow-sm'
+            : 'bg-white border-stone-200 hover:border-amber-400 shadow-2xs'
+        }">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">${title}</span>
+          <span class="w-7 h-7 rounded-xl ${iconBg} flex items-center justify-center text-sm shrink-0">${icon}</span>
+        </div>
+        <div class="text-2xl font-black text-stone-900 mt-1.5">${count}</div>
+      </button>
+    `;
+  };
+
+  container.innerHTML = `
+    <!-- Capçalera del Radar -->
+    <div class="bg-white rounded-3xl border border-stone-200 shadow-xs p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-9 h-9 rounded-2xl bg-amber-900 text-amber-200 flex items-center justify-center text-lg shadow-xs">📡</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-stone-900 leading-tight">Radar de Notícies</h2>
+              <p class="text-xs text-stone-500">Monitorització d'Instagram dels teus importadors i distribuïdors amb filtre IA (Gemini 2.5 Flash)</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          ${countUnread > 0 ? `
+            <button type="button" onclick="markAllRadarRead()" class="px-3.5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold rounded-xl transition-all">
+              ✓ Marcar tot llegit
+            </button>
+          ` : ''}
+          <button type="button" onclick="triggerRadarSync()" ${radarState.syncing ? 'disabled' : ''}
+            class="px-4 py-2.5 bg-gradient-to-r from-amber-700 to-amber-900 hover:from-amber-600 hover:to-amber-800 disabled:opacity-60 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-2 transition-all active:scale-95">
+            ${radarState.syncing
+              ? '<span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span>Escanejant Instagram...</span>'
+              : '<span>📡</span><span>Actualitzar Radar ara</span>'}
+          </button>
+        </div>
+      </div>
+
+      ${!supabaseConnected ? `
+        <div class="mt-4 p-3.5 bg-amber-50/80 border border-amber-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="text-amber-950">
+            <span class="font-bold">Connexió Supabase pendent:</span> per rebre alertes reals d'Instagram (Apify + Gemini), connecta el teu projecte Supabase a <strong>Configuració → Supabase (Radar)</strong>.
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openSettingsModal('cloud')" class="px-3 py-1.5 bg-amber-800 hover:bg-amber-900 text-white font-bold rounded-xl transition-all">
+              Configurar Supabase
+            </button>
+            ${items.length === 0 ? `
+              <button type="button" onclick="loadDemoRadarItems()" class="px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-bold rounded-xl transition-all">
+                Veure exemples
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      ` : ''}
+
+      <!-- 4 Targetes de Resum Ràpid (Filtres clicables) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        ${kpiCard('all_unread', '🔔', 'No llegides', countUnread, 'ring-amber-200', 'bg-rose-50 text-rose-700')}
+        ${kpiCard('viatge_espanya', '📍', 'A Catalunya / Espanya', countViatge, 'ring-amber-200', 'bg-amber-100 text-amber-800')}
+        ${kpiCard('nou_celler', '🍾', 'Nous Cellers', countCeller, 'ring-emerald-200', 'bg-emerald-50 text-emerald-700')}
+        ${kpiCard('esdeveniment', '🥂', 'Esdeveniments', countEvent, 'ring-sky-200', 'bg-sky-50 text-sky-700')}
+      </div>
+
+      <!-- Barra de cerca i control de llegides -->
+      <div class="mt-4 pt-4 border-t border-stone-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative flex-1">
+          <input type="text" value="${escRadarHtml(radarState.searchQuery)}" oninput="handleRadarSearch(this.value)"
+            placeholder="Cerca per nom d'importador, país o paraula clau..."
+            class="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-700">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs">🔍</span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          ${activeDistFilter ? `
+            <button type="button" onclick="clearRadarDistributorFilter()"
+              class="px-3 py-1.5 bg-amber-100 text-amber-950 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5">
+              <span>Distribuïdor: ${escRadarHtml(activeDistFilter.name)}</span>
+              <span class="font-black">×</span>
+            </button>
+          ` : ''}
+          <button type="button" onclick="toggleRadarShowRead()"
+            class="px-3 py-2 rounded-xl border text-xs font-bold transition-all ${
+              radarState.showRead
+                ? 'bg-stone-800 text-white border-stone-800'
+                : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50'
+            }">
+            ${radarState.showRead ? '👁️ Mostrant també arxivades' : '📦 Mostrar arxivades / llegides'}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mur Cronològic d'Alertes -->
+    <div class="space-y-3.5">
+      ${radarState.loading ? `
+        <div class="bg-white rounded-3xl border border-stone-200 p-10 text-center text-stone-500 text-xs font-semibold">
+          Carregant alertes del Radar...
+        </div>
+      ` : filtered.length === 0 ? `
+        <div class="bg-white rounded-3xl border border-dashed border-stone-300 p-12 text-center">
+          <div class="w-14 h-14 mx-auto mb-3 bg-amber-50 rounded-2xl flex items-center justify-center text-2xl">📡</div>
+          <h3 class="text-base font-bold text-stone-800">Cap alerta pendent amb aquest filtre</h3>
+          <p class="text-xs text-stone-500 max-w-md mx-auto mt-1">
+            ${items.length === 0
+              ? 'Prem «Actualitzar Radar ara» per escanejar els comptes d\'Instagram dels teus importadors o carrega exemples per provar la interfície.'
+              : 'No hi ha alertes que coincideixin amb la categoria o cerca seleccionada. Pots activar «Mostrar arxivades» o canviar el filtre.'}
+          </p>
+          ${items.length === 0 ? `
+            <div class="mt-4 flex items-center justify-center gap-2">
+              <button type="button" onclick="loadDemoRadarItems()" class="px-4 py-2 bg-stone-900 hover:bg-black text-white text-xs font-bold rounded-xl transition-all">
+                Carregar exemples de prova
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      ` : filtered.map(item => {
+        const dist = getDistributorByIdSafe(item.distribuidor_id);
+        const distName = dist ? dist.name : item.distribuidor_id;
+        const distCountry = dist ? dist.country : '';
+        const distLoc = dist && typeof formatDistributorLocation === 'function' ? formatDistributorLocation(dist) : '';
+        const flag = dist && typeof getCountryFlag === 'function' ? getCountryFlag(distCountry) : '🌍';
+        const meta = RADAR_CAT_META[item.categoria] || RADAR_CAT_META.nou_celler;
+        const isExpanded = radarState.expandedCaptions.has(String(item.id));
+        const hasCaption = !!(item.text_original && item.text_original.trim());
+
+        return `
+          <article class="bg-white rounded-3xl border border-stone-200 border-l-4 ${meta.accentBorder} shadow-2xs p-4 sm:p-5 transition-all ${item.llegit ? 'opacity-65' : ''}">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center flex-wrap gap-2">
+                  <button type="button" onclick="openDetailModal('${escRadarHtml(item.distribuidor_id)}')"
+                    class="text-base font-black text-stone-900 hover:text-amber-800 transition-colors text-left">
+                    ${escRadarHtml(distName)}
+                  </button>
+                  <span class="text-xs font-semibold text-stone-500 flex items-center gap-1">
+                    <span>${flag}</span>
+                    <span>${escRadarHtml(distCountry)}${distLoc ? ' · ' + escRadarHtml(distLoc) : ''}</span>
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${meta.badgeClass}">
+                    ${meta.shortLabel}
+                  </span>
+                  ${item.llegit ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-500 border border-stone-200">Llegit</span>' : ''}
+                </div>
+                <div class="text-[11px] text-stone-400 font-medium mt-1">${formatRadarDate(item.data_publicacio)}</div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                ${item.url_post ? `
+                  <a href="${escRadarHtml(item.url_post)}" target="_blank" rel="noopener noreferrer"
+                    class="px-3 py-1.5 bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 text-white text-xs font-bold rounded-xl shadow-2xs flex items-center gap-1.5 transition-all">
+                    <span>Obrir a Instagram</span>
+                    <span>↗</span>
+                  </a>
+                ` : ''}
+                <button type="button" onclick="toggleRadarRead('${escRadarHtml(item.id)}', ${item.llegit ? 'false' : 'true'})"
+                  class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
+                    item.llegit
+                      ? 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-200'
+                      : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
+                  }">
+                  ${item.llegit ? '↩ Reobrir' : '✓ Llegit / Arxivar'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Resum IA destacat -->
+            <div class="mt-3 p-3.5 bg-stone-50/90 rounded-2xl border border-stone-200/70 flex flex-col sm:flex-row gap-3 items-start">
+              ${item.imatge_url ? `
+                <img src="${escRadarHtml(item.imatge_url)}" alt="" loading="lazy" class="w-16 h-16 rounded-xl object-cover border border-stone-200 shrink-0">
+              ` : ''}
+              <p class="text-sm font-medium text-stone-800 leading-relaxed flex-1">
+                ${escRadarHtml(item.resum_ia)}
+              </p>
+            </div>
+
+            ${hasCaption ? `
+              <div class="mt-2.5">
+                <button type="button" onclick="toggleRadarCaption('${escRadarHtml(item.id)}')"
+                  class="text-[11px] font-bold text-stone-500 hover:text-amber-800 transition-colors">
+                  ${isExpanded ? '▾ Amagar text original del post' : '▸ Veure text original del post (caption)'}
+                </button>
+                ${isExpanded ? `
+                  <div class="mt-2 p-3 bg-white rounded-xl border border-stone-200 text-xs text-stone-600 whitespace-pre-line leading-relaxed">
+                    ${escRadarHtml(item.text_original)}
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
