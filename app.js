@@ -1287,8 +1287,8 @@ function formatDistributorLocation(d) {
   }
 }
 
-const DATA_REV = 83;
-const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308', 'dist-105', 'dist-113', 'dist-128', 'dist-447'];
+const DATA_REV = 84;
+const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308', 'dist-105', 'dist-113', 'dist-128', 'dist-447', 'dist-136', 'dist-137', 'dist-139', 'dist-140', 'dist-143', 'dist-147', 'dist-151'];
 const USER_DELETED_KEY = 'crm_deleted_distributors_v1';
 
 function getUserDeletedIds() {
@@ -1493,6 +1493,14 @@ function sanitizeDistributorsData(list) {
 
     // Rev. 83: carteres reals verificades dels 25 distribuïdors de la resta de Catalunya
     if (rev < 83 && ["dist-130", "dist-131", "dist-132", "dist-133", "dist-134", "dist-135", "dist-136", "dist-137", "dist-138", "dist-139", "dist-140", "dist-141", "dist-142", "dist-143", "dist-144", "dist-145", "dist-146", "dist-147", "dist-148", "dist-149", "dist-150", "dist-151", "dist-152", "dist-206", "dist-465"].includes(d.id)) {
+      if (init.related_wineries !== undefined && d.related_wineries !== init.related_wineries) {
+        d.related_wineries = init.related_wineries;
+        changed = true;
+      }
+    }
+
+    // Rev. 84: carteres reals verificades dels 126 distribuïdors de la resta d'Espanya
+    if (rev < 84 && ["dist-59", "dist-60", "dist-61", "dist-62", "dist-63", "dist-64", "dist-65", "dist-66", "dist-67", "dist-68", "dist-69", "dist-70", "dist-71", "dist-72", "dist-73", "dist-74", "dist-75", "dist-76", "dist-77", "dist-78", "dist-79", "dist-80", "dist-81", "dist-82", "dist-83", "dist-84", "dist-85", "dist-86", "dist-87", "dist-88", "dist-89", "dist-90", "dist-92", "dist-93", "dist-94", "dist-95", "dist-153", "dist-154", "dist-155", "dist-156", "dist-157", "dist-159", "dist-160", "dist-161", "dist-162", "dist-163", "dist-164", "dist-165", "dist-166", "dist-167", "dist-168", "dist-169", "dist-170", "dist-171", "dist-172", "dist-173", "dist-174", "dist-175", "dist-176", "dist-177", "dist-178", "dist-179", "dist-180", "dist-181", "dist-182", "dist-183", "dist-184", "dist-185", "dist-186", "dist-187", "dist-188", "dist-189", "dist-190", "dist-191", "dist-192", "dist-193", "dist-194", "dist-195", "dist-196", "dist-197", "dist-198", "dist-199", "dist-200", "dist-201", "dist-202", "dist-203", "dist-204", "dist-205", "dist-411", "dist-412", "dist-413", "dist-415", "dist-428", "dist-429", "dist-430", "dist-431", "dist-432", "dist-433", "dist-434", "dist-435", "dist-436", "dist-437", "dist-438", "dist-440", "dist-441", "dist-442", "dist-443", "dist-444", "dist-445", "dist-446", "dist-448", "dist-449", "dist-450", "dist-451", "dist-452", "dist-453", "dist-454", "dist-455", "dist-456", "dist-457", "dist-458", "dist-466", "dist-467", "dist-470", "dist-472", "dist-474"].includes(d.id)) {
       if (init.related_wineries !== undefined && d.related_wineries !== init.related_wineries) {
         d.related_wineries = init.related_wineries;
         changed = true;
