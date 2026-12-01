@@ -933,11 +933,34 @@ WINERY_CATEGORIES.forEach((cat, catIdx) => {
   });
 });
 
+let _lastWineryPoolSig = '';
+
 function updateWineryFilterDropdown() {
   const winerySelect = document.getElementById('filter-winery');
   if (!winerySelect) return;
 
+  const totalLbl = document.getElementById('subpanel-total-label');
+  if (totalLbl) {
+    totalLbl.textContent = `${state.distributors.length} distribuïdors i importadors`;
+  }
+
   const wineryPool = getFilteredDistributors({ ignoreWinery: true });
+  const currentWinery = state.filterWinery || 'Tots';
+  const poolSig = `${wineryPool.length}|${state.distributors.length}|${state.activeTab}|${state.filterCountry}|${state.filterProvince}|${state.filterCity}|${state.filterZone}|${state.filterRegion}|${state.filterStatus}|${state.filterSpecialty}|${state.searchQuery}|${state.quickOnlyCasajou}|${state.quickOnlyActive}|${state.quickOnlyInstagram}|${state.quickOnlyPriority}|${wineryPool[0] ? wineryPool[0].id : ''}|${wineryPool.length ? wineryPool[wineryPool.length - 1].id : ''}`;
+
+  if (poolSig === _lastWineryPoolSig && winerySelect.options.length > 1) {
+    if (winerySelect.value !== currentWinery) {
+      // Assegurar que existeix l'opció abans d'assignar
+      const hasOpt = Array.from(winerySelect.options).some(o => o.value === currentWinery);
+      if (hasOpt) {
+        winerySelect.value = currentWinery;
+        return;
+      }
+    } else {
+      return;
+    }
+  }
+  _lastWineryPoolSig = poolSig;
   const catCounts = WINERY_CATEGORIES.map(cat => new Array(cat.entries.length).fill(0));
   const otherGroups = new Map();
 
@@ -993,7 +1016,6 @@ function updateWineryFilterDropdown() {
     }
   }
 
-  const currentWinery = state.filterWinery || 'Tots';
   const allLabels = new Set();
   const builtGroups = [];
 
@@ -1036,10 +1058,6 @@ function updateWineryFilterDropdown() {
   });
   winerySelect.innerHTML = htmlOpts;
 
-  const totalLbl = document.getElementById('subpanel-total-label');
-  if (totalLbl) {
-    totalLbl.textContent = `${state.distributors.length} distribuïdors i importadors`;
-  }
 }
 
 function renderFilters() {
@@ -1466,17 +1484,92 @@ function renderDistributorsList() {
     return;
   }
 
-  if (state.viewMode === 'map') {
-    renderMapView(filtered, container);
-  } else if (state.viewMode === 'table') {
-    renderTableView(filtered, container);
-  } else if (state.viewMode === 'grid-large') {
-    renderLargeGridView(filtered, container);
-  } else {
-    renderGridView(filtered, container);
+  if (window._listObserver) {
+    window._listObserver.disconnect();
+    window._listObserver = null;
   }
 
-  if (window.lucide) lucide.createIcons();
+  if (state.viewMode === 'map') {
+    renderMapView(filtered, container);
+    return;
+  }
+
+  const PAGE_SIZE = 48;
+  window._pagedFiltered = filtered;
+  window._pagedRendered = Math.min(PAGE_SIZE, filtered.length);
+  const initialSlice = filtered.slice(0, window._pagedRendered);
+
+  if (state.viewMode === 'table') {
+    renderTableView(initialSlice, container);
+  } else if (state.viewMode === 'grid-large') {
+    renderLargeGridView(initialSlice, container);
+  } else {
+    renderGridView(initialSlice, container);
+  }
+
+  appendLoadMoreControl(container);
+}
+
+function appendLoadMoreControl(container) {
+  const existing = document.getElementById('load-more-wrap');
+  if (existing) existing.remove();
+  const filtered = window._pagedFiltered || [];
+  const rendered = window._pagedRendered || 0;
+  if (rendered >= filtered.length) return;
+
+  const remaining = filtered.length - rendered;
+  const wrap = document.createElement('div');
+  wrap.id = 'load-more-wrap';
+  wrap.className = 'col-span-full flex justify-center py-6';
+  wrap.innerHTML = `<button type="button" onclick="loadMoreDistributors()" class="px-5 py-2.5 bg-white hover:bg-stone-100 text-stone-700 font-bold text-xs rounded-xl border border-stone-200 shadow-2xs transition-all">Mostrar-ne més (${remaining} restants)</button>`;
+  container.appendChild(wrap);
+
+  if ('IntersectionObserver' in window) {
+    window._listObserver = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        loadMoreDistributors();
+      }
+    }, { rootMargin: '500px' });
+    window._listObserver.observe(wrap);
+  }
+}
+
+function loadMoreDistributors() {
+  const filtered = window._pagedFiltered || [];
+  const rendered = window._pagedRendered || 0;
+  if (rendered >= filtered.length) return;
+
+  const PAGE_SIZE = 48;
+  const nextEnd = Math.min(rendered + PAGE_SIZE, filtered.length);
+  const nextSlice = filtered.slice(rendered, nextEnd);
+  window._pagedRendered = nextEnd;
+
+  const container = document.getElementById('distributors-container');
+  if (!container) return;
+  const oldWrap = document.getElementById('load-more-wrap');
+  if (oldWrap) oldWrap.remove();
+  if (window._listObserver) {
+    window._listObserver.disconnect();
+    window._listObserver = null;
+  }
+
+  const tmp = document.createElement('div');
+  if (state.viewMode === 'table') {
+    const tbody = container.querySelector('tbody');
+    if (tbody) {
+      renderTableView(nextSlice, tmp);
+      const newRows = tmp.querySelectorAll('tbody tr');
+      newRows.forEach(tr => tbody.appendChild(tr));
+    }
+  } else if (state.viewMode === 'grid-large') {
+    renderLargeGridView(nextSlice, tmp);
+    while (tmp.firstElementChild) container.appendChild(tmp.firstElementChild);
+  } else {
+    renderGridView(nextSlice, tmp);
+    while (tmp.firstElementChild) container.appendChild(tmp.firstElementChild);
+  }
+
+  appendLoadMoreControl(container);
 }
 
 function formatDistributorLocation(d) {
@@ -1890,17 +1983,17 @@ function renderGridView(distributors, container) {
               <a href="${d.website}" target="_blank" 
                  title="Visitar pàgina web" 
                  class="w-9.5 h-9.5 sm:w-8 sm:h-8 bg-stone-100 hover:bg-stone-200 active:bg-stone-300 text-stone-700 rounded-xl flex items-center justify-center transition-colors shadow-2xs active:scale-95">
-                <i data-lucide="globe" class="w-4.5 h-4.5 sm:w-4 sm:h-4"></i>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
               </a>
             ` : ''}
           </div>
 
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="deleteDistributor('${d.id}')" class="w-8.5 h-8.5 sm:w-7.5 sm:h-7.5 p-1.5 bg-rose-50 hover:bg-rose-100 active:bg-rose-200 text-rose-700 rounded-xl transition-all flex items-center justify-center border border-rose-200/80 active:scale-95" title="Eliminar distribuïdor">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
             </button>
             <button type="button" onclick="openEditDistributorModal('${d.id}')" class="px-2.5 py-2 sm:px-2.5 sm:py-1.5 bg-stone-100 hover:bg-stone-200 active:bg-stone-300 text-stone-700 font-bold rounded-xl transition-all flex items-center gap-1 text-xs sm:text-[11px] active:scale-95" title="Editar distribuïdor">
-              <i data-lucide="edit-3" class="w-3.5 h-3.5 text-stone-500"></i>
+              <svg class="w-3.5 h-3.5 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span>Editar</span>
             </button>
           </div>
@@ -1963,10 +2056,10 @@ function renderTableView(distributors, container) {
               <td class="py-3 px-4 text-right">
                 <div class="flex items-center justify-end gap-1.5" onclick="event.stopPropagation()">
                   <button type="button" onclick="deleteDistributor('${d.id}')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 rounded-lg transition-all flex items-center justify-center" title="Eliminar distribuïdor">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
                   </button>
                   <button type="button" onclick="openEditDistributorModal('${d.id}')" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold rounded-lg text-xs transition-all flex items-center gap-1" title="Editar distribuïdor">
-                    <i data-lucide="edit-3" class="w-3 h-3 text-stone-500"></i>
+                    <svg class="w-3 h-3 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                     <span>Editar</span>
                   </button>
                 </div>
@@ -2233,7 +2326,7 @@ function renderDetailModal() {
         <!-- Botons inferiors -->
         <div class="flex items-center justify-between pt-2">
           <button onclick="deleteDistributor('${d.id}')" class="px-4 py-2 text-rose-700 hover:bg-rose-50 text-xs font-bold rounded-xl border border-rose-200 transition-colors flex items-center gap-1.5">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Eliminar Distribuïdor
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg> Eliminar Distribuïdor
           </button>
           <div class="flex items-center gap-2">
             <button type="button" onclick="openEditDistributorModal('${d.id}')" class="px-4 py-2 bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
@@ -4307,17 +4400,17 @@ function renderLargeGridView(distributors, container) {
             ` : ''}
             ${d.website ? `
               <a href="${d.website}" target="_blank" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200 transition-colors" title="Web de l'empresa">
-                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
               </a>
             ` : ''}
           </div>
 
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" onclick="deleteDistributor('${d.id}')" class="p-2 text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 rounded-xl transition-colors flex items-center justify-center" title="Eliminar distribuïdor">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
             </button>
             <button type="button" onclick="openEditDistributorModal('${d.id}')" class="px-3 py-1.5 text-xs font-semibold text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 rounded-xl transition-colors flex items-center gap-1" title="Editar distribuïdor">
-              <i data-lucide="edit-3" class="w-3.5 h-3.5 text-stone-500"></i>
+              <svg class="w-3.5 h-3.5 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span>Editar</span>
             </button>
           </div>
