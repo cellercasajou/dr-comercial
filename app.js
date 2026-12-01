@@ -6,6 +6,10 @@
 const STORAGE_KEY = 'crm_sparkling_distributors_v45';
 const SUPABASE_CONFIG_KEY = 'crm_supabase_config_v1';
 const FIREBASE_CONFIG_KEY = 'crm_firebase_config_v1';
+const DEFAULT_SUPABASE_CONFIG = {
+  url: "https://nzwazvkldjbwtnjgyhen.supabase.co",
+  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im56d2F6dmtsZGpid3Ruamd5aGVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3Mzc2NjQsImV4cCI6MjEwMzMxMzY2NH0.IXa4YH5z3cbLEMcEIsI5GfhgIw1RyfOxCOxRCL6H2x4"
+};
 const DEFAULT_FIREBASE_CONFIG = {
   apiKey: "AIzaSyA3fyoWAb60NlytM5uBgzvoyCYZ4TtSe8E",
   authDomain: "dr-comercial.firebaseapp.com",
@@ -348,19 +352,59 @@ function switchCloudTab(tab) {
 function loadSupabaseConfig() {
   try {
     const saved = localStorage.getItem(SUPABASE_CONFIG_KEY);
+    let cfg = null;
     if (saved) {
-      state.supabaseConfig = JSON.parse(saved);
-      if (state.supabaseConfig.url && state.supabaseConfig.key && window.supabase) {
-        state.supabaseClient = window.supabase.createClient(
-          state.supabaseConfig.url,
-          state.supabaseConfig.key
-        );
-        state.supabaseConfig.connected = true;
-      }
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.url && parsed.key) cfg = parsed;
+      } catch (e) {}
+    }
+    if (!cfg) {
+      cfg = { url: DEFAULT_SUPABASE_CONFIG.url, key: DEFAULT_SUPABASE_CONFIG.key, connected: false };
+    }
+    state.supabaseConfig = cfg;
+    if (cfg.url && cfg.key && window.supabase) {
+      state.supabaseClient = window.supabase.createClient(cfg.url, cfg.key);
+      state.supabaseConfig.connected = true;
     }
   } catch (e) {
     console.error('Error carregant configuració de Supabase:', e);
   }
+}
+
+function saveSupabaseConfigFromSettingsModal() {
+  const urlInp = document.getElementById('settings-cloud-url');
+  const keyInp = document.getElementById('settings-cloud-key');
+  const url = (urlInp ? urlInp.value : '').trim().replace(/\/+$/, '');
+  const key = (keyInp ? keyInp.value : '').trim();
+  if (!url || !key) {
+    showToast("Introdueix tant la Project URL com l'Anon Key de Supabase.", 'error');
+    return;
+  }
+  try {
+    state.supabaseConfig = { url, key, connected: false };
+    if (window.supabase) {
+      state.supabaseClient = window.supabase.createClient(url, key);
+      state.supabaseConfig.connected = true;
+    }
+    localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify({ url, key }));
+    showToast('Supabase connectat correctament!', 'success');
+    if (typeof loadRadarNews === 'function') loadRadarNews();
+  } catch (e) {
+    console.error('Error connectant Supabase:', e);
+    showToast('Error connectant amb Supabase: ' + (e.message || e), 'error');
+  }
+}
+
+function resetDefaultSupabaseConfig() {
+  localStorage.removeItem(SUPABASE_CONFIG_KEY);
+  loadSupabaseConfig();
+  const urlInp = document.getElementById('settings-cloud-url');
+  const keyInp = document.getElementById('settings-cloud-key');
+  if (urlInp) urlInp.value = state.supabaseConfig.url || '';
+  if (keyInp) keyInp.value = state.supabaseConfig.key || '';
+  showToast('Credencials de Supabase per defecte restablertes!', 'success');
+  if (typeof loadRadarNews === 'function') loadRadarNews();
 }
 
 function loadDistributors() {
