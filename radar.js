@@ -432,23 +432,6 @@ function renderRadarSection() {
         </div>
       </div>
 
-      ${!supabaseConnected ? `
-        <div class="mt-4 p-3.5 bg-amber-50/80 border border-amber-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div class="text-amber-950">
-            <span class="font-bold">Connexió Supabase pendent:</span> per rebre alertes reals d'Instagram (Apify + Gemini), connecta el teu projecte Supabase a <strong>Configuració → Supabase (Radar)</strong>.
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="openSettingsModal('cloud')" class="px-3 py-1.5 bg-amber-800 hover:bg-amber-900 text-white font-bold rounded-xl transition-all">
-              Configurar Supabase
-            </button>
-            ${items.length === 0 ? `
-              <button type="button" onclick="loadDemoRadarItems()" class="px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-bold rounded-xl transition-all">
-                Veure exemples
-              </button>
-            ` : ''}
-          </div>
-        </div>
-      ` : ''}
 
       <!-- 4 Targetes de Resum Ràpid (Filtres clicables) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
