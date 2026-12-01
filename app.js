@@ -502,7 +502,7 @@ async function syncWithSupabase(silent = false) {
   }
 }
 
-const WINERY_GENERIC_SKIP = /(^vins\b|^vino|^wines?\b|^escumos|^cava\b|^champagne de|^selecci|^petits?\b|^cellers?\s+(de|familiars|independents|artesans)|^bodegas?\s+de\b|terrer|terroir|parcel|ecol[òo]gic|natural|biodin|m[èe]tode|llarga|refer[èe]ncies|projectes|^altres\b|\betc\b|\.\.\.|^i\s+altres|^de\s+petita|^producci|^viticult)/i;
+const WINERY_GENERIC_SKIP = /(^(s\.?a\.?u?\.?|s\.?l\.?u?\.?|s\.?r\.?l\.?|gmbh|ltd\.?|inc\.?|llc|pty|co\.?\s*kg)$|^vins\b|^vino|^wines?\b|^escumos|^cava\b|^champagne de|^selecci|^petits?\b|^cellers?\s+(de|familiars|independents|artesans)|^bodegas?\s+de\b|terrer|terroir|parcel|ecol[òo]gic|natural|biodin|m[èe]tode|llarga|refer[èe]ncies|projectes|^altres\b|\betc\b|\.\.\.|^i\s+altres|^de\s+petita|^producci|^viticult)/i;
 
 function normWineryText(s) {
   return String(s || '')
@@ -934,10 +934,38 @@ WINERY_CATEGORIES.forEach((cat, catIdx) => {
 });
 
 let _lastWineryPoolSig = '';
+const WINERY_SELECT_IDS = [
+  { id: 'corpinnat', elId: 'filter-winery-corpinnat', title: '🍾 Corpinnat' },
+  { id: 'champagne_vigneron', elId: 'filter-winery-champagne_vigneron', title: '🥂 Champagne Vigneron' },
+  { id: 'champagne_maison', elId: 'filter-winery-champagne_maison', title: '👑 Champagne Maison' },
+  { id: 'catalunya', elId: 'filter-winery-catalunya', title: '🍷 Catalunya' },
+  { id: 'espanya', elId: 'filter-winery-espanya', title: '🇪🇸 Espanya' },
+  { id: 'intl', elId: 'filter-winery-intl', title: '🌍 Internacionals' }
+];
+
+function syncWinerySelectHighlights(selectedWinery) {
+  WINERY_SELECT_IDS.forEach(s => {
+    const el = document.getElementById(s.elId);
+    if (!el) return;
+    const hasMatch = selectedWinery && selectedWinery !== 'Tots' && Array.from(el.options).some(o => o.value === selectedWinery);
+    if (hasMatch) {
+      el.value = selectedWinery;
+      el.className = 'winery-cat-select px-2.5 py-1.5 bg-amber-50 rounded-xl border-2 border-amber-700 shadow-2xs text-xs font-bold text-amber-950 focus:outline-none cursor-pointer max-w-[205px] truncate';
+    } else {
+      el.value = 'Tots';
+      el.className = 'winery-cat-select px-2.5 py-1.5 bg-white rounded-xl border border-stone-200 shadow-2xs text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-700 cursor-pointer max-w-[205px] truncate';
+    }
+  });
+}
+
+function handleCategoryWineryChange(catId, winery) {
+  setCorpinnatSubWinery(winery);
+  syncWinerySelectHighlights(winery);
+}
 
 function updateWineryFilterDropdown() {
-  const winerySelect = document.getElementById('filter-winery');
-  if (!winerySelect) return;
+  const firstEl = document.getElementById('filter-winery-corpinnat');
+  if (!firstEl) return;
 
   const totalLbl = document.getElementById('subpanel-total-label');
   if (totalLbl) {
@@ -948,23 +976,15 @@ function updateWineryFilterDropdown() {
   const currentWinery = state.filterWinery || 'Tots';
   const poolSig = `${wineryPool.length}|${state.distributors.length}|${state.activeTab}|${state.filterCountry}|${state.filterProvince}|${state.filterCity}|${state.filterZone}|${state.filterRegion}|${state.filterStatus}|${state.filterSpecialty}|${state.searchQuery}|${state.quickOnlyCasajou}|${state.quickOnlyActive}|${state.quickOnlyInstagram}|${state.quickOnlyPriority}|${wineryPool[0] ? wineryPool[0].id : ''}|${wineryPool.length ? wineryPool[wineryPool.length - 1].id : ''}`;
 
-  if (poolSig === _lastWineryPoolSig && winerySelect.options.length > 1) {
-    if (winerySelect.value !== currentWinery) {
-      // Assegurar que existeix l'opció abans d'assignar
-      const hasOpt = Array.from(winerySelect.options).some(o => o.value === currentWinery);
-      if (hasOpt) {
-        winerySelect.value = currentWinery;
-        return;
-      }
-    } else {
-      return;
-    }
+  if (poolSig === _lastWineryPoolSig && firstEl.options.length > 1) {
+    syncWinerySelectHighlights(currentWinery);
+    return;
   }
   _lastWineryPoolSig = poolSig;
+
   const catCounts = WINERY_CATEGORIES.map(cat => new Array(cat.entries.length).fill(0));
   const otherGroups = new Map();
 
-  // UNA SOLA PASSADA O(N) sobre wineryPool amb índex de categories O(1)
   for (let i = 0; i < wineryPool.length; i++) {
     const d = wineryPool[i];
     const c = getDistWineryCache(d);
@@ -976,7 +996,6 @@ function updateWineryFilterDropdown() {
     for (let k = 0; k < c.parts.length; k++) {
       const p = c.parts[k];
       let hit = WINERY_CAT_KEY_MAP.get(p.nk) || WINERY_CAT_CORE_MAP.get(p.ck);
-      // Fallback suau per noms compostos (ex: "Celler Pardas" o "R. López de Heredia Viña Tondonia")
       if (!hit) {
         for (let ci = 0; ci < WINERY_CATEGORIES.length && !hit; ci++) {
           const ents = WINERY_CATEGORIES[ci].entries;
@@ -1016,48 +1035,37 @@ function updateWineryFilterDropdown() {
     }
   }
 
-  const allLabels = new Set();
-  const builtGroups = [];
+  const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+  // Omplir els 5 desplegables de categories principals
   WINERY_CATEGORIES.forEach((cat, ci) => {
+    const meta = WINERY_SELECT_IDS[ci];
+    const el = document.getElementById(meta.elId);
+    if (!el) return;
     const items = [];
     for (let ei = 0; ei < cat.entries.length; ei++) {
       if (catCounts[ci][ei] > 0) {
-        const lbl = cat.entries[ei].label;
-        items.push({ label: lbl, count: catCounts[ci][ei] });
-        allLabels.add(lbl);
+        items.push({ label: cat.entries[ei].label, count: catCounts[ci][ei] });
       }
     }
-    if (items.length > 0) {
-      items.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
-      builtGroups.push({ label: cat.label, items });
-    }
+    items.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
+    el.innerHTML = `<option value="Tots">${meta.title} (${items.length})</option>` +
+      items.map(x => `<option value="${escAttr(x.label)}">${escAttr(x.label)} (${x.count})</option>`).join('');
   });
 
-  const otherItems = Array.from(otherGroups.values())
-    .map(g => ({ label: g.bestLabel, count: g.count }))
-    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
-  otherItems.forEach(x => allLabels.add(x.label));
-
-  if (currentWinery !== 'Tots' && !allLabels.has(currentWinery)) {
-    const exactCnt = wineryPool.filter(d => distributorMatchesWinery(d, currentWinery)).length;
-    otherItems.unshift({ label: currentWinery, count: exactCnt });
+  // Omplir el 6è desplegable (Internacionals): només cellers amb >= 2 distribuïdors (o tots si n'hi ha pocs) perquè sigui ultra lleuger!
+  const intlEl = document.getElementById('filter-winery-intl');
+  if (intlEl) {
+    let intlItems = Array.from(otherGroups.values()).map(g => ({ label: g.bestLabel, count: g.count }));
+    const multi = intlItems.filter(x => x.count >= 2);
+    if (multi.length >= 10) intlItems = multi;
+    intlItems.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
+    intlItems = intlItems.slice(0, 120);
+    intlEl.innerHTML = `<option value="Tots">🌍 Internacionals (${intlItems.length})</option>` +
+      intlItems.map(x => `<option value="${escAttr(x.label)}">${escAttr(x.label)} (${x.count})</option>`).join('');
   }
-  if (otherItems.length > 0) {
-    builtGroups.push({ label: '🌍 Altres Cellers Internacionals', items: otherItems });
-  }
 
-  const totalWineries = builtGroups.reduce((sum, g) => sum + g.items.length, 0);
-  const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-
-  let htmlOpts = `<option value="Tots">🍷 Tots els cellers (${totalWineries})</option>`;
-  builtGroups.forEach(g => {
-    htmlOpts += `<optgroup label="${escAttr(g.label)}">` +
-      g.items.map(x => `<option value="${escAttr(x.label)}" ${x.label === currentWinery ? 'selected' : ''}>${escAttr(x.label)} (${x.count})</option>`).join('') +
-      `</optgroup>`;
-  });
-  winerySelect.innerHTML = htmlOpts;
-
+  syncWinerySelectHighlights(currentWinery);
 }
 
 function renderFilters() {
@@ -3638,7 +3646,7 @@ function resetFilters() {
   if (document.getElementById('filter-country')) document.getElementById('filter-country').value = 'Tots';
   if (document.getElementById('filter-zone')) document.getElementById('filter-zone').value = 'Totes';
   if (document.getElementById('filter-specialty')) document.getElementById('filter-specialty').value = 'Totes';
-  if (document.getElementById('filter-winery')) document.getElementById('filter-winery').value = 'Tots';
+  syncWinerySelectHighlights('Tots');
 
   // Restablir botons de filtres ràpids
   const btnAct = document.getElementById('btn-quick-active');
