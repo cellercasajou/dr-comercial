@@ -1287,7 +1287,7 @@ function formatDistributorLocation(d) {
   }
 }
 
-const DATA_REV = 81;
+const DATA_REV = 82;
 const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308'];
 const USER_DELETED_KEY = 'crm_deleted_distributors_v1';
 
@@ -1477,6 +1477,14 @@ function sanitizeDistributorsData(list) {
 
     // Rev. 81: treure Celler Casajou de Tinc Set (dist-31) i Viños Vivos (dist-178)
     if (rev < 81 && (d.id === 'dist-31' || d.id === 'dist-178')) {
+      if (init.related_wineries !== undefined && d.related_wineries !== init.related_wineries) {
+        d.related_wineries = init.related_wineries;
+        changed = true;
+      }
+    }
+
+    // Rev. 82: carteres reals verificades dels 35 distribuïdors de Barcelona
+    if (rev < 82 && ["dist-96", "dist-97", "dist-98", "dist-99", "dist-100", "dist-101", "dist-102", "dist-103", "dist-104", "dist-105", "dist-106", "dist-107", "dist-108", "dist-109", "dist-110", "dist-111", "dist-112", "dist-113", "dist-114", "dist-115", "dist-116", "dist-117", "dist-118", "dist-119", "dist-120", "dist-121", "dist-122", "dist-123", "dist-125", "dist-126", "dist-127", "dist-128", "dist-129", "dist-158", "dist-414"].includes(d.id)) {
       if (init.related_wineries !== undefined && d.related_wineries !== init.related_wineries) {
         d.related_wineries = init.related_wineries;
         changed = true;
