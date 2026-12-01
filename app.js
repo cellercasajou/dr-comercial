@@ -1288,7 +1288,7 @@ function formatDistributorLocation(d) {
 }
 
 const DATA_REV = 86;
-const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308', 'dist-105', 'dist-113', 'dist-128', 'dist-447', 'dist-136', 'dist-137', 'dist-139', 'dist-140', 'dist-143', 'dist-147', 'dist-151', 'dist-192', 'dist-185', 'dist-61', 'dist-234', 'dist-240', 'dist-57', 'dist-244', 'dist-243', 'dist-222', 'dist-473', 'dist-262', 'dist-275', 'dist-219', 'dist-220'];
+const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308', 'dist-105', 'dist-113', 'dist-128', 'dist-447', 'dist-136', 'dist-137', 'dist-139', 'dist-140', 'dist-143', 'dist-147', 'dist-151', 'dist-192', 'dist-185', 'dist-61', 'dist-234', 'dist-240', 'dist-57', 'dist-244', 'dist-243', 'dist-222', 'dist-473', 'dist-262', 'dist-275', 'dist-219', 'dist-220', 'dist-309', 'dist-301', 'dist-291', 'dist-295', 'dist-284', 'dist-296'];
 const USER_DELETED_KEY = 'crm_deleted_distributors_v1';
 
 function getUserDeletedIds() {
