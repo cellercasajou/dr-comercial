@@ -502,6 +502,8 @@ async function syncWithSupabase(silent = false) {
   }
 }
 
+const WINERY_GENERIC_SKIP = /(^vins\b|^vino|^wines?\b|^escumos|^cava\b|^champagne de|^selecci|^petits?\b|^cellers?\s+(de|familiars|independents|artesans)|^bodegas?\s+de\b|terrer|terroir|parcel|ecol[òo]gic|natural|biodin|m[èe]tode|llarga|refer[èe]ncies|projectes|^altres\b|\betc\b|\.\.\.|^i\s+altres|^de\s+petita|^producci|^viticult)/i;
+
 function normWineryText(s) {
   return String(s || '')
     .toLowerCase()
@@ -518,19 +520,48 @@ function wineryCoreKey(s) {
   return k.length >= 4 ? k : normWineryText(s);
 }
 
-function distributorMatchesWinery(relatedWineries, selectedWinery) {
-  const rwNorm = normWineryText(relatedWineries);
-  if (!rwNorm) return false;
+// Memòria cau per distribuïdor: evita recalcular NFD + regex milers de vegades a cada render
+function getDistWineryCache(d) {
+  const raw = d.related_wineries || '';
+  if (d._wCacheRaw === raw && d._wCache) return d._wCache;
+  const norm = normWineryText(raw);
+  const parts = [];
+  const cores = new Set();
+  if (raw) {
+    raw.split(/[,;\n]+/).forEach(part => {
+      const name = part.trim().replace(/^[-•*]\s*/, '').replace(/\.$/, '').trim();
+      if (!name || name.length < 3 || name.length > 44) return;
+      if (WINERY_GENERIC_SKIP.test(name)) return;
+      const nk = normWineryText(name);
+      const ck = wineryCoreKey(name);
+      if (!nk || nk.length < 3 || !ck) return;
+      parts.push({ name, nk, ck });
+      cores.add(ck);
+    });
+  }
+  const cache = { norm, parts, cores };
+  d._wCacheRaw = raw;
+  d._wCache = cache;
+  return cache;
+}
+
+function distributorMatchesWinery(dOrStr, selectedWinery) {
   const targetNorm = normWineryText(selectedWinery);
   if (!targetNorm) return true;
-  if (rwNorm.includes(targetNorm)) return true;
   const targetCore = wineryCoreKey(selectedWinery);
+  if (dOrStr && typeof dOrStr === 'object') {
+    const c = getDistWineryCache(dOrStr);
+    if (!c.norm) return false;
+    if (c.norm.includes(targetNorm)) return true;
+    return !!(targetCore && targetCore.length >= 4 && c.cores.has(targetCore));
+  }
+  const rwNorm = normWineryText(dOrStr);
+  if (!rwNorm) return false;
+  if (rwNorm.includes(targetNorm)) return true;
   if (targetCore && targetCore.length >= 4) {
-    // Comprovar cada celler separat per comes perquè "Bodegas Muga" coincideixi amb "Muga" sense falsos positius
-    const parts = String(relatedWineries || '').split(/[,;\n]+/);
+    const parts = String(dOrStr || '').split(/[,;\n]+/);
     for (const part of parts) {
-      const pCore = wineryCoreKey(part);
-      if (pCore === targetCore) return true;
+      if (wineryCoreKey(part) === targetCore) return true;
     }
   }
   return false;
@@ -631,7 +662,7 @@ function getFilteredDistributors(opts = {}) {
 
     // Filtre per Celler (sense accents i unificant variants tipus Bodegas/Champagne/Celler)
     if (!opts.ignoreWinery && state.filterWinery && state.filterWinery !== 'Tots') {
-      if (!distributorMatchesWinery(d.related_wineries, state.filterWinery)) return false;
+      if (!distributorMatchesWinery(d, state.filterWinery)) return false;
     }
 
     if (!q) return true;
@@ -778,67 +809,84 @@ function getUniqueZones() {
   return Object.keys(map).sort((a,b) => map[b] - map[a]).map(k => ({ zone: k, count: map[k] }));
 }
 
+const CORP_WINERIES_LIST = [
+  "Celler Casajou", "Recaredo", "Gramona", "AT Roca", "Torelló", "Llopart",
+  "Nadal", "Sabaté i Coca", "Pardas", "Mas Candí", "Júlia Bernet",
+  "Huguet de Can Feixes", "Can Descregut", "Celler Kripta", "Bufadors",
+  "Juvé & Camps", "Raventós i Blanc", "Enric Soler", "Cisteller",
+  "Mas de la Basserola", "Celler Credo", "Viader", "Demost", "Mas Bertran",
+  "Celler Mir", "Torné & Bel", "Mas Vilella", "Fèlix Massana Ràfols"
+].map(label => ({ label, key: normWineryText(label), core: wineryCoreKey(label) }));
+
 function updateWineryFilterDropdown() {
   const winerySelect = document.getElementById('filter-winery');
   if (!winerySelect) return;
 
   const wineryPool = getFilteredDistributors({ ignoreWinery: true });
-  const CORP_WINERIES = [
-    "Celler Casajou", "Recaredo", "Gramona", "AT Roca", "Torelló", "Llopart",
-    "Nadal", "Sabaté i Coca", "Pardas", "Mas Candí", "Júlia Bernet",
-    "Huguet de Can Feixes", "Can Descregut", "Celler Kripta", "Bufadors",
-    "Juvé & Camps", "Raventós i Blanc", "Enric Soler", "Cisteller",
-    "Mas de la Basserola", "Celler Credo", "Viader", "Demost", "Mas Bertran",
-    "Celler Mir", "Torné & Bel", "Mas Vilella", "Fèlix Massana Ràfols"
-  ];
-  const GENERIC_SKIP = /(^vins\b|^vino|^wines?\b|^escumos|^cava\b|^champagne de|^selecci|^petits?\b|^cellers?\s+(de|familiars|independents|artesans)|^bodegas?\s+de\b|terrer|terroir|parcel|ecol[òo]gic|natural|biodin|m[èe]tode|llarga|refer[èe]ncies|projectes|^altres\b|\betc\b|\.\.\.|^i\s+altres|^de\s+petita|^producci|^viticult)/i;
-
-  const corpCores = CORP_WINERIES.map(w => ({ label: w, key: normWineryText(w), core: wineryCoreKey(w) }));
-  const countMatches = label => wineryPool.filter(d => distributorMatchesWinery(d.related_wineries, label)).length;
-
-  const corpItems = CORP_WINERIES
-    .map(w => ({ label: w, count: countMatches(w) }))
-    .filter(x => x.count > 0)
-    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
-
-  // Unificar variants (ex: "Bodegas Muga" + "Muga", "Alvaro Palacios" + "Álvaro Palacios", "Champagne Bollinger" + "Bollinger")
+  const corpCounts = new Array(CORP_WINERIES_LIST.length).fill(0);
   const otherGroups = new Map();
-  wineryPool.forEach(d => {
-    const raw = d.related_wineries || '';
-    if (!raw) return;
-    raw.split(/[,;\n]+/).forEach(part => {
-      let name = part.trim().replace(/^[-•*]\s*/, '').replace(/\.$/, '').trim();
-      if (!name || name.length < 3 || name.length > 44) return;
-      if (GENERIC_SKIP.test(name)) return;
-      const nk = normWineryText(name);
-      const ck = wineryCoreKey(name);
-      if (!nk || nk.length < 3 || !ck) return;
-      const isCorpDup = corpCores.some(c => nk === c.key || ck === c.core || nk.includes(c.key) || (nk.length >= 6 && c.key.includes(nk)));
-      if (isCorpDup) return;
-      const grp = otherGroups.get(ck);
-      if (!grp) {
-        otherGroups.set(ck, { bestLabel: name, freq: new Map([[name, 1]]) });
-      } else {
-        const f = (grp.freq.get(name) || 0) + 1;
-        grp.freq.set(name, f);
-        // Triar la forma més habitual (en cas d'empat, la que porta accents o és més curta)
-        const curBestF = grp.freq.get(grp.bestLabel) || 0;
-        if (f > curBestF || (f === curBestF && name.length < grp.bestLabel.length)) {
-          grp.bestLabel = name;
+
+  // UNA SOLA PASSADA O(N) sobre wineryPool (abans era O(W*N) = 10M operacions!)
+  for (let i = 0; i < wineryPool.length; i++) {
+    const d = wineryPool[i];
+    const c = getDistWineryCache(d);
+    if (!c.norm) continue;
+
+    // 1. Comptar els 28 cellers Corpinnat / Penedès
+    for (let j = 0; j < CORP_WINERIES_LIST.length; j++) {
+      const cw = CORP_WINERIES_LIST[j];
+      if (c.norm.includes(cw.key) || (cw.core.length >= 4 && c.cores.has(cw.core))) {
+        corpCounts[j]++;
+      }
+    }
+
+    // 2. Comptar tots els altres cellers en una sola passada (màx 1 cop per distribuïdor)
+    const seenInDist = new Set();
+    for (let k = 0; k < c.parts.length; k++) {
+      const p = c.parts[k];
+      if (seenInDist.has(p.ck)) continue;
+      let isCorpDup = false;
+      for (let j = 0; j < CORP_WINERIES_LIST.length; j++) {
+        const cw = CORP_WINERIES_LIST[j];
+        if (p.nk === cw.key || p.ck === cw.core || p.nk.includes(cw.key) || (p.nk.length >= 6 && cw.key.includes(p.nk))) {
+          isCorpDup = true;
+          break;
         }
       }
-    });
-  });
+      if (isCorpDup) continue;
+      seenInDist.add(p.ck);
+
+      let grp = otherGroups.get(p.ck);
+      if (!grp) {
+        grp = { bestLabel: p.name, count: 1, freq: new Map([[p.name, 1]]) };
+        otherGroups.set(p.ck, grp);
+      } else {
+        grp.count++;
+        const f = (grp.freq.get(p.name) || 0) + 1;
+        grp.freq.set(p.name, f);
+        const curBestF = grp.freq.get(grp.bestLabel) || 0;
+        if (f > curBestF || (f === curBestF && p.name.length < grp.bestLabel.length)) {
+          grp.bestLabel = p.name;
+        }
+      }
+    }
+  }
+
+  const corpItems = [];
+  for (let j = 0; j < CORP_WINERIES_LIST.length; j++) {
+    if (corpCounts[j] > 0) corpItems.push({ label: CORP_WINERIES_LIST[j].label, count: corpCounts[j] });
+  }
+  corpItems.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
 
   const otherItems = Array.from(otherGroups.values())
-    .map(g => ({ label: g.bestLabel, count: countMatches(g.bestLabel) }))
-    .filter(x => x.count > 0)
+    .map(g => ({ label: g.bestLabel, count: g.count }))
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
 
   const currentWinery = state.filterWinery || 'Tots';
   const allLabels = new Set([...corpItems.map(x => x.label), ...otherItems.map(x => x.label)]);
   if (currentWinery !== 'Tots' && !allLabels.has(currentWinery)) {
-    otherItems.unshift({ label: currentWinery, count: countMatches(currentWinery) });
+    const exactCnt = wineryPool.filter(d => distributorMatchesWinery(d, currentWinery)).length;
+    otherItems.unshift({ label: currentWinery, count: exactCnt });
   }
 
   const totalWineries = corpItems.length + otherItems.length;
@@ -876,9 +924,6 @@ function renderFilters() {
         </option>
       `).join('');
   }
-
-  // Selector dinàmic de TOTS els cellers entrats (comptadors exactes segons filtres actius)
-  updateWineryFilterDropdown();
 
   // Selector de Províncies / Zones
   const zoneSelect = document.getElementById('filter-zone');
