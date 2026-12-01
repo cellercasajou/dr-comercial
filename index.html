@@ -44,7 +44,7 @@
   <!-- Leaflet (mapa interactiu, gratuït, sense API key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="map.css?v=76">
+  <link rel="stylesheet" href="map.css?v=77">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
@@ -162,11 +162,6 @@
           <span class="hidden xl:inline">Refrescar</span>
         </button>
 
-        <!-- Excel buttons (visibles només en pantalles grans per no col·lapsar iPad) -->
-        <button onclick="exportToExcel()" title="Exportar dades a Excel" class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold rounded-xl border border-stone-700 transition-colors shrink-0">
-          <i data-lucide="download" class="w-3.5 h-3.5 text-sky-400"></i>
-          <span class="hidden xl:inline">Exportar</span>
-        </button>
 
 
 
@@ -1105,6 +1100,21 @@ const firebaseConfig = {
         
         <!-- PESTANYA 1: Panell d'Administradors & Accessos (Audit Log) -->
         <div id="setcontent-admin" class="space-y-5">
+          <!-- Exportació de dades a Excel -->
+          <div class="p-4 bg-sky-50/70 rounded-2xl border border-sky-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-bold text-stone-900 flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-sky-700"></i>
+                <span>Exportar base de dades</span>
+              </h4>
+              <p class="text-xs text-stone-500 mt-0.5">Descarrega tots els distribuïdors, webs, Instagrams i contactes en un fitxer Excel.</p>
+            </div>
+            <button type="button" onclick="exportToExcel()" class="w-full sm:w-auto px-4 py-2.5 bg-sky-700 hover:bg-sky-800 active:scale-95 text-white text-xs font-bold rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all shrink-0">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Exportar a Excel</span>
+            </button>
+          </div>
+
           <!-- KPIs de Seguretat -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="p-4 bg-stone-50 rounded-2xl border border-stone-200">
@@ -1288,8 +1298,8 @@ const firebaseConfig = {
   </nav>
 
   <!-- Scripts -->
-  <script src="data.js?v=76"></script>
-  <script src="map.js?v=76"></script>
-  <script src="app.js?v=76"></script>
+  <script src="data.js?v=77"></script>
+  <script src="map.js?v=77"></script>
+  <script src="app.js?v=77"></script>
 </body>
 </html>
