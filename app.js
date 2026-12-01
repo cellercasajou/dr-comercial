@@ -516,7 +516,7 @@ function normWineryText(s) {
 function wineryCoreKey(s) {
   let k = normWineryText(String(s || '').replace(/\([^)]*\)/g, ' '));
   k = k.replace(/\b(bodegas?|cellers?|champagne|domaine|cavas?|caves?|familia|vina|vinedos?|viticultors?|viticultores?|s a|s l|sa|sl|vinicola|estate|wines?|vins?)\b/g, ' ');
-  k = k.replace(/\s+/g, ' ').trim();
+  k = k.replace(/\b4 kilos\b/g, '4kilos').replace(/\s+/g, ' ').trim();
   return k.length >= 4 ? k : normWineryText(s);
 }
 
@@ -809,100 +809,231 @@ function getUniqueZones() {
   return Object.keys(map).sort((a,b) => map[b] - map[a]).map(k => ({ zone: k, count: map[k] }));
 }
 
-const CORP_WINERIES_LIST = [
-  "Celler Casajou", "Recaredo", "Gramona", "AT Roca", "Torelló", "Llopart",
-  "Nadal", "Sabaté i Coca", "Pardas", "Mas Candí", "Júlia Bernet",
-  "Huguet de Can Feixes", "Can Descregut", "Celler Kripta", "Bufadors",
-  "Juvé & Camps", "Raventós i Blanc", "Enric Soler", "Cisteller",
-  "Mas de la Basserola", "Celler Credo", "Viader", "Demost", "Mas Bertran",
-  "Celler Mir", "Torné & Bel", "Mas Vilella", "Fèlix Massana Ràfols"
-].map(label => ({ label, key: normWineryText(label), core: wineryCoreKey(label) }));
+const WINERY_CATEGORIES = [
+  {
+    id: 'corpinnat',
+    label: '🍾 Corpinnat & Escumosos Penedès',
+    items: [
+      "Celler Casajou", "Recaredo", "Gramona", "AT Roca", "Torelló", "Llopart",
+      "Nadal", "Sabaté i Coca", "Pardas", "Mas Candí", "Júlia Bernet",
+      "Huguet de Can Feixes", "Can Descregut", "Celler Kripta", "Bufadors",
+      "Juvé & Camps", "Raventós i Blanc", "Cisteller", "Mas de la Basserola",
+      "Viader", "Demost", "Mas Bertran", "Celler Mir", "Torné & Bel",
+      "Mas Vilella", "Fèlix Massana Ràfols", "Agustí Torelló Mata",
+      "Heretat Mestres", "Alta Alella", "Loxarel", "Codorníu", "Roger Goulart",
+      "Maria Rigol Ordi", "Parés Baltà", "Colet", "Bertha", "Oriol Rossell",
+      "Rovellats", "Valldolina", "Castell d'Age", "Albet i Noya", "Cavas Masachs",
+      "Muscàndia", "Cava Guilera", "Cellers Parató", "Ramon Canals", "Naveran"
+    ]
+  },
+  {
+    id: 'champagne_vigneron',
+    label: '🥂 Champagne de Vigneron',
+    items: [
+      "Larmandier-Bernier", "Egly-Ouriet", "André Clouet", "Pierre Péters",
+      "Jacques Selosse", "Bérêche et Fils", "Laherte Frères", "Ulysse Collin",
+      "Agrapart", "Chartogne-Taillet", "Geoffroy", "Vouette et Sorbée",
+      "Roses de Jeanne", "Cédric Bouchard", "Jérôme Prévost", "Benoît Lahaye",
+      "Étienne Calsac", "Bourgeois-Diaz", "Pierre Moncuit", "Pierre Paillard",
+      "Bruno Michel", "Monmarthe", "François Secondé", "Guiborat",
+      "Les Frères Mignon", "Régis Poissinet", "Georges Vesselle",
+      "Jean-Noël Haton", "Jean Dumangin", "Eric Rodez", "Paul Bara",
+      "Vilmart", "Savart", "Suenen", "Tarlant", "Fleury", "Drappier",
+      "Valentin Leflaive", "Clandestin", "Tassin", "Dumont", "Egly Ouriet"
+    ]
+  },
+  {
+    id: 'champagne_maison',
+    label: '👑 Champagne Maison',
+    items: [
+      "Bollinger", "Dom Pérignon", "Louis Roederer", "Pol Roger", "Krug",
+      "Billecart-Salmon", "Ruinart", "Moët & Chandon", "Gosset",
+      "Laurent-Perrier", "Veuve Clicquot", "Salon", "Philipponnat",
+      "Taittinger", "Jacquesson", "Jacquart", "Bruno Paillard",
+      "Perrier-Jouët", "Charles Heidsieck", "Piper-Heidsieck", "Deutz",
+      "Ayala", "Delamotte", "Henriot", "Duval-Leroy", "Palmer", "Telmont",
+      "Cattier", "Barons de Rothschild", "Pommery", "Lanson", "Nicolas Feuillatte"
+    ]
+  },
+  {
+    id: 'catalunya',
+    label: '🍷 Catalunya',
+    items: [
+      "Enric Soler", "Álvaro Palacios", "Clos Mogador", "Anima Mundi",
+      "Celler Credo", "Can Sumoi", "Partida Creus", "Terroir al Límit",
+      "Cims de Porrera", "Clos Figueras", "Familia Torres", "Oriol Artigas",
+      "Ferrer Bobet", "Celler de Capçanes", "Mas Doix", "Carles Andreu",
+      "Tuets", "Clos i Terrasses", "Mas Martinet", "Clos Erasmus",
+      "Vall Llach", "Castell d'Encús", "Perelada", "Castillo Perelada",
+      "Espelt", "Mas Alta", "Mas d'en Gil", "L'Enclòs de Peralba",
+      "Laureano Serres", "Jordi Llorens", "Amós Bañeres", "Finca Parera",
+      "Can Suriol", "Tomàs Cusiné", "Castell del Remei", "Scala Dei",
+      "Venus la Universal", "La Vinyeta", "Herència Altés", "Lafou",
+      "Clos Galena", "Clos Pons", "Sangenís i Vaqué", "Celler Masroig",
+      "L'Olivera", "Dasca Vives", "Carlania", "Frisach", "Soca-rel",
+      "Can Ràfols dels Caus", "Jean Leon", "Acústic", "Mas Estela",
+      "Terra Remota", "Costers del Priorat", "Costers del Sió",
+      "Escoda Sanahuja", "Ca N'Estruc", "Mas La Mola", "Vinyes Domènech",
+      "Declara", "Celler Pascona", "Mas Foraster", "Finca Viladellops",
+      "Avgvstvs Forvm", "U Mes U", "Adernats", "Buil & Giné", "Altavins",
+      "La Conreria d'Scala Dei", "Coca i Fitó", "Empordàlia", "Vins de Taller",
+      "Arché Pagès", "Martí Fabra", "Mas Geli", "Vinya els Vilars",
+      "Vila Corona", "Celler Sanromà", "Mas Gomà", "Alfredo Arribas",
+      "Ca L'Apotecari", "Celler 9+", "Ficaria Vins", "Tanca Els Ulls",
+      "La Gutina", "Joan Asens", "Roig Parals", "Vinícola del Priorat",
+      "Domini de la Cartoixa", "Cal Batllet", "Mas Codina", "De Muller",
+      "Grup Oliveda", "Heretat Montrubí", "Costador", "Vins de Foresta"
+    ]
+  },
+  {
+    id: 'espanya',
+    label: '🇪🇸 Espanya',
+    items: [
+      "4Kilos Vinícola", "Vega Sicilia", "Envínate", "Comando G",
+      "Rafael Palacios", "Cantalapiedra Viticultores", "Bodegas Cerrón",
+      "Bodegas Albamar", "Bodegas Frontonio", "La Rioja Alta",
+      "Bodegas Marañones", "Artífice (Borja Pérez)", "Puro Rofe", "Artadi",
+      "Bimbache Vinícola", "Cota 45 (Ramiro Ibáñez)", "Marqués de Riscal",
+      "Remelluri", "Muga", "Dominio de Pingus", "Artuke", "Roda",
+      "Remírez de Ganuza", "Telmo Rodríguez", "Abadía Retuerta",
+      "Marqués de Murrieta", "Fedellos do Couto", "Sierra Cantabria",
+      "Ramón Bilbao", "Ameztoi", "López de Heredia", "Dominio del Águila",
+      "Pagos de Anguix", "Pago de los Capellanes", "Emilio Moro", "Aalto",
+      "Descendientes de J. Palacios", "Celler del Roure", "MacRobert & Canals",
+      "José Pariente", "Pago de Carraovejas", "Matarromera", "Luis Cañas",
+      "Gómez Cruzado", "Protos", "CVNE", "LAN", "Paco & Lola",
+      "Forjas del Salnés", "Mauro", "César Márquez", "Olivier Rivière",
+      "Suertes del Marqués", "Guímaro", "Raúl Pérez", "Nanclares y Prieto",
+      "4 Monos", "Ànima Negra", "Zárate", "Equipo Navazos", "Lustau",
+      "Hidalgo La Gitana", "Valdespino", "Pesquera", "Ossian", "Belondrade",
+      "Mustiguillo", "Casa Castillo", "Viña Sastre", "Bodega Contador",
+      "El Nido", "Ponce", "Verónica Ortega", "Viña Zorzal", "Ostatu",
+      "Sierra de Toloño", "Marqués de Cáceres", "Beronia", "Izadi",
+      "Amaren", "Ysios", "Enate", "Martín Códax", "Terras Gauda",
+      "Pazo de Señorans", "El Grifo", "Tajinaste", "Viña Tondonia",
+      "Marqués de Terán", "Finca Valpiedra", "Viña Bujanda", "Valdaya",
+      "Elías Mora", "Arrocal", "Arzuaga", "Fariña", "Tomás Postigo",
+      "Casa Rojo", "Finca La Emperatriz", "Viña Ijalba", "Bodegas Bilbaínas",
+      "Legaris", "Balbás", "Akutain", "Eulogio Pomares", "Bodegas El Nido"
+    ]
+  }
+].map(cat => ({
+  id: cat.id,
+  label: cat.label,
+  entries: cat.items.map(name => ({ label: name, key: normWineryText(name), core: wineryCoreKey(name) }))
+}));
+
+// Índex ràpid per saber a quina categoria pertany cada celler (O(1) lookup)
+const WINERY_CAT_CORE_MAP = new Map();
+const WINERY_CAT_KEY_MAP = new Map();
+WINERY_CATEGORIES.forEach((cat, catIdx) => {
+  cat.entries.forEach((e, entryIdx) => {
+    if (!WINERY_CAT_CORE_MAP.has(e.core)) WINERY_CAT_CORE_MAP.set(e.core, { catIdx, entryIdx });
+    if (!WINERY_CAT_KEY_MAP.has(e.key)) WINERY_CAT_KEY_MAP.set(e.key, { catIdx, entryIdx });
+  });
+});
 
 function updateWineryFilterDropdown() {
   const winerySelect = document.getElementById('filter-winery');
   if (!winerySelect) return;
 
   const wineryPool = getFilteredDistributors({ ignoreWinery: true });
-  const corpCounts = new Array(CORP_WINERIES_LIST.length).fill(0);
+  const catCounts = WINERY_CATEGORIES.map(cat => new Array(cat.entries.length).fill(0));
   const otherGroups = new Map();
 
-  // UNA SOLA PASSADA O(N) sobre wineryPool (abans era O(W*N) = 10M operacions!)
+  // UNA SOLA PASSADA O(N) sobre wineryPool amb índex de categories O(1)
   for (let i = 0; i < wineryPool.length; i++) {
     const d = wineryPool[i];
     const c = getDistWineryCache(d);
     if (!c.norm) continue;
 
-    // 1. Comptar els 28 cellers Corpinnat / Penedès
-    for (let j = 0; j < CORP_WINERIES_LIST.length; j++) {
-      const cw = CORP_WINERIES_LIST[j];
-      if (c.norm.includes(cw.key) || (cw.core.length >= 4 && c.cores.has(cw.core))) {
-        corpCounts[j]++;
-      }
-    }
+    const matchedCatEntries = new Set();
+    const seenOther = new Set();
 
-    // 2. Comptar tots els altres cellers en una sola passada (màx 1 cop per distribuïdor)
-    const seenInDist = new Set();
     for (let k = 0; k < c.parts.length; k++) {
       const p = c.parts[k];
-      if (seenInDist.has(p.ck)) continue;
-      let isCorpDup = false;
-      for (let j = 0; j < CORP_WINERIES_LIST.length; j++) {
-        const cw = CORP_WINERIES_LIST[j];
-        if (p.nk === cw.key || p.ck === cw.core || p.nk.includes(cw.key) || (p.nk.length >= 6 && cw.key.includes(p.nk))) {
-          isCorpDup = true;
-          break;
+      let hit = WINERY_CAT_KEY_MAP.get(p.nk) || WINERY_CAT_CORE_MAP.get(p.ck);
+      // Fallback suau per noms compostos (ex: "Celler Pardas" o "R. López de Heredia Viña Tondonia")
+      if (!hit) {
+        for (let ci = 0; ci < WINERY_CATEGORIES.length && !hit; ci++) {
+          const ents = WINERY_CATEGORIES[ci].entries;
+          for (let ei = 0; ei < ents.length; ei++) {
+            const e = ents[ei];
+            if ((e.key.length >= 5 && p.nk.includes(e.key)) || (p.nk.length >= 6 && e.key.includes(p.nk))) {
+              hit = { catIdx: ci, entryIdx: ei };
+              break;
+            }
+          }
         }
       }
-      if (isCorpDup) continue;
-      seenInDist.add(p.ck);
 
-      let grp = otherGroups.get(p.ck);
-      if (!grp) {
-        grp = { bestLabel: p.name, count: 1, freq: new Map([[p.name, 1]]) };
-        otherGroups.set(p.ck, grp);
+      if (hit) {
+        const tag = hit.catIdx + ':' + hit.entryIdx;
+        if (!matchedCatEntries.has(tag)) {
+          matchedCatEntries.add(tag);
+          catCounts[hit.catIdx][hit.entryIdx]++;
+        }
       } else {
-        grp.count++;
-        const f = (grp.freq.get(p.name) || 0) + 1;
-        grp.freq.set(p.name, f);
-        const curBestF = grp.freq.get(grp.bestLabel) || 0;
-        if (f > curBestF || (f === curBestF && p.name.length < grp.bestLabel.length)) {
-          grp.bestLabel = p.name;
+        if (seenOther.has(p.ck)) continue;
+        seenOther.add(p.ck);
+        let grp = otherGroups.get(p.ck);
+        if (!grp) {
+          grp = { bestLabel: p.name, count: 1, freq: new Map([[p.name, 1]]) };
+          otherGroups.set(p.ck, grp);
+        } else {
+          grp.count++;
+          const f = (grp.freq.get(p.name) || 0) + 1;
+          grp.freq.set(p.name, f);
+          const curBestF = grp.freq.get(grp.bestLabel) || 0;
+          if (f > curBestF || (f === curBestF && p.name.length < grp.bestLabel.length)) {
+            grp.bestLabel = p.name;
+          }
         }
       }
     }
   }
 
-  const corpItems = [];
-  for (let j = 0; j < CORP_WINERIES_LIST.length; j++) {
-    if (corpCounts[j] > 0) corpItems.push({ label: CORP_WINERIES_LIST[j].label, count: corpCounts[j] });
-  }
-  corpItems.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
+  const currentWinery = state.filterWinery || 'Tots';
+  const allLabels = new Set();
+  const builtGroups = [];
+
+  WINERY_CATEGORIES.forEach((cat, ci) => {
+    const items = [];
+    for (let ei = 0; ei < cat.entries.length; ei++) {
+      if (catCounts[ci][ei] > 0) {
+        const lbl = cat.entries[ei].label;
+        items.push({ label: lbl, count: catCounts[ci][ei] });
+        allLabels.add(lbl);
+      }
+    }
+    if (items.length > 0) {
+      items.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
+      builtGroups.push({ label: cat.label, items });
+    }
+  });
 
   const otherItems = Array.from(otherGroups.values())
     .map(g => ({ label: g.bestLabel, count: g.count }))
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
+  otherItems.forEach(x => allLabels.add(x.label));
 
-  const currentWinery = state.filterWinery || 'Tots';
-  const allLabels = new Set([...corpItems.map(x => x.label), ...otherItems.map(x => x.label)]);
   if (currentWinery !== 'Tots' && !allLabels.has(currentWinery)) {
     const exactCnt = wineryPool.filter(d => distributorMatchesWinery(d, currentWinery)).length;
     otherItems.unshift({ label: currentWinery, count: exactCnt });
   }
+  if (otherItems.length > 0) {
+    builtGroups.push({ label: '🌍 Altres Cellers Internacionals', items: otherItems });
+  }
 
-  const totalWineries = corpItems.length + otherItems.length;
+  const totalWineries = builtGroups.reduce((sum, g) => sum + g.items.length, 0);
   const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
   let htmlOpts = `<option value="Tots">🍷 Tots els cellers (${totalWineries})</option>`;
-  if (corpItems.length > 0) {
-    htmlOpts += `<optgroup label="🍾 Corpinnat & Penedès">` +
-      corpItems.map(x => `<option value="${escAttr(x.label)}" ${x.label === currentWinery ? 'selected' : ''}>${escAttr(x.label)} (${x.count})</option>`).join('') +
+  builtGroups.forEach(g => {
+    htmlOpts += `<optgroup label="${escAttr(g.label)}">` +
+      g.items.map(x => `<option value="${escAttr(x.label)}" ${x.label === currentWinery ? 'selected' : ''}>${escAttr(x.label)} (${x.count})</option>`).join('') +
       `</optgroup>`;
-  }
-  if (otherItems.length > 0) {
-    htmlOpts += `<optgroup label="🍷 Altres cellers entrats">` +
-      otherItems.map(x => `<option value="${escAttr(x.label)}" ${x.label === currentWinery ? 'selected' : ''}>${escAttr(x.label)} (${x.count})</option>`).join('') +
-      `</optgroup>`;
-  }
+  });
   winerySelect.innerHTML = htmlOpts;
 
   const totalLbl = document.getElementById('subpanel-total-label');
