@@ -1203,7 +1203,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Especialistes exclusius en vins catalans de terrer i escumosos a Amsterdam",
     "annual_volume": "",
-    "related_wineries": "Pardas, Can Feixes, Celler Casajou, Vins naturals catalans",
+    "related_wineries": "Pardas, Can Feixes, Vins naturals catalans",
     "priority": "Molt alta",
     "specialty_tags": [
       "Corpinnat / Escumosos",
@@ -6964,7 +6964,7 @@ window.INITIAL_DISTRIBUTORS = [
     "margin_commission": "Estàndard",
     "sparkling_focus": "Pioners en vins naturals i mínima intervenció a Santiago de Compostela",
     "annual_volume": "",
-    "related_wineries": "Mas Candí, Pardas, Celler Casajou, Vinyataires naturals",
+    "related_wineries": "Mas Candí, Pardas, Vinyataires naturals",
     "priority": "Mitjana",
     "specialty_tags": [
       "Vi Natural Galícia",

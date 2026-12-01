@@ -980,11 +980,6 @@ function setSpainSubZone(zone) {
 
 function setCorpinnatSubWinery(winery) {
   state.filterWinery = winery;
-  if (winery === 'Tots') {
-    state.filterSpecialty = 'Totes';
-  } else {
-    state.filterSpecialty = 'Corpinnat';
-  }
 
   document.querySelectorAll('.corp-subpill').forEach(b => {
     b.className = 'corp-subpill px-2.5 py-1 rounded-xl text-xs font-bold bg-white text-stone-700 border border-stone-200 hover:bg-stone-100 transition-all shrink-0';
@@ -1292,7 +1287,7 @@ function formatDistributorLocation(d) {
   }
 }
 
-const DATA_REV = 79;
+const DATA_REV = 81;
 const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308'];
 const USER_DELETED_KEY = 'crm_deleted_distributors_v1';
 
@@ -1478,6 +1473,14 @@ function sanitizeDistributorsData(list) {
           changed = true;
         }
       });
+    }
+
+    // Rev. 81: treure Celler Casajou de Tinc Set (dist-31) i Viños Vivos (dist-178)
+    if (rev < 81 && (d.id === 'dist-31' || d.id === 'dist-178')) {
+      if (init.related_wineries !== undefined && d.related_wineries !== init.related_wineries) {
+        d.related_wineries = init.related_wineries;
+        changed = true;
+      }
     }
 
     if (rev < DATA_REV) {
