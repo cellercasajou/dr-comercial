@@ -44,7 +44,7 @@
   <!-- Leaflet (mapa interactiu, gratuït, sense API key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="map.css?v=77">
+  <link rel="stylesheet" href="map.css?v=78">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
@@ -150,11 +150,6 @@
           <span class="hidden md:inline">Configuració</span>
         </button>
 
-        <!-- Logout Button -->
-        <button onclick="handleLogout()" title="Tancar sessió" class="w-8 h-8 sm:w-auto sm:h-9 px-0 sm:px-2.5 bg-stone-800 hover:bg-rose-950/80 active:bg-rose-900/80 text-stone-200 hover:text-rose-200 rounded-xl border border-stone-700 hover:border-rose-700/70 flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors active:scale-95 shrink-0">
-          <i data-lucide="log-out" class="w-3.5 h-3.5 text-rose-400"></i>
-          <span class="hidden sm:inline">Sortir</span>
-        </button>
 
         <!-- In-App Refresh Button (Compacte a iPad/Mòbil, amb text a PC) -->
         <button onclick="forceRefreshApp()" title="Refrescar i actualitzar dades" class="w-8 h-8 sm:w-auto sm:h-9 px-0 sm:px-2.5 bg-stone-800 hover:bg-stone-700 active:bg-stone-600 text-stone-200 rounded-xl border border-stone-700 flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors active:scale-95 shrink-0">
@@ -169,6 +164,12 @@
         <button onclick="openAddDistributorModal()" class="hidden md:flex px-2.5 sm:px-3.5 py-1.5 bg-gradient-to-r from-amber-600 via-amber-700 to-amber-900 hover:from-amber-500 hover:to-amber-800 text-white rounded-xl shadow-xs text-xs font-bold items-center gap-1.5 transition-all transform active:scale-95 border border-amber-500/40 shrink-0">
           <span class="text-sm">✨</span>
           <span>Afegir amb IA</span>
+        </button>
+
+        <!-- Logout Button -->
+        <button onclick="handleLogout()" title="Tancar sessió" class="w-8 h-8 sm:w-auto sm:h-9 px-0 sm:px-2.5 bg-stone-800 hover:bg-rose-950/80 active:bg-rose-900/80 text-stone-200 hover:text-rose-200 rounded-xl border border-stone-700 hover:border-rose-700/70 flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors active:scale-95 shrink-0">
+          <i data-lucide="log-out" class="w-3.5 h-3.5 text-rose-400"></i>
+          <span class="hidden sm:inline">Sortir</span>
         </button>
       </div>
 
@@ -1298,8 +1299,8 @@ const firebaseConfig = {
   </nav>
 
   <!-- Scripts -->
-  <script src="data.js?v=77"></script>
-  <script src="map.js?v=77"></script>
-  <script src="app.js?v=77"></script>
+  <script src="data.js?v=78"></script>
+  <script src="map.js?v=78"></script>
+  <script src="app.js?v=78"></script>
 </body>
 </html>
