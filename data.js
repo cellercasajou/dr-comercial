@@ -3556,9 +3556,9 @@ window.INITIAL_DISTRIBUTORS = [
     "currency": "EUR",
     "moq": "1 Palet",
     "margin_commission": "Estàndard",
-    "sparkling_focus": "Grans vins de terrer mundials, Champagne de vignerons i Corpinnat de màxim prestigi",
+    "sparkling_focus": "Champagne de vignerons (Pierre Péters, Jacques Selosse, André Clouet, Pol Roger, Geoffroy) i grans vins de terrer",
     "annual_volume": "",
-    "related_wineries": "Gramona, Pierre Péters, Jacques Selosse, Rafael Palacios, Comando G, 4Kilos Vinícola",
+    "related_wineries": "Celler Pardas, L'Enclòs de Peralba, 4Kilos Vinícola, Pierre Péters, Jacques Selosse, André Clouet, Pol Roger, Telmo Rodríguez, Suertes del Marqués, Forjas del Salnés",
     "priority": "Mitjana",
     "specialty_tags": [
       "Vins de Terroir",

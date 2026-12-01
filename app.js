@@ -1234,7 +1234,7 @@ function formatDistributorLocation(d) {
   }
 }
 
-const DATA_REV = 74;
+const DATA_REV = 79;
 const DELETED_INITIAL_IDS = ['dist-479', 'dist-478', 'dist-480', 'dist-481', 'dist-482', 'dist-282', 'dist-293', 'dist-274', 'dist-311', 'dist-348', 'dist-7', 'dist-278', 'dist-124', 'dist-287', 'dist-308'];
 const USER_DELETED_KEY = 'crm_deleted_distributors_v1';
 
@@ -1410,6 +1410,16 @@ function sanitizeDistributorsData(list) {
           }
         });
       }
+    }
+
+    // Rev. 79: corregir cartera real d'Alma Vinos Únicos verificada a almavinosunicos.com
+    if (rev < 79 && d.id === 'dist-91') {
+      ['related_wineries', 'sparkling_focus'].forEach(field => {
+        if (init[field] !== undefined && d[field] !== init[field]) {
+          d[field] = init[field];
+          changed = true;
+        }
+      });
     }
 
     if (rev < DATA_REV) {
