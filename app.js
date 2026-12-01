@@ -502,6 +502,40 @@ async function syncWithSupabase(silent = false) {
   }
 }
 
+function normWineryText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function wineryCoreKey(s) {
+  let k = normWineryText(String(s || '').replace(/\([^)]*\)/g, ' '));
+  k = k.replace(/\b(bodegas?|cellers?|champagne|domaine|cavas?|caves?|familia|vina|vinedos?|viticultors?|viticultores?|s a|s l|sa|sl|vinicola|estate|wines?|vins?)\b/g, ' ');
+  k = k.replace(/\s+/g, ' ').trim();
+  return k.length >= 4 ? k : normWineryText(s);
+}
+
+function distributorMatchesWinery(relatedWineries, selectedWinery) {
+  const rwNorm = normWineryText(relatedWineries);
+  if (!rwNorm) return false;
+  const targetNorm = normWineryText(selectedWinery);
+  if (!targetNorm) return true;
+  if (rwNorm.includes(targetNorm)) return true;
+  const targetCore = wineryCoreKey(selectedWinery);
+  if (targetCore && targetCore.length >= 4) {
+    // Comprovar cada celler separat per comes perquè "Bodegas Muga" coincideixi amb "Muga" sense falsos positius
+    const parts = String(relatedWineries || '').split(/[,;\n]+/);
+    for (const part of parts) {
+      const pCore = wineryCoreKey(part);
+      if (pCore === targetCore) return true;
+    }
+  }
+  return false;
+}
+
 function getFilteredDistributors(opts = {}) {
   const q = state.searchQuery.toLowerCase().trim();
 
@@ -595,11 +629,9 @@ function getFilteredDistributors(opts = {}) {
       }
     }
 
-    // Filtre per Celler
+    // Filtre per Celler (sense accents i unificant variants tipus Bodegas/Champagne/Celler)
     if (!opts.ignoreWinery && state.filterWinery && state.filterWinery !== 'Tots') {
-      const win = (d.related_wineries || '').toLowerCase();
-      const target = state.filterWinery.toLowerCase();
-      if (!win.includes(target)) return false;
+      if (!distributorMatchesWinery(d.related_wineries, state.filterWinery)) return false;
     }
 
     if (!q) return true;
@@ -761,21 +793,16 @@ function updateWineryFilterDropdown() {
   ];
   const GENERIC_SKIP = /(^vins\b|^vino|^wines?\b|^escumos|^cava\b|^champagne de|^selecci|^petits?\b|^cellers?\s+(de|familiars|independents|artesans)|^bodegas?\s+de\b|terrer|terroir|parcel|ecol[òo]gic|natural|biodin|m[èe]tode|llarga|refer[èe]ncies|projectes|^altres\b|\betc\b|\.\.\.|^i\s+altres|^de\s+petita|^producci|^viticult)/i;
 
-  const normKey = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  const corpNorms = CORP_WINERIES.map(w => ({ label: w, key: normKey(w) }));
-
-  // Comptar exactament amb el mateix predicat que getFilteredDistributors()
-  const countMatches = label => {
-    const wl = label.toLowerCase();
-    return wineryPool.filter(d => (d.related_wineries || '').toLowerCase().includes(wl)).length;
-  };
+  const corpCores = CORP_WINERIES.map(w => ({ label: w, key: normWineryText(w), core: wineryCoreKey(w) }));
+  const countMatches = label => wineryPool.filter(d => distributorMatchesWinery(d.related_wineries, label)).length;
 
   const corpItems = CORP_WINERIES
     .map(w => ({ label: w, count: countMatches(w) }))
     .filter(x => x.count > 0)
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
 
-  const otherNames = new Map();
+  // Unificar variants (ex: "Bodegas Muga" + "Muga", "Alvaro Palacios" + "Álvaro Palacios", "Champagne Bollinger" + "Bollinger")
+  const otherGroups = new Map();
   wineryPool.forEach(d => {
     const raw = d.related_wineries || '';
     if (!raw) return;
@@ -783,24 +810,32 @@ function updateWineryFilterDropdown() {
       let name = part.trim().replace(/^[-•*]\s*/, '').replace(/\.$/, '').trim();
       if (!name || name.length < 3 || name.length > 44) return;
       if (GENERIC_SKIP.test(name)) return;
-      const nk = normKey(name);
-      if (!nk || nk.length < 3) return;
-      const isCorpDup = corpNorms.some(c => nk === c.key || nk.includes(c.key) || (nk.length >= 6 && c.key.includes(nk)));
+      const nk = normWineryText(name);
+      const ck = wineryCoreKey(name);
+      if (!nk || nk.length < 3 || !ck) return;
+      const isCorpDup = corpCores.some(c => nk === c.key || ck === c.core || nk.includes(c.key) || (nk.length >= 6 && c.key.includes(nk)));
       if (isCorpDup) return;
-      const existing = otherNames.get(nk);
-      if (!existing || name.length < existing.length) {
-        otherNames.set(nk, name);
+      const grp = otherGroups.get(ck);
+      if (!grp) {
+        otherGroups.set(ck, { bestLabel: name, freq: new Map([[name, 1]]) });
+      } else {
+        const f = (grp.freq.get(name) || 0) + 1;
+        grp.freq.set(name, f);
+        // Triar la forma més habitual (en cas d'empat, la que porta accents o és més curta)
+        const curBestF = grp.freq.get(grp.bestLabel) || 0;
+        if (f > curBestF || (f === curBestF && name.length < grp.bestLabel.length)) {
+          grp.bestLabel = name;
+        }
       }
     });
   });
 
-  const otherItems = Array.from(otherNames.values())
-    .map(label => ({ label, count: countMatches(label) }))
+  const otherItems = Array.from(otherGroups.values())
+    .map(g => ({ label: g.bestLabel, count: countMatches(g.bestLabel) }))
     .filter(x => x.count > 0)
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
 
   const currentWinery = state.filterWinery || 'Tots';
-  // Si el celler seleccionat té 0 resultats en aquesta pestanya, el mostrem igualment perquè no es perdi la selecció
   const allLabels = new Set([...corpItems.map(x => x.label), ...otherItems.map(x => x.label)]);
   if (currentWinery !== 'Tots' && !allLabels.has(currentWinery)) {
     otherItems.unshift({ label: currentWinery, count: countMatches(currentWinery) });
