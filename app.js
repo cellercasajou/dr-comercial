@@ -935,7 +935,7 @@ WINERY_CATEGORIES.forEach((cat, catIdx) => {
 
 let _lastWineryPoolSig = '';
 const WINERY_SELECT_IDS = [
-  { id: 'corpinnat', elId: 'filter-winery-corpinnat', title: '🍾 Corpinnat' },
+  { id: 'corpinnat', elId: 'filter-winery-corpinnat', title: '🍾 Escumosos' },
   { id: 'champagne_vigneron', elId: 'filter-winery-champagne_vigneron', title: '🥂 Champagne Vigneron' },
   { id: 'champagne_maison', elId: 'filter-winery-champagne_maison', title: '👑 Champagne Maison' },
   { id: 'catalunya', elId: 'filter-winery-catalunya', title: '🍷 Catalunya' },
