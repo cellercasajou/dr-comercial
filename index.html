@@ -44,7 +44,7 @@
   <!-- Leaflet (mapa interactiu, gratuït, sense API key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="map.css?v=79">
+  <link rel="stylesheet" href="map.css?v=80">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
@@ -437,20 +437,20 @@
         </div>
 
 
-        <!-- Sub-panell: TOTS -> Filtre de CORPINNAT (Desplegable 24 Cellers) -->
-        <div id="subpanel-all" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <!-- Sub-panell: TOTS (placeholder per compatibilitat de pestanyes) -->
+        <div id="subpanel-all" class="hidden"></div>
+
+        <!-- Filtre universal per Celler (visible a totes les pestanyes, dinàmic amb tots els cellers entrats) -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1.5 border-t border-stone-200/70">
           <div class="flex items-center gap-2">
             <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-stone-200 shadow-2xs w-full sm:w-auto">
-              <span class="text-xs font-bold text-amber-900 shrink-0">🍾 Celler Corpinnat:</span>
-              <select id="filter-winery" onchange="handleCorpinnatWineryChange(this.value)" class="text-xs font-bold text-stone-800 bg-transparent focus:outline-none cursor-pointer w-full sm:w-auto sm:max-w-[260px] truncate">
-                <option value="Tots">🍾 Tots els 24 Cellers de Corpinnat</option>
+              <span class="text-xs font-bold text-amber-900 shrink-0">🍷 Celler:</span>
+              <select id="filter-winery" onchange="handleCorpinnatWineryChange(this.value)" class="text-xs font-bold text-stone-800 bg-transparent focus:outline-none cursor-pointer w-full sm:w-auto sm:max-w-[280px] truncate">
+                <option value="Tots">🍷 Tots els cellers entrats</option>
               </select>
             </div>
           </div>
-
-          <div class="text-[11px] text-stone-400 font-medium">
-            483 distribuïdors i importadors internacionals
-          </div>
+          <div id="subpanel-total-label" class="text-[11px] text-stone-400 font-medium"></div>
         </div>
 
       </div>
@@ -1299,8 +1299,8 @@ const firebaseConfig = {
   </nav>
 
   <!-- Scripts -->
-  <script src="data.js?v=79"></script>
-  <script src="map.js?v=79"></script>
-  <script src="app.js?v=79"></script>
+  <script src="data.js?v=80"></script>
+  <script src="map.js?v=80"></script>
+  <script src="app.js?v=80"></script>
 </body>
 </html>

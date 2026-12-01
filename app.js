@@ -760,22 +760,80 @@ function renderFilters() {
       `).join('');
   }
 
-  // Selector de Cellers Corpinnat (24)
+  // Selector dinàmic de TOTS els cellers entrats (Corpinnat/Penedès + tots els altres cellers)
   const winerySelect = document.getElementById('filter-winery');
   if (winerySelect) {
     const CORP_WINERIES = [
-      "Gramona", "Llopart", "Nadal", "Recaredo", "Sabaté i Coca", "Torelló",
-      "Huguet de Can Feixes", "Júlia Bernet", "Mas Candí", "Can Descregut",
-      "Pardas", "Bufadors", "Cisteller", "Viader", "Mas de la Basserola",
-      "Celler Kripta", "Demost", "Mas Bertran", "AT Roca", "Celler Mir",
-      "Torné & Bel", "Juvé & Camps", "Mas Vilella", "Fèlix Massana Ràfols"
+      "Celler Casajou", "Recaredo", "Gramona", "AT Roca", "Torelló", "Llopart",
+      "Nadal", "Sabaté i Coca", "Pardas", "Mas Candí", "Júlia Bernet",
+      "Huguet de Can Feixes", "Can Descregut", "Celler Kripta", "Bufadors",
+      "Juvé & Camps", "Raventós i Blanc", "Enric Soler", "Cisteller",
+      "Mas de la Basserola", "Celler Credo", "Viader", "Demost", "Mas Bertran",
+      "Celler Mir", "Torné & Bel", "Mas Vilella", "Fèlix Massana Ràfols"
     ];
+    const GENERIC_SKIP = /(^vins\b|^vino|^wines?\b|^escumos|^cava\b|^champagne de|^selecci|^petits?\b|^cellers?\s+(de|familiars|independents|artesans)|^bodegas?\s+de\b|terrer|terroir|parcel|ecol[òo]gic|natural|biodin|m[èe]tode|llarga|refer[èe]ncies|projectes|^altres\b|\betc\b|\.\.\.|^i\s+altres|^de\s+petita|^producci|^viticult)/i;
+
+    const normKey = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const corpNorms = CORP_WINERIES.map(w => ({ label: w, key: normKey(w) }));
+
+    // Comptar els cellers Corpinnat / Penedès
+    const corpItems = CORP_WINERIES.map(w => {
+      const wl = w.toLowerCase();
+      const count = state.distributors.filter(d => (d.related_wineries || '').toLowerCase().includes(wl)).length;
+      return { label: w, count };
+    }).filter(x => x.count > 0).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
+
+    // Extreure dinàmicament tots els altres cellers entrats a related_wineries
+    const otherMap = new Map();
+    state.distributors.forEach(d => {
+      const raw = d.related_wineries || '';
+      if (!raw) return;
+      const seenInDist = new Set();
+      raw.split(/[,;\n]+/).forEach(part => {
+        let name = part.trim().replace(/^[-•*]\s*/, '').replace(/\.$/, '').trim();
+        if (!name || name.length < 3 || name.length > 44) return;
+        if (GENERIC_SKIP.test(name)) return;
+        const nk = normKey(name);
+        if (!nk || nk.length < 3) return;
+        // Evitar duplicar cellers que ja són al grup Corpinnat/Penedès (ex: "Celler Pardas", "Nadal (Cavas Nadal...)")
+        const isCorpDup = corpNorms.some(c => nk === c.key || nk.includes(c.key) || (nk.length >= 6 && c.key.includes(nk)));
+        if (isCorpDup) return;
+        if (seenInDist.has(nk)) return;
+        seenInDist.add(nk);
+        const existing = otherMap.get(nk);
+        if (existing) {
+          existing.count += 1;
+          if (name.length < existing.label.length) existing.label = name;
+        } else {
+          otherMap.set(nk, { label: name, count: 1 });
+        }
+      });
+    });
+
+    const otherItems = Array.from(otherMap.values())
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'ca'));
+
+    const totalWineries = corpItems.length + otherItems.length;
     const currentWinery = state.filterWinery || 'Tots';
-    winerySelect.innerHTML = `<option value="Tots">🍾 Tots els Cellers Corpinnat (24)</option>` +
-      CORP_WINERIES.map(w => {
-        const count = state.distributors.filter(d => (d.related_wineries || '').toLowerCase().includes(w.toLowerCase())).length;
-        return `<option value="${w}" ${w === currentWinery ? 'selected' : ''}>${w} (${count})</option>`;
-      }).join('');
+    const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+    let htmlOpts = `<option value="Tots">🍷 Tots els cellers entrats (${totalWineries})</option>`;
+    if (corpItems.length > 0) {
+      htmlOpts += `<optgroup label="🍾 Corpinnat & Penedès">` +
+        corpItems.map(x => `<option value="${escAttr(x.label)}" ${x.label === currentWinery ? 'selected' : ''}>${escAttr(x.label)} (${x.count})</option>`).join('') +
+        `</optgroup>`;
+    }
+    if (otherItems.length > 0) {
+      htmlOpts += `<optgroup label="🍷 Altres cellers entrats">` +
+        otherItems.map(x => `<option value="${escAttr(x.label)}" ${x.label === currentWinery ? 'selected' : ''}>${escAttr(x.label)} (${x.count})</option>`).join('') +
+        `</optgroup>`;
+    }
+    winerySelect.innerHTML = htmlOpts;
+  }
+
+  const totalLbl = document.getElementById('subpanel-total-label');
+  if (totalLbl) {
+    totalLbl.textContent = `${state.distributors.length} distribuïdors i importadors`;
   }
 
   // Selector de Províncies / Zones
