@@ -44,7 +44,7 @@
   <!-- Leaflet (mapa interactiu, gratuït, sense API key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="map.css?v=75">
+  <link rel="stylesheet" href="map.css?v=76">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
@@ -163,10 +163,6 @@
         </button>
 
         <!-- Excel buttons (visibles només en pantalles grans per no col·lapsar iPad) -->
-        <button onclick="triggerExcelImport()" title="Importar fitxer Excel" class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold rounded-xl border border-stone-700 transition-colors shrink-0">
-          <i data-lucide="file-up" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>Importar</span>
-        </button>
         <button onclick="exportToExcel()" title="Exportar dades a Excel" class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold rounded-xl border border-stone-700 transition-colors shrink-0">
           <i data-lucide="download" class="w-3.5 h-3.5 text-sky-400"></i>
           <span class="hidden xl:inline">Exportar</span>
@@ -1292,8 +1288,8 @@ const firebaseConfig = {
   </nav>
 
   <!-- Scripts -->
-  <script src="data.js?v=75"></script>
-  <script src="map.js?v=75"></script>
-  <script src="app.js?v=75"></script>
+  <script src="data.js?v=76"></script>
+  <script src="map.js?v=76"></script>
+  <script src="app.js?v=76"></script>
 </body>
 </html>
