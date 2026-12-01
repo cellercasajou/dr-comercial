@@ -950,10 +950,10 @@ function syncWinerySelectHighlights(selectedWinery) {
     const hasMatch = selectedWinery && selectedWinery !== 'Tots' && Array.from(el.options).some(o => o.value === selectedWinery);
     if (hasMatch) {
       el.value = selectedWinery;
-      el.className = 'winery-cat-select px-2.5 py-1.5 bg-amber-50 rounded-xl border-2 border-amber-700 shadow-2xs text-xs font-bold text-amber-950 focus:outline-none cursor-pointer max-w-[205px] truncate';
+      el.className = 'winery-cat-select w-full py-2 px-2.5 bg-amber-50 rounded-xl border-2 border-amber-700 shadow-2xs text-xs font-bold text-amber-950 focus:outline-none cursor-pointer truncate';
     } else {
       el.value = 'Tots';
-      el.className = 'winery-cat-select px-2.5 py-1.5 bg-white rounded-xl border border-stone-200 shadow-2xs text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-700 cursor-pointer max-w-[205px] truncate';
+      el.className = 'winery-cat-select w-full py-2 px-2.5 bg-white rounded-xl border border-stone-200 shadow-2xs text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-700 cursor-pointer truncate';
     }
   });
 }
