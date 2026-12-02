@@ -107,7 +107,7 @@ function loadRadarCache() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        radarState.items = parsed;
+        radarState.items = parsed.filter(it => it && !String(it.id || '').startsWith('demo-'));
         rebuildRadarIndex();
       }
     }
@@ -155,22 +155,29 @@ async function triggerRadarSync() {
 
   radarState.syncing = true;
   renderRadarSection();
-  showToast('Actualitzant Radar amb Apify i Gemini 2.5 Flash...', 'info');
+  const offsetKey = 'crm_radar_sync_offset_v1';
+  const currentOffset = parseInt(localStorage.getItem(offsetKey) || '0', 10) || 0;
+  showToast('Escanejant 50 comptes d\'Instagram amb Apify i Gemini IA (pot trigar ~30-60s)...', 'info');
 
   try {
     const { data, error } = await state.supabaseClient.functions.invoke('sync-radar-noticies', {
-      body: { limit: 20 }
+      body: { limit: 50, offset: currentOffset, postsPerAccount: 3 }
     });
     if (error) throw error;
     if (data && data.ok === false) throw new Error(data.error || 'Error desconegut a la Edge Function');
 
+    if (typeof data?.next_offset === 'number') {
+      localStorage.setItem(offsetKey, String(data.next_offset));
+    }
+
     await loadRadarNews();
     const created = data?.alerts_created ?? 0;
     const scanned = data?.scanned_accounts ?? 0;
+    const checked = data?.new_posts_checked ?? 0;
     showToast(
       created > 0
-        ? `Radar actualitzat: ${created} noves alertes detectades (${scanned} comptes revisats).`
-        : `Radar actualitzat (${scanned} comptes revisats, cap novetat rellevant nova).`,
+        ? `Radar actualitzat: ${created} noves alertes detectades (${scanned} comptes · ${checked} posts analitzats).`
+        : `Radar actualitzat (${scanned} comptes · ${checked} posts nous analitzats, cap novetat rellevant). Torna a clicar per revisar els següents 50 comptes.`,
       'success'
     );
   } catch (err) {
@@ -413,7 +420,7 @@ function renderRadarSection() {
             <span class="w-9 h-9 rounded-2xl bg-amber-900 text-amber-200 flex items-center justify-center text-lg shadow-xs">📡</span>
             <div>
               <h2 class="text-lg sm:text-xl font-black text-stone-900 leading-tight">Radar de Notícies</h2>
-              <p class="text-xs text-stone-500">Monitorització d'Instagram dels teus importadors i distribuïdors amb filtre IA (Gemini 2.5 Flash)</p>
+              <p class="text-xs text-stone-500">Monitorització d'Instagram dels teus importadors i distribuïdors amb filtre IA (Gemini)</p>
             </div>
           </div>
         </div>
@@ -482,16 +489,9 @@ function renderRadarSection() {
           <h3 class="text-base font-bold text-stone-800">Cap alerta pendent amb aquest filtre</h3>
           <p class="text-xs text-stone-500 max-w-md mx-auto mt-1">
             ${items.length === 0
-              ? 'Prem «Actualitzar Radar ara» per escanejar els comptes d\'Instagram dels teus importadors o carrega exemples per provar la interfície.'
+              ? 'Prem «Actualitzar Radar ara» per escanejar 50 comptes d\'Instagram reals dels teus importadors.'
               : 'No hi ha alertes que coincideixin amb la categoria o cerca seleccionada. Pots activar «Mostrar arxivades» o canviar el filtre.'}
           </p>
-          ${items.length === 0 ? `
-            <div class="mt-4 flex items-center justify-center gap-2">
-              <button type="button" onclick="loadDemoRadarItems()" class="px-4 py-2 bg-stone-900 hover:bg-black text-white text-xs font-bold rounded-xl transition-all">
-                Carregar exemples de prova
-              </button>
-            </div>
-          ` : ''}
         </div>
       ` : filtered.map(item => {
         const dist = getDistributorByIdSafe(item.distribuidor_id);
@@ -564,6 +564,11 @@ function renderRadarSection() {
                     ${escRadarHtml(item.text_original)}
                   </div>
                 ` : ''}
+              </div>
+            ` : ''}
+            ${item.url_post ? `
+              <div class="mt-2 text-[11px] text-stone-400 truncate">
+                Font: <a href="${escRadarHtml(item.url_post)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-800 font-mono">${escRadarHtml(item.url_post)}</a>
               </div>
             ` : ''}
           </article>

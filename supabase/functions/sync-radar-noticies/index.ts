@@ -24,23 +24,32 @@ interface DistributorRow {
   country: string;
   city: string | null;
   instagram: string | null;
-  status: string;
+  status: string | null;
   priority: string | null;
 }
 
 interface ApifyPost {
   url?: string;
   postUrl?: string;
+  code?: string;
   shortCode?: string;
-  caption?: string;
+  caption?: string | { text?: string };
   text?: string;
-  displayUrl?: string;
-  imageUrl?: string;
-  timestamp?: string | number;
-  takenAt?: string | number;
   ownerUsername?: string;
   username?: string;
+  owner?: { username?: string };
+  user?: { username?: string };
+  author?: { username?: string };
   inputUrl?: string;
+  displayUrl?: string;
+  imageUrl?: string;
+  thumbnailUrl?: string;
+  image?: { url?: string };
+  images?: Array<{ url?: string }>;
+  timestamp?: string | number;
+  takenAt?: string | number;
+  taken_at?: string | number;
+  createdAt?: string | number;
 }
 
 interface GeminiClassification {
@@ -49,28 +58,32 @@ interface GeminiClassification {
   resum_ia?: string;
 }
 
-function extractInstagramHandle(rawUrl: string | null): string | null {
-  if (!rawUrl) return null;
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return null;
-  if (trimmed.startsWith('@')) {
-    const h = trimmed.slice(1).split(/[/?#\s]/)[0].trim().toLowerCase();
-    return /^[a-z0-9_.]{2,35}$/.test(h) ? h : null;
+function extractInstagramHandle(raw: string | null): string | null {
+  if (!raw) return null;
+  const s = raw.trim();
+  if (!s) return null;
+  if (s.startsWith('@')) {
+    const h = s.slice(1).split(/[/?#\s]/)[0].toLowerCase();
+    return h || null;
   }
-  const m = trimmed.match(/instagram\.com\/([A-Za-z0-9_.]{2,35})/i);
-  if (!m) return null;
-  const handle = m[1].replace(/\.$/, '').toLowerCase();
-  if (['p', 'reel', 'reels', 'explore', 'stories', 'accounts'].includes(handle)) return null;
-  return handle;
+  const m = s.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+  if (m && m[1]) {
+    const handle = m[1].toLowerCase();
+    if (['p', 'reel', 'reels', 'stories', 'explore', 'tv'].includes(handle)) return null;
+    return handle;
+  }
+  if (/^[A-Za-z0-9._]{2,30}$/.test(s)) return s.toLowerCase();
+  return null;
 }
 
 function priorityScore(d: DistributorRow): number {
   let score = 0;
-  const isIntl = !(d.country || '').toLowerCase().includes('espanya') && !(d.country || '').toLowerCase().includes('spain');
-  if (isIntl) score += 20;
-  const p = (d.priority || '').toLowerCase();
-  if (p.includes('molt alta')) score += 30;
-  else if (p.includes('alta')) score += 15;
+  const country = (d.country || '').toLowerCase();
+  const isIntl = country !== 'espanya' && country !== 'españa' && country !== 'spain';
+  if (isIntl) score += 100;
+  const prio = (d.priority || '').toLowerCase();
+  if (prio.includes('alta') || prio.includes('màxima') || prio.includes('maxima')) score += 50;
+  else if (prio.includes('mitjana')) score += 20;
   return score;
 }
 
@@ -79,7 +92,7 @@ async function fetchLatestInstagramPosts(
   apifyToken: string,
   postsPerAccount = 3,
 ): Promise<ApifyPost[]> {
-  // Actor apidojo/instagram-scraper (accepta startUrls o usernames)
+  // Actor apidojo/instagram-scraper (accepta startUrls)
   const actorId = Deno.env.get('APIFY_INSTAGRAM_ACTOR') || 'apidojo~instagram-scraper';
   const endpoint = `https://api.apify.com/v2/acts/${actorId}/run-sync-get-dataset-items?token=${encodeURIComponent(apifyToken)}&timeout=120`;
 
@@ -90,7 +103,6 @@ async function fetchLatestInstagramPosts(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       startUrls,
-      usernames: handles,
       maxItems: handles.length * postsPerAccount,
       resultsLimit: postsPerAccount,
       resultsType: 'posts',
@@ -111,7 +123,8 @@ async function classifyPostWithGemini(
   caption: string,
   geminiKey: string,
 ): Promise<GeminiClassification> {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+  const geminiModel = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${encodeURIComponent(geminiKey)}`;
 
   const prompt = `Ets un analista comercial d'un celler elaborador de vins escumosos de terrer del Penedès (Corpinnat / Catalunya).
 Analitza el següent text (caption) d'una publicació d'Instagram d'un importador/distribuïdor de vins i determina si representa una OPORTUNITAT COMERCIAL REAL.
@@ -127,7 +140,7 @@ Classifica el post NOMÉS com a rellevant (rellevant: true) si compleix claramen
 2. "nou_celler": Incorpora un nou celler o productor al seu catàleg, o destaca específicament vins escumosos (Corpinnat, Cava, Champagne de vigneron, Ancestral), vins naturals o de terrer.
 3. "esdeveniment": Organitza o participa en un tast professional (portfolio tasting), fira local de vins, sopar maridatge destacat o aniversari de l'empresa.
 
-Si és una foto genèrica de copa, horaris de botiga, festa genèrica o no té interès comercial clar, retorna {"rellevant": false}.
+Si és una foto genèrica sense interès comercial clar, retorna {"rellevant": false}.
 
 Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquest esquema exacte:
 {
@@ -187,8 +200,8 @@ Deno.serve(async (req: Request) => {
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL');
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-    const apifyToken = Deno.env.get('APIFY_API_TOKEN');
-    const geminiKey = Deno.env.get('GEMINI_API_KEY');
+    const apifyToken = (Deno.env.get('APIFY_API_TOKEN') || '').trim();
+    const geminiKey = (Deno.env.get('GEMINI_API_KEY') || '').trim();
 
     if (!supabaseUrl || !serviceKey) {
       return new Response(
@@ -205,12 +218,20 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    let limit = 20;
+    let limit = 50;
+    let offset = 0;
+    let postsPerAccount = 3;
     let onlyIds: string[] | null = null;
     try {
       const body = await req.json();
-      if (typeof body?.limit === 'number' && body.limit > 0 && body.limit <= 60) {
-        limit = body.limit;
+      if (typeof body?.limit === 'number' && body.limit > 0 && body.limit <= 100) {
+        limit = Math.floor(body.limit);
+      }
+      if (typeof body?.offset === 'number' && body.offset >= 0) {
+        offset = Math.floor(body.offset);
+      }
+      if (typeof body?.postsPerAccount === 'number' && body.postsPerAccount >= 1 && body.postsPerAccount <= 5) {
+        postsPerAccount = Math.floor(body.postsPerAccount);
       }
       if (Array.isArray(body?.distributor_ids) && body.distributor_ids.length > 0) {
         onlyIds = body.distributor_ids.map(String);
@@ -248,14 +269,19 @@ Deno.serve(async (req: Request) => {
     }
 
     // Prioritzar internacionals i prioritat màxima
-    candidates.sort((a, b) => b.score - a.score);
-    const selected = candidates.slice(0, limit);
+    candidates.sort((a, b) => b.score - a.score || a.handle.localeCompare(b.handle));
+    const totalCandidates = candidates.length;
+    const safeOffset = totalCandidates > 0 ? offset % totalCandidates : 0;
+    const selected = candidates.slice(safeOffset, safeOffset + limit);
+    const nextOffset = totalCandidates > 0 ? (safeOffset + selected.length) % totalCandidates : 0;
 
     if (selected.length === 0) {
       return new Response(
         JSON.stringify({
           ok: true,
           scanned_accounts: 0,
+          total_candidates: totalCandidates,
+          next_offset: 0,
           posts_fetched: 0,
           new_posts_checked: 0,
           alerts_created: 0,
@@ -265,23 +291,33 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    // 2. Obtenir els últims 3 posts per compte via Apify
+    // 2. Obtenir els últims posts per compte via Apify
     const handles = selected.map((s) => s.handle);
-    const rawPosts = await fetchLatestInstagramPosts(handles, apifyToken, 3);
+    const rawPosts = await fetchLatestInstagramPosts(handles, apifyToken, postsPerAccount);
 
-    // Normalitzar posts i recollir URLs per comprovar duplicats
+    // Normalitzar posts (compatible amb apidojo/instagram-scraper i apify/instagram-scraper)
     const normalizedPosts = rawPosts
       .map((p) => {
+        const postCode = p.code || p.shortCode || '';
         const urlPost =
           p.url ||
           p.postUrl ||
-          (p.shortCode ? `https://www.instagram.com/p/${p.shortCode}/` : '');
-        const caption = (p.caption || p.text || '').trim();
-        const owner =
-          (p.ownerUsername || p.username || '').toLowerCase() ||
+          (postCode ? `https://www.instagram.com/p/${postCode}/` : '');
+        const rawCaption =
+          typeof p.caption === 'string'
+            ? p.caption
+            : (p.caption && typeof p.caption === 'object' ? p.caption.text : '') || p.text || '';
+        const caption = String(rawCaption || '').trim();
+        const owner = (
+          p.owner?.username ||
+          p.ownerUsername ||
+          p.username ||
+          p.user?.username ||
+          p.author?.username ||
           extractInstagramHandle(p.inputUrl || null) ||
-          '';
-        const rawTs = p.timestamp || p.takenAt;
+          ''
+        ).toLowerCase();
+        const rawTs = p.createdAt || p.timestamp || p.takenAt || p.taken_at;
         let publishedIso = new Date().toISOString();
         if (typeof rawTs === 'number') {
           publishedIso = new Date(rawTs > 1e12 ? rawTs : rawTs * 1000).toISOString();
@@ -289,11 +325,18 @@ Deno.serve(async (req: Request) => {
           const parsedDate = new Date(rawTs);
           if (!Number.isNaN(parsedDate.getTime())) publishedIso = parsedDate.toISOString();
         }
+        const imgUrl =
+          p.displayUrl ||
+          p.imageUrl ||
+          p.image?.url ||
+          p.thumbnailUrl ||
+          (Array.isArray(p.images) && p.images[0]?.url ? p.images[0].url : null) ||
+          null;
         return {
           url_post: urlPost,
           caption,
           owner,
-          imatge_url: p.displayUrl || p.imageUrl || null,
+          imatge_url: imgUrl,
           data_publicacio: publishedIso,
         };
       })
@@ -312,7 +355,7 @@ Deno.serve(async (req: Request) => {
 
     const newPosts = normalizedPosts.filter((p) => !existingUrls.has(p.url_post));
 
-    // 4. Classificar cada post nou amb Gemini 2.5 Flash i inserir els rellevants
+    // 4. Classificar cada post nou amb Gemini 2.5 Flash en lots de 5 en paral·lel
     const toInsert: Array<{
       distribuidor_id: string;
       categoria: RadarCategoria;
@@ -324,26 +367,56 @@ Deno.serve(async (req: Request) => {
       llegit: boolean;
     }> = [];
 
-    for (const post of newPosts) {
-      const dist = handleToDist.get(post.owner);
-      if (!dist) continue;
-      try {
-        const result = await classifyPostWithGemini(dist, post.caption, geminiKey);
-        if (result.rellevant && result.categoria && result.resum_ia) {
-          toInsert.push({
-            distribuidor_id: dist.id,
-            categoria: result.categoria,
-            resum_ia: result.resum_ia,
-            text_original: post.caption,
-            url_post: post.url_post,
-            imatge_url: post.imatge_url,
-            data_publicacio: post.data_publicacio,
-            llegit: false,
-          });
-        }
-      } catch (e) {
-        console.error(`Error classificant post ${post.url_post}:`, e);
+    let geminiErrorCount = 0;
+    let firstGeminiError: string | null = null;
+    const CONCURRENCY = 5;
+
+    for (let i = 0; i < newPosts.length; i += CONCURRENCY) {
+      const chunk = newPosts.slice(i, i + CONCURRENCY);
+      const results = await Promise.all(
+        chunk.map(async (post) => {
+          const dist = handleToDist.get(post.owner);
+          if (!dist) return null;
+          try {
+            const result = await classifyPostWithGemini(dist, post.caption, geminiKey);
+            if (result.rellevant && result.categoria && result.resum_ia) {
+              return {
+                distribuidor_id: dist.id,
+                categoria: result.categoria,
+                resum_ia: result.resum_ia,
+                text_original: post.caption,
+                url_post: post.url_post,
+                imatge_url: post.imatge_url,
+                data_publicacio: post.data_publicacio,
+                llegit: false,
+              };
+            }
+          } catch (e) {
+            geminiErrorCount++;
+            const msg = e instanceof Error ? e.message : String(e);
+            if (!firstGeminiError) firstGeminiError = msg;
+            console.error(`Error classificant post ${post.url_post}:`, msg);
+          }
+          return null;
+        }),
+      );
+      for (const row of results) {
+        if (row) toInsert.push(row);
       }
+    }
+
+    if (newPosts.length > 0 && geminiErrorCount === newPosts.length && firstGeminiError) {
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: `Totes les crides a Gemini han fallat (${geminiErrorCount}/${newPosts.length}): ${firstGeminiError}`,
+          scanned_accounts: selected.length,
+          posts_fetched: rawPosts.length,
+          normalized_posts: normalizedPosts.length,
+          new_posts_checked: newPosts.length,
+        }),
+        { status: 500, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } },
+      );
     }
 
     let insertedCount = 0;
@@ -360,9 +433,14 @@ Deno.serve(async (req: Request) => {
       JSON.stringify({
         ok: true,
         scanned_accounts: selected.length,
+        total_candidates: totalCandidates,
+        offset_used: safeOffset,
+        next_offset: nextOffset,
         posts_fetched: rawPosts.length,
+        normalized_posts: normalizedPosts.length,
         new_posts_checked: newPosts.length,
         alerts_created: insertedCount,
+        gemini_errors: geminiErrorCount,
       }),
       { headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } },
     );
