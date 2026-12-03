@@ -44,7 +44,7 @@
   <!-- Leaflet (mapa interactiu, gratuït, sense API key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="map.css?v=101">
+  <link rel="stylesheet" href="map.css?v=102">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
@@ -158,6 +158,12 @@
       <div class="flex items-center gap-1 sm:gap-2 lg:gap-2.5 shrink-0 ml-auto">
         <!-- Sincronització Firebase 100% interna (invisible a la interfície) -->
         <div id="sync-status-badge" class="hidden"></div>
+
+        <!-- Screenshot Scanner Button (iPhone / Mac) -->
+        <button onclick="openScreenshotScannerModal()" title="Escanejar captura de pantalla (comprovar i crear distribuïdor)" class="w-8 h-8 sm:w-auto sm:h-9 px-0 sm:px-2.5 bg-amber-900/80 hover:bg-amber-800 active:bg-amber-700 text-amber-100 rounded-xl border border-amber-700/70 flex items-center justify-center gap-1.5 text-xs font-bold transition-colors active:scale-95 shrink-0">
+          <span class="text-sm leading-none">📷</span>
+          <span class="hidden lg:inline">Captura</span>
+        </button>
 
         <!-- Settings & Administration Button -->
         <button onclick="openSettingsModal()" title="Configuració & Panell d'Administradors" class="w-8 h-8 sm:w-auto sm:h-9 px-0 sm:px-2.5 bg-stone-800 hover:bg-stone-700 active:bg-stone-600 text-stone-200 rounded-xl border border-stone-700 flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors active:scale-95 shrink-0">
@@ -1304,6 +1310,25 @@ const firebaseConfig = {
   </div>
 
 
+  <!-- ========================================== -->
+  <!-- MODAL ESCÀNER DE CAPTURES (iPhone / Mac)   -->
+  <!-- ========================================== -->
+  <div id="screenshot-scanner-modal" class="hidden fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="if(event.target===this) closeScreenshotScannerModal()">
+    <div class="bg-white rounded-3xl shadow-2xl border border-stone-200 w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-stone-900 text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-amber-800 flex items-center justify-center text-lg">📷</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-black leading-tight">Escàner de Captures IA</h3>
+            <p class="text-[11px] text-stone-400">Comprova si ja el tens creat i crea'l automàticament</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeScreenshotScannerModal()" class="w-8 h-8 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="scanner-modal-body" class="p-4 sm:p-5 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification element -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-xl text-white font-bold text-xs md:text-sm transform translate-y-12 opacity-0 pointer-events-none transition-all duration-300"></div>
 
@@ -1338,9 +1363,10 @@ const firebaseConfig = {
   </nav>
 
   <!-- Scripts -->
-  <script src="data.js?v=101"></script>
-  <script src="map.js?v=101"></script>
-  <script src="radar.js?v=101"></script>
-  <script src="app.js?v=101"></script>
+  <script src="data.js?v=102"></script>
+  <script src="map.js?v=102"></script>
+  <script src="radar.js?v=102"></script>
+  <script src="scanner.js?v=102"></script>
+  <script src="app.js?v=102"></script>
 </body>
 </html>
