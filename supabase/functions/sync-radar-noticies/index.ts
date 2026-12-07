@@ -246,7 +246,8 @@ Deno.serve(async (req: Request) => {
     let query = supabase
       .from('distributors')
       .select('id, name, country, city, instagram, status, priority')
-      .eq('status', 'Actiu')
+      .neq('status', 'Inactiu')
+      .neq('status', 'Descartat')
       .not('instagram', 'is', null)
       .neq('instagram', '');
 

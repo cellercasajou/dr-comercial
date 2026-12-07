@@ -14,6 +14,8 @@ const radarState = {
   showRead: false,
   loading: false,
   syncing: false,
+  cancelSync: false,
+  syncProgress: null,
   expandedCaptions: new Set()
 };
 
@@ -145,6 +147,14 @@ async function loadRadarNews() {
   }
 }
 
+function stopRadarSync() {
+  if (radarState.syncing) {
+    radarState.cancelSync = true;
+    showToast('Aturant l\'escaneig en acabar el lot actual...', 'info');
+    renderRadarSection();
+  }
+}
+
 async function triggerRadarSync() {
   if (radarState.syncing) return;
   if (!state.supabaseClient) {
@@ -153,38 +163,107 @@ async function triggerRadarSync() {
     return;
   }
 
+  const BATCH_SIZE = 50;
   radarState.syncing = true;
+  radarState.cancelSync = false;
+  radarState.syncProgress = {
+    scanned: 0,
+    total: 0,
+    batchIndex: 1,
+    totalBatches: 1,
+    created: 0,
+    checked: 0
+  };
   renderRadarSection();
-  const offsetKey = 'crm_radar_sync_offset_v1';
-  const currentOffset = parseInt(localStorage.getItem(offsetKey) || '0', 10) || 0;
-  showToast('Escanejant 50 comptes d\'Instagram amb Apify i Gemini IA (pot trigar ~30-60s)...', 'info');
+  showToast('Iniciant escaneig complet de TOTS els comptes d\'Instagram...', 'info');
+
+  let offset = 0;
+  let totalCandidates = null;
+  let totalScanned = 0;
+  let totalCreated = 0;
+  let totalChecked = 0;
+  let batchErrors = 0;
+  let batchIndex = 0;
 
   try {
-    const { data, error } = await state.supabaseClient.functions.invoke('sync-radar-noticies', {
-      body: { limit: 50, offset: currentOffset, postsPerAccount: 3 }
-    });
-    if (error) throw error;
-    if (data && data.ok === false) throw new Error(data.error || 'Error desconegut a la Edge Function');
+    while (!radarState.cancelSync) {
+      batchIndex++;
+      const totalBatches = totalCandidates ? Math.max(1, Math.ceil(totalCandidates / BATCH_SIZE)) : batchIndex;
+      radarState.syncProgress = {
+        scanned: totalScanned,
+        total: totalCandidates || 0,
+        batchIndex,
+        totalBatches,
+        created: totalCreated,
+        checked: totalChecked
+      };
+      renderRadarSection();
 
-    if (typeof data?.next_offset === 'number') {
-      localStorage.setItem(offsetKey, String(data.next_offset));
+      try {
+        const { data, error } = await state.supabaseClient.functions.invoke('sync-radar-noticies', {
+          body: { limit: BATCH_SIZE, offset, postsPerAccount: 3 }
+        });
+        if (error) throw error;
+        if (data && data.ok === false) throw new Error(data.error || 'Error desconegut a la Edge Function');
+
+        const batchScanned = data?.scanned_accounts ?? 0;
+        const batchCreated = data?.alerts_created ?? 0;
+        const batchChecked = data?.new_posts_checked ?? 0;
+        if (typeof data?.total_candidates === 'number' && data.total_candidates > 0) {
+          totalCandidates = data.total_candidates;
+        }
+
+        totalScanned += batchScanned;
+        totalCreated += batchCreated;
+        totalChecked += batchChecked;
+
+        radarState.syncProgress = {
+          scanned: totalScanned,
+          total: totalCandidates || totalScanned,
+          batchIndex,
+          totalBatches: totalCandidates ? Math.max(1, Math.ceil(totalCandidates / BATCH_SIZE)) : batchIndex,
+          created: totalCreated,
+          checked: totalChecked
+        };
+
+        // Actualitzar el mur en temps real si aquest lot ha trobat novetats
+        if (batchCreated > 0) {
+          await loadRadarNews();
+        } else {
+          renderRadarSection();
+        }
+
+        offset += BATCH_SIZE;
+        if (batchScanned === 0 || (totalCandidates !== null && offset >= totalCandidates)) {
+          break;
+        }
+      } catch (batchErr) {
+        batchErrors++;
+        console.warn(`Error al lot ${batchIndex} (offset ${offset}):`, batchErr);
+        // Si falla el primer lot completament, avisar i sortir
+        if (batchIndex === 1 && totalCandidates === null) {
+          throw batchErr;
+        }
+        offset += BATCH_SIZE;
+        if (totalCandidates !== null && offset >= totalCandidates) break;
+      }
     }
 
     await loadRadarNews();
-    const created = data?.alerts_created ?? 0;
-    const scanned = data?.scanned_accounts ?? 0;
-    const checked = data?.new_posts_checked ?? 0;
-    showToast(
-      created > 0
-        ? `Radar actualitzat: ${created} noves alertes detectades (${scanned} comptes · ${checked} posts analitzats).`
-        : `Radar actualitzat (${scanned} comptes · ${checked} posts nous analitzats, cap novetat rellevant). Torna a clicar per revisar els següents 50 comptes.`,
-      'success'
-    );
+    if (radarState.cancelSync) {
+      showToast(`Escaneig aturat: ${totalScanned} comptes revisats · ${totalCreated} noves alertes.`, 'info');
+    } else if (totalCreated > 0) {
+      showToast(`Escaneig complet! ${totalCreated} noves alertes detectades en ${totalScanned} comptes (${totalChecked} posts analitzats).`, 'success');
+    } else {
+      showToast(`Escaneig complet: ${totalScanned} comptes revisats (${totalChecked} posts analitzats), cap novetat rellevant nova${batchErrors ? ` (${batchErrors} lots amb error)` : ''}.`, 'success');
+    }
   } catch (err) {
     console.error('Error sincronitzant Radar:', err);
     showToast(`No s'ha pogut executar sync-radar-noticies: ${err.message || err}`, 'error');
   } finally {
     radarState.syncing = false;
+    radarState.cancelSync = false;
+    radarState.syncProgress = null;
     renderRadarSection();
   }
 }
@@ -430,14 +509,40 @@ function renderRadarSection() {
               ✓ Marcar tot llegit
             </button>
           ` : ''}
+          ${radarState.syncing ? `
+            <button type="button" onclick="stopRadarSync()" ${radarState.cancelSync ? 'disabled' : ''}
+              class="px-3.5 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 disabled:opacity-50 text-xs font-bold rounded-xl transition-all">
+              ${radarState.cancelSync ? 'Aturant...' : '⏹ Aturar'}
+            </button>
+          ` : ''}
           <button type="button" onclick="triggerRadarSync()" ${radarState.syncing ? 'disabled' : ''}
             class="px-4 py-2.5 bg-gradient-to-r from-amber-700 to-amber-900 hover:from-amber-600 hover:to-amber-800 disabled:opacity-60 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-2 transition-all active:scale-95">
             ${radarState.syncing
-              ? '<span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span>Escanejant Instagram...</span>'
-              : '<span>📡</span><span>Actualitzar Radar ara</span>'}
+              ? '<span class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span>Escanejant tots els comptes...</span>'
+              : '<span>📡</span><span>Escanejar tots els Instagrams</span>'}
           </button>
         </div>
       </div>
+
+      ${radarState.syncing && radarState.syncProgress ? (() => {
+        const sp = radarState.syncProgress;
+        const pct = sp.total > 0 ? Math.min(100, Math.round((sp.scanned / sp.total) * 100)) : 5;
+        return `
+          <div class="mt-4 p-3.5 bg-amber-50/80 border border-amber-200 rounded-2xl space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-amber-950">
+                Lot ${sp.batchIndex}${sp.total > 0 ? '/' + sp.totalBatches : ''} · ${sp.scanned}${sp.total > 0 ? ' / ' + sp.total : ''} comptes revisats
+              </span>
+              <span class="font-bold text-emerald-800">
+                ${sp.created} noves alertes · ${pct}%
+              </span>
+            </div>
+            <div class="w-full h-2 bg-amber-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-600 to-amber-800 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      })() : ''}
 
 
       <!-- 4 Targetes de Resum Ràpid (Filtres clicables) -->
