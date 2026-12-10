@@ -16,6 +16,7 @@ const radarState = {
   syncing: false,
   cancelSync: false,
   syncProgress: null,
+  reelsOpen: false,
   expandedCaptions: new Set()
 };
 
@@ -512,6 +513,13 @@ function renderRadarSection() {
           </div>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
+          ${filtered.length > 0 ? `
+            <button type="button" onclick="openRadarReels()"
+              class="px-3.5 py-2.5 bg-gradient-to-r from-stone-900 via-stone-800 to-amber-950 hover:from-black hover:to-amber-900 text-amber-200 text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 transition-all active:scale-95">
+              <span>📱</span>
+              <span>Mode Reels</span>
+            </button>
+          ` : ''}
           ${countUnread > 0 ? `
             <button type="button" onclick="markAllRadarRead()" class="px-3.5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold rounded-xl transition-all">
               ✓ Marcar tot llegit
@@ -690,4 +698,290 @@ function renderRadarSection() {
       }).join('')}
     </div>
   `;
+  if (radarState.reelsOpen) {
+    renderRadarReelsOverlay();
+  }
 }
+
+// ========================================================
+// MODE REELS (VISOR VERTICAL TIPUS INSTAGRAM REELS)
+// ========================================================
+
+const REEL_BG_GRADIENTS = {
+  viatge_espanya: 'from-amber-950 via-stone-900 to-orange-950',
+  nou_celler: 'from-emerald-950 via-stone-900 to-teal-950',
+  esdeveniment: 'from-sky-950 via-stone-900 to-indigo-950',
+  actualitat: 'from-indigo-950 via-stone-900 to-stone-950'
+};
+
+function getFilteredRadarItemsForReels() {
+  const items = radarState.items || [];
+  const q = (radarState.searchQuery || '').toLowerCase().trim();
+  return items.filter(item => {
+    if (radarState.filterDistributorId && item.distribuidor_id !== radarState.filterDistributorId) return false;
+    if (!radarState.showRead && item.llegit) return false;
+    if (radarState.filterCategory === 'viatge_espanya' && item.categoria !== 'viatge_espanya') return false;
+    if (radarState.filterCategory === 'nou_celler' && item.categoria !== 'nou_celler') return false;
+    if (radarState.filterCategory === 'esdeveniment' && item.categoria !== 'esdeveniment') return false;
+    if (radarState.filterCategory === 'actualitat' && item.categoria !== 'actualitat') return false;
+    if (q) {
+      const dist = getDistributorByIdSafe(item.distribuidor_id);
+      const hay = [
+        dist ? dist.name : '',
+        dist ? dist.country : '',
+        dist ? dist.city : '',
+        item.resum_ia || '',
+        item.text_original || ''
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function openRadarReels() {
+  radarState.reelsOpen = true;
+  document.body.classList.add('overflow-hidden');
+  renderRadarReelsOverlay();
+}
+
+function closeRadarReels() {
+  radarState.reelsOpen = false;
+  document.body.classList.remove('overflow-hidden');
+  const el = document.getElementById('radar-reels-overlay');
+  if (el) el.remove();
+}
+
+function scrollRadarReelBy(delta) {
+  const scroller = document.getElementById('radar-reels-scroller');
+  if (!scroller) return;
+  const h = scroller.clientHeight || window.innerHeight;
+  scroller.scrollBy({ top: delta * h, behavior: 'smooth' });
+}
+
+function toggleReelCaption(id) {
+  const key = String(id);
+  if (radarState.expandedCaptions.has(key)) radarState.expandedCaptions.delete(key);
+  else radarState.expandedCaptions.add(key);
+  const box = document.getElementById('reel-cap-' + key);
+  const btn = document.getElementById('reel-cap-btn-' + key);
+  if (box && btn) {
+    const isExp = radarState.expandedCaptions.has(key);
+    box.classList.toggle('hidden', !isExp);
+    btn.textContent = isExp ? '▾ Amagar text original' : "▸ Veure text original d'Instagram";
+  }
+}
+
+async function markRadarReelRead(id) {
+  const scroller = document.getElementById('radar-reels-scroller');
+  const curScroll = scroller ? scroller.scrollTop : 0;
+  const item = radarState.items.find(x => String(x.id) === String(id));
+  if (!item) return;
+  const nextVal = !item.llegit;
+  await toggleRadarRead(id, nextVal);
+  // Restaurar posició de scroll aproximada per passar fluidament al següent reel
+  const newScroller = document.getElementById('radar-reels-scroller');
+  if (newScroller) newScroller.scrollTop = curScroll;
+}
+
+function setReelsCategory(cat) {
+  radarState.filterCategory = cat;
+  renderRadarSection();
+  const scroller = document.getElementById('radar-reels-scroller');
+  if (scroller) scroller.scrollTop = 0;
+}
+
+function renderRadarReelsOverlay() {
+  let overlay = document.getElementById('radar-reels-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'radar-reels-overlay';
+    overlay.className = 'fixed inset-0 z-[70] bg-black text-white flex flex-col';
+    document.body.appendChild(overlay);
+  }
+
+  const filtered = getFilteredRadarItemsForReels();
+  const cats = [
+    { key: 'all_unread', label: 'Totes' },
+    { key: 'viatge_espanya', label: '📍 Espanya' },
+    { key: 'nou_celler', label: '🍾 Cellers' },
+    { key: 'esdeveniment', label: '🥂 Esdeveniments' },
+    { key: 'actualitat', label: '📰 Actualitat' }
+  ];
+
+  const topBar = `
+    <div class="fixed top-0 inset-x-0 z-20 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 px-3 sm:px-5 bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none">
+      <div class="max-w-[480px] mx-auto flex items-center justify-between gap-2 pointer-events-auto">
+        <button type="button" onclick="closeRadarReels()"
+          class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-xs font-bold text-white flex items-center gap-1.5 transition-all active:scale-95">
+          <span>✕</span>
+          <span>Sortir</span>
+        </button>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          ${cats.map(c => `
+            <button type="button" onclick="setReelsCategory('${c.key}')"
+              class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all ${
+                radarState.filterCategory === c.key
+                  ? 'bg-amber-500 text-stone-950 shadow-xs'
+                  : 'bg-white/15 hover:bg-white/25 text-white/90 backdrop-blur-md'
+              }">
+              ${c.label}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (filtered.length === 0) {
+    overlay.innerHTML = `
+      ${topBar}
+      <div class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+        <div class="text-4xl mb-3">📡</div>
+        <div class="text-lg font-black text-white">Tot revisat en aquesta categoria!</div>
+        <p class="text-xs text-stone-400 mt-1 max-w-xs">Canvia el filtre superior o torna al Mur del Radar per escanejar més comptes.</p>
+        <button type="button" onclick="closeRadarReels()" class="mt-5 px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-black rounded-full">
+          Tornar al Mur
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  const slidesHtml = filtered.map((item, idx) => {
+    const dist = getDistributorByIdSafe(item.distribuidor_id);
+    const distName = dist ? dist.name : item.distribuidor_id;
+    const distCountry = dist ? dist.country : '';
+    const distLoc = dist && typeof formatDistributorLocation === 'function' ? formatDistributorLocation(dist) : '';
+    const flag = dist && typeof getCountryFlag === 'function' ? getCountryFlag(distCountry) : '🌍';
+    const meta = RADAR_CAT_META[item.categoria] || RADAR_CAT_META.actualitat;
+    const bgGrad = REEL_BG_GRADIENTS[item.categoria] || REEL_BG_GRADIENTS.actualitat;
+    const isExp = radarState.expandedCaptions.has(String(item.id));
+    const hasCaption = !!(item.text_original && item.text_original.trim());
+
+    return `
+      <section class="relative w-full h-[100dvh] snap-start snap-always flex items-center justify-center overflow-hidden bg-stone-950">
+        <!-- Contenidor vertical estil Instagram Reels (9:16 centrat a PC, pantalla completa a iPhone) -->
+        <div class="relative w-full h-full sm:max-w-[460px] sm:h-[94dvh] sm:rounded-3xl overflow-hidden bg-gradient-to-br ${bgGrad} sm:border sm:border-white/15 sm:shadow-2xl flex flex-col justify-end">
+          <!-- Imatge del post de fons (si carrega) -->
+          ${item.imatge_url ? `
+            <img src="${escRadarHtml(item.imatge_url)}" alt="" referrerpolicy="no-referrer"
+              onerror="this.style.display='none'"
+              class="absolute inset-0 w-full h-full object-cover opacity-75">
+          ` : ''}
+          <!-- Degradat fosc llegible -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/35"></div>
+
+          <!-- Comptador discret a dalt a la dreta -->
+          <div class="absolute top-16 right-4 z-10 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white/90">
+            ${idx + 1} / ${filtered.length}
+          </div>
+
+          <!-- Columna dreta d'accions flotants (estil Reels) -->
+          <div class="absolute right-3 bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))] z-20 flex flex-col items-center gap-3.5">
+            <button type="button" onclick="markRadarReelRead('${escRadarHtml(item.id)}')"
+              class="flex flex-col items-center gap-1 group">
+              <span class="w-12 h-12 rounded-full ${item.llegit ? 'bg-stone-700/80' : 'bg-emerald-500/90 hover:bg-emerald-400'} backdrop-blur-md border border-white/25 flex items-center justify-center text-lg shadow-lg transition-transform active:scale-90">
+                ${item.llegit ? '↩' : '✓'}
+              </span>
+              <span class="text-[10px] font-bold text-white drop-shadow">${item.llegit ? 'Reobrir' : 'Llegit'}</span>
+            </button>
+
+            <button type="button" onclick="closeRadarReels(); openDetailModal('${escRadarHtml(item.distribuidor_id)}')"
+              class="flex flex-col items-center gap-1 group">
+              <span class="w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 flex items-center justify-center text-lg shadow-lg transition-transform active:scale-90">
+                🏢
+              </span>
+              <span class="text-[10px] font-bold text-white drop-shadow">Fitxa</span>
+            </button>
+
+            ${item.url_post ? `
+              <a href="${escRadarHtml(item.url_post)}" target="_blank" rel="noopener noreferrer"
+                class="flex flex-col items-center gap-1 group">
+                <span class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 border border-white/25 flex items-center justify-center text-lg shadow-lg transition-transform active:scale-90">
+                  ↗
+                </span>
+                <span class="text-[10px] font-bold text-white drop-shadow">Instagram</span>
+              </a>
+            ` : ''}
+
+            <div class="hidden sm:flex flex-col gap-1.5 pt-2">
+              <button type="button" onclick="scrollRadarReelBy(-1)" title="Anterior (↑)"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-xs font-bold">↑</button>
+              <button type="button" onclick="scrollRadarReelBy(1)" title="Següent (↓)"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-xs font-bold">↓</button>
+            </div>
+          </div>
+
+          <!-- Contingut principal inferior esquerre -->
+          <div class="relative z-10 pl-4 pr-20 pb-[max(1.75rem,calc(env(safe-area-inset-bottom)+1.25rem))] pt-6 space-y-2.5">
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-amber-200">
+                ${meta.shortLabel}
+              </span>
+              <span class="text-[11px] font-semibold text-white/75">
+                ${formatRadarDate(item.data_publicacio)}
+              </span>
+            </div>
+
+            <div>
+              <button type="button" onclick="closeRadarReels(); openDetailModal('${escRadarHtml(item.distribuidor_id)}')"
+                class="text-xl sm:text-2xl font-black text-white hover:text-amber-300 transition-colors text-left leading-tight drop-shadow">
+                ${escRadarHtml(distName)}
+              </button>
+              <div class="text-xs font-semibold text-white/80 mt-0.5">
+                ${flag} ${escRadarHtml(distCountry)}${distLoc ? ' · ' + escRadarHtml(distLoc) : ''}
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-black/50 backdrop-blur-md border border-white/15">
+              <p class="text-sm sm:text-[15px] font-semibold text-white leading-snug">
+                ${escRadarHtml(item.resum_ia)}
+              </p>
+            </div>
+
+            ${hasCaption ? `
+              <div>
+                <button id="reel-cap-btn-${escRadarHtml(item.id)}" type="button" onclick="toggleReelCaption('${escRadarHtml(item.id)}')"
+                  class="text-[11px] font-bold text-amber-300 hover:text-amber-200">
+                  ${isExp ? '▾ Amagar text original' : "▸ Veure text original d'Instagram"}
+                </button>
+                <div id="reel-cap-${escRadarHtml(item.id)}" class="${isExp ? '' : 'hidden'} mt-2 p-3 max-h-36 overflow-y-auto rounded-xl bg-black/70 border border-white/15 text-xs text-stone-200 whitespace-pre-line leading-relaxed">
+                  ${escRadarHtml(item.text_original)}
+                </div>
+              </div>
+            ` : ''}
+
+            ${idx === 0 && filtered.length > 1 ? `
+              <div class="text-[10px] font-bold uppercase tracking-widest text-white/50 pt-1">
+                ↕ Llisca amunt per a la següent notícia
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      </section>
+    `;
+  }).join('');
+
+  overlay.innerHTML = `
+    ${topBar}
+    <div id="radar-reels-scroller" class="flex-1 overflow-y-scroll snap-y snap-mandatory scroll-smooth no-scrollbar">
+      ${slidesHtml}
+    </div>
+  `;
+}
+
+// Navegació amb teclat quan el Mode Reels està obert (↑ / ↓ / Esc)
+document.addEventListener('keydown', (e) => {
+  if (!radarState.reelsOpen) return;
+  if (e.key === 'Escape') {
+    closeRadarReels();
+  } else if (e.key === 'ArrowDown' || e.key === 'j') {
+    e.preventDefault();
+    scrollRadarReelBy(1);
+  } else if (e.key === 'ArrowUp' || e.key === 'k') {
+    e.preventDefault();
+    scrollRadarReelBy(-1);
+  }
+});
+
