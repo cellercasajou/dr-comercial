@@ -3025,254 +3025,52 @@ async function processAiImageBlob(file) {
 }
 
 async function analyzeImageWithGemini(base64Data, mimeType, startTime = performance.now()) {
-  const apiKey = localStorage.getItem(GEMINI_API_KEY_STORAGE);
   const statusText = document.getElementById('ai-status-text');
   const statusDetail = document.getElementById('ai-status-detail');
 
-  if (!apiKey) {
-    toggleApiKeyConfig();
-    if (statusText) statusText.innerText = "Configura la clau gratuïta de Google Gemini";
-    if (statusDetail) statusDetail.innerText = "Introdueix la teva clau per activar la lectura automàtica d'Instagram.";
-    showToast("Introdueix la clau gratuïta de Gemini per analitzar imatges", "warning");
-    return;
-  }
-
-  const promptText = `Ets un expert sommelier i director d'exportació de vins i escumosos d'autor (Corpinnat, Champagne de vignerons, vins naturals).
-Analitza amb precisió aquesta imatge (captura de pantalla d'un compte d'Instagram, perfil comercial, targeta de visita, full de tast o catàleg d'un distribuïdor / importador de vi).
-Extreu i retorna ÚNICAMENT un objecte JSON vàlid sense cap text addicional ni blocs de markdown amb aquests camps exactes:
-{
-  "name": "Nom comercial de l'empresa o distribuïdor",
-  "legal_name": "Raó social o el mateix nom",
-  "country": "País principal en català (ex: Estats Units, Dinamarca, França, Espanya, etc.)",
-  "city": "Ciutat, regió o estats coberts (ex: Nova York, NY/NJ/CT/FL, Barcelona, Madrid)",
-  "address": "Adreça si apareix, o buit",
-  "website": "Lloc web o linktr.ee si apareix",
-  "instagram": "Enllaç complet a Instagram (ex: https://www.instagram.com/handle/) o @handle",
-  "distribution_type": "Tipus de distribució (ex: Importador & Distribuïdor, Prescriptor / Tastador, Cave à vins)",
-  "channels": "Canals de venda (ex: HORECA Gastronomia, Restaurants Michelin, Wine Bars, Vinoteques)",
-  "related_wineries": "Llista dels cellers o productors que es veuen a les ampolles, llista de tast o posts (separats per comes)",
-  "sparkling_focus": "Descripció del focus en vins escumosos i de vignerons (ex: Vins de terrer, escumosos de vigneron, mínima intervenció)",
-  "notes": "Comentaris sobre el tast, la bio o perfil comercial"
-}`;
-
-  // Netejar models obsolets o descatalogats de la memòria de sessió (com gemini-2.5-pro o 2.5-flash)
-  const cachedModel = sessionStorage.getItem('gemini_working_model');
-  if (cachedModel && (cachedModel.includes('2.5') || cachedModel.includes('1.0') || cachedModel.includes('gemini-pro'))) {
-    sessionStorage.removeItem('gemini_working_model');
-  }
-
-  // Llista de models actius moderns (Google Gemini 3 i Flash)
-  // NOTA: Google ha descatalogat models/gemini-2.5-pro i gemini-2.5-flash per a nous usuaris
-  // i requereix usar gemini-3.1-pro-preview o la família Gemini 3 Flash
-  let candidateModels = [
-    'gemini-3.1-pro-preview',
-    'gemini-3.6-flash',
-    'gemini-3.8-flash',
-    'gemini-2.0-flash',
-    'gemini-1.5-flash'
-  ];
-
-  const validCachedModel = sessionStorage.getItem('gemini_working_model');
-  if (validCachedModel && candidateModels.includes(validCachedModel)) {
-    candidateModels = [validCachedModel, ...candidateModels.filter(m => m !== validCachedModel)];
-  }
-
-  let rawText = null;
-  let lastError = null;
-
-  // 1. ESTRATÈGIA PRINCIPAL: crida directa REST a generateContent amb models actius
-  for (const model of candidateModels) {
-    try {
-      if (statusDetail) {
-        statusDetail.innerText = `Processant dades amb ${model}...`;
-      }
-
-      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(apiKey);
-      const payload = {
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              { text: promptText },
-              {
-                inlineData: {
-                  mimeType: mimeType || 'image/jpeg',
-                  data: base64Data
-                }
-              }
-            ]
-          }
-        ],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          maxOutputTokens: 1000,
-          temperature: 0.1
-        }
-      };
-
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      if (res.ok) {
-        const data = await res.json();
-        const cand = data.candidates && data.candidates[0];
-        if (cand && cand.content && cand.content.parts) {
-          rawText = cand.content.parts.map(p => p.text || '').join('').trim();
-        }
-        if (rawText) {
-          sessionStorage.setItem('gemini_working_model', model);
-          break;
-        }
-      } else {
-        const errJson = await res.json().catch(() => ({}));
-        const errMsg = errJson.error ? errJson.error.message : ('Error HTTP ' + res.status);
-        lastError = new Error(errMsg);
-        console.warn(`Model ${model} ha retornat error (${res.status}): ${errMsg}. Provant següent model actiu...`);
-      }
-    } catch (err) {
-      lastError = err;
-      console.warn(`Error connectant amb ${model}:`, err);
-    }
-
-    if (rawText) break;
-  }
-
-  // 2. ESTRATÈGIA SECUNDÀRIA: Interactions API oficial recomanada per Google
-  if (!rawText) {
-    try {
-      if (statusDetail) statusDetail.innerText = "Provant Interactions API oficial de Google...";
-      const interactionsUrl = 'https://generativelanguage.googleapis.com/v1beta/interactions?key=' + encodeURIComponent(apiKey);
-      const interactionsPayload = {
-        model: 'gemini-3.1-pro-preview',
-        input: [
-          { type: 'text', text: promptText },
-          {
-            type: 'image',
-            mime_type: mimeType || 'image/jpeg',
-            data: base64Data
-          }
-        ]
-      };
-
-      const intRes = await fetch(interactionsUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
-        body: JSON.stringify(interactionsPayload)
-      });
-
-      if (intRes.ok) {
-        const intData = await intRes.json();
-        if (intData.steps && Array.isArray(intData.steps)) {
-          for (const step of intData.steps) {
-            if (step.content && Array.isArray(step.content)) {
-              for (const item of step.content) {
-                if (item.text) rawText = (rawText || '') + item.text;
-              }
-            }
-          }
-        }
-        if (!rawText && intData.output_text) {
-          rawText = intData.output_text;
-        }
-        if (rawText) {
-          sessionStorage.setItem('gemini_working_model', 'gemini-3.1-pro-preview');
-        }
-      } else {
-        const errJson = await intRes.json().catch(() => ({}));
-        if (errJson.error && errJson.error.message) {
-          lastError = new Error(errJson.error.message);
-        }
-      }
-    } catch (intErr) {
-      console.warn("Error amb Interactions API:", intErr);
-    }
-  }
-
-  // 3. ESTRATÈGIA TERCIÀRIA: Fallback dinàmic consultant models actius de la clau
-  if (!rawText) {
-    try {
-      if (statusDetail) statusDetail.innerText = "Cercant models actius a Google per a la teva clau...";
-      const listRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey));
-      if (listRes.ok) {
-        const listData = await listRes.json();
-        if (listData.models && Array.isArray(listData.models)) {
-          const alternateModels = listData.models
-            .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent'))
-            .map(m => m.name.replace(/^models\//, ''))
-            .filter(m => !m.includes('2.5') && !candidateModels.includes(m))
-            .sort((a, b) => {
-              if (a.includes('3.') && !b.includes('3.')) return -1;
-              if (!a.includes('3.') && b.includes('3.')) return 1;
-              if (a.includes('flash') && !b.includes('flash')) return -1;
-              return 0;
-            });
-
-          for (const altModel of alternateModels.slice(0, 3)) {
-            const altUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + altModel + ':generateContent?key=' + encodeURIComponent(apiKey);
-            const res = await fetch(altUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ role: 'user', parts: [{ text: promptText }, { inlineData: { mimeType: mimeType || 'image/jpeg', data: base64Data } }] }],
-                generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 1000, temperature: 0.1 }
-              })
-            });
-            if (res.ok) {
-              const data = await res.json();
-              const cand = data.candidates && data.candidates[0];
-              if (cand && cand.content && cand.content.parts) {
-                rawText = cand.content.parts.map(p => p.text || '').join('').trim();
-              }
-              if (rawText) {
-                sessionStorage.setItem('gemini_working_model', altModel);
-                break;
-              }
-            } else {
-              const errJson = await res.json().catch(() => ({}));
-              if (errJson.error && errJson.error.message) {
-                lastError = new Error(errJson.error.message);
-              }
-            }
-          }
-        }
-      }
-    } catch (e) {
-      console.warn("Error en fallback dinàmic de models:", e);
-    }
-  }
-
-  const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(1);
-
-  if (!rawText) {
-    const errorMsg = lastError ? (lastError.message || String(lastError)) : "Google té els servidors saturats en aquest moment. Espera uns segons i torna-ho a provar.";
-    if (statusText) statusText.innerText = "⚠️ Error o alta demanda a Google";
-    if (statusDetail) statusDetail.innerText = errorMsg;
-    showToast("Avís: " + errorMsg, "error");
+  if (!state.supabaseClient) {
+    if (statusText) statusText.innerText = "⚠️ Connexió Supabase no disponible";
+    if (statusDetail) statusDetail.innerText = "Recarrega l'app per reconnectar el servei d'IA.";
+    showToast("Error de connexió amb el servei d'IA", "error");
     return;
   }
 
   try {
-    let cleanJson = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
-    const jsonMatch = cleanJson.match(/\{[\s\S]*\}/);
-    if (jsonMatch) {
-      cleanJson = jsonMatch[0];
+    const { data, error } = await state.supabaseClient.functions.invoke('analyze-screenshot', {
+      body: { imageBase64: base64Data, mimeType: mimeType || 'image/jpeg', autoCreate: false }
+    });
+    if (error) throw error;
+    if (!data || data.ok === false) {
+      throw new Error((data && data.error) || "No s'ha pogut llegir la captura.");
     }
-    const parsedData = JSON.parse(cleanJson);
-    fillFormWithAiData(parsedData);
+
+    const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(1);
+    const ex = data.extracted || {};
+    fillFormWithAiData({
+      name: ex.name,
+      legal_name: ex.name,
+      country: ex.country,
+      city: ex.city,
+      address: ex.address,
+      website: ex.website,
+      instagram: ex.instagram,
+      distribution_type: ex.distribution_type,
+      channels: ex.channels,
+      related_wineries: ex.related_wineries,
+      sparkling_focus: 'Vins de terrer i escumosos',
+      notes: ex.notes,
+      contact_person: ex.contact_name,
+      contact_email: ex.email,
+      contact_mobile: ex.phone
+    });
+
     if (statusText) statusText.innerText = `✨ Dades extretes en ${elapsedSec}s!`;
     if (statusDetail) statusDetail.innerText = "Les dades s'han bolcat automàticament al formulari.";
-    showToast(`Dades extretes amb èxit en ${elapsedSec}s!`, "success");
-  } catch (parseErr) {
-    console.error("Error parsejant JSON de Gemini:", rawText);
-    if (statusText) statusText.innerText = "⚠️ Error de format de resposta";
-    if (statusDetail) statusDetail.innerText = "La IA no ha retornat un format JSON vàlid.";
-    showToast("Error en el format de dades de la IA", "error");
+  } catch (err) {
+    console.error("Error analitzant captura via Supabase:", err);
+    if (statusText) statusText.innerText = "⚠️ Error analitzant la imatge";
+    if (statusDetail) statusDetail.innerText = err.message || "Torna-ho a provar amb una altra captura.";
+    showToast("Error analitzant la captura: " + (err.message || err), "error");
   }
 }
 

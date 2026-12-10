@@ -44,7 +44,7 @@
   <!-- Leaflet (mapa interactiu, gratuït, sense API key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="map.css?v=107">
+  <link rel="stylesheet" href="map.css?v=108">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
@@ -648,9 +648,7 @@
                 <i data-lucide="upload" class="w-4 h-4"></i>
                 <span>Tria Imatge / Foto</span>
               </button>
-              <button type="button" onclick="toggleApiKeyConfig()" title="Configurar clau de Gemini API" class="p-2 bg-white hover:bg-stone-100 text-stone-700 rounded-xl border border-stone-300 text-xs flex items-center justify-center shadow-2xs">
-                <i data-lucide="key" class="w-4 h-4"></i>
-              </button>
+
             </div>
           </div>
 
@@ -667,18 +665,7 @@
             <button type="button" onclick="resetAiImage()" class="px-3 py-1 text-xs text-stone-500 hover:text-stone-800 underline">Cancel·lar</button>
           </div>
 
-          <!-- Caixa de configuració de Clau Gemini (col·lapsable) -->
-          <div id="gemini-key-box" class="hidden mt-3 p-3.5 bg-white rounded-xl border border-amber-300 shadow-xs text-xs space-y-2">
-            <div class="flex items-center justify-between font-bold text-stone-900">
-              <span class="flex items-center gap-1.5">🔑 Clau API de Google Gemini (Gratuïta)</span>
-              <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="text-amber-800 hover:text-amber-950 font-bold underline text-[11px]">Generar clau de franc a Google ↗</a>
-            </div>
-            <div class="flex gap-2">
-              <input type="password" id="gemini-api-key-input" placeholder="Enganxa la teva clau (AIzaSy...)" class="flex-1 p-2 bg-stone-50 border border-stone-300 rounded-lg text-xs font-mono">
-              <button type="button" onclick="saveGeminiApiKey()" class="px-4 py-2 bg-amber-900 hover:bg-amber-950 text-white font-bold rounded-lg text-xs">Guardar</button>
-            </div>
-            <p class="text-[10px] text-stone-500">Es guarda de forma 100% privada a la memòria local del teu dispositiu (iPhone / Mac) i serveix per analitzar imatges d'Instagram sense cap cost.</p>
-          </div>
+
 
           <!-- Caixa d'Avís de Duplicats (Molt destacat!) -->
           <div id="duplicate-warning-box" class="hidden mt-3 p-4 bg-amber-50 border-2 border-amber-500 rounded-xl text-stone-900 flex items-start gap-3 animate-shake">
@@ -1363,10 +1350,10 @@ const firebaseConfig = {
   </nav>
 
   <!-- Scripts -->
-  <script src="data.js?v=107"></script>
-  <script src="map.js?v=107"></script>
-  <script src="radar.js?v=107"></script>
-  <script src="scanner.js?v=107"></script>
-  <script src="app.js?v=107"></script>
+  <script src="data.js?v=108"></script>
+  <script src="map.js?v=108"></script>
+  <script src="radar.js?v=108"></script>
+  <script src="scanner.js?v=108"></script>
+  <script src="app.js?v=108"></script>
 </body>
 </html>
