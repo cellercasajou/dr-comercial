@@ -84,8 +84,14 @@ async function extractFromScreenshotWithGemini(
   mimeType: string,
   geminiKey: string,
 ): Promise<ExtractedDistributor> {
-  const geminiModel = Deno.env.get('GEMINI_MODEL') || 'gemini-3.5-flash-lite';
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+  const primaryModel = Deno.env.get('GEMINI_MODEL') || 'gemini-3.5-flash-lite';
+  const candidateModels = Array.from(new Set([
+    primaryModel,
+    'gemini-2.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-2.5-flash',
+    'gemini-2.0-flash',
+  ]));
 
   const prompt = `Ets un assistent comercial expert en el sector del vi (escumosos, vignerons, importadors i distribuïdors de vi).
 Analitza aquesta captura de pantalla (pot ser un perfil d'Instagram, una pàgina web, una targeta de visita, una signatura de correu, un llistat o un contacte).
@@ -120,36 +126,50 @@ Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquesta estructura exacta:
   "confidence": 0.9
 }`;
 
-  const resp = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [
-        {
-          parts: [
-            { text: prompt },
-            {
-              inline_data: {
-                mime_type: mimeType,
-                data: base64Data,
-              },
+  const payload = JSON.stringify({
+    contents: [
+      {
+        parts: [
+          { text: prompt },
+          {
+            inline_data: {
+              mime_type: mimeType,
+              data: base64Data,
             },
-          ],
-        },
-      ],
-      generationConfig: {
-        temperature: 0.1,
-        responseMimeType: 'application/json',
+          },
+        ],
       },
-    }),
+    ],
+    generationConfig: {
+      temperature: 0.1,
+      responseMimeType: 'application/json',
+    },
   });
 
-  if (!resp.ok) {
+  let json: Record<string, unknown> | null = null;
+  let lastErr = '';
+  for (const model of candidateModels) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+    });
+    if (resp.ok) {
+      json = await resp.json();
+      break;
+    }
     const errText = await resp.text();
-    throw new Error(`Error API Gemini Vision (${resp.status}): ${errText.slice(0, 300)}`);
+    lastErr = `Error API Gemini Vision [${model}] (${resp.status}): ${errText.slice(0, 220)}`;
+    if (![404, 429, 500, 503].includes(resp.status)) {
+      throw new Error(lastErr);
+    }
+    await new Promise((r) => setTimeout(r, 600));
   }
 
-  const json = await resp.json();
+  if (!json) {
+    throw new Error(lastErr || 'Tots els models de Gemini estan temporalment saturats (503).');
+  }
   const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
   const parsed = JSON.parse(rawText);
 

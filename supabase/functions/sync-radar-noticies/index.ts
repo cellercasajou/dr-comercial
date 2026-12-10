@@ -123,8 +123,14 @@ async function classifyPostWithGemini(
   caption: string,
   geminiKey: string,
 ): Promise<GeminiClassification> {
-  const geminiModel = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+  const primaryModel = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
+  const candidateModels = Array.from(new Set([
+    primaryModel,
+    'gemini-2.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-2.5-flash',
+    'gemini-2.0-flash',
+  ]));
 
   const prompt = `Ets un analista comercial d'un celler elaborador de vins escumosos de terrer del Penedès (Corpinnat / Catalunya).
 Analitza el següent text (caption) d'una publicació d'Instagram d'un importador/distribuïdor de vins i resumeix-ne la informació útil per conèixer l'activitat, l'estil, els clients i les novetats d'aquest distribuïdor.
@@ -150,24 +156,38 @@ Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquest esquema exacte:
   "resum_ia": "Resum en català clar i directe de 1-2 frases explicant què destaca el distribuïdor (vins, cellers, restaurants, esdeveniments o activitat)."
 }`;
 
-  const resp = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.1,
-        responseMimeType: 'application/json',
-      },
-    }),
+  const payload = JSON.stringify({
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: 0.1,
+      responseMimeType: 'application/json',
+    },
   });
 
-  if (!resp.ok) {
+  let json: Record<string, unknown> | null = null;
+  let lastErr = '';
+  for (const model of candidateModels) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+    });
+    if (resp.ok) {
+      json = await resp.json();
+      break;
+    }
     const errText = await resp.text();
-    throw new Error(`Error API Gemini (${resp.status}): ${errText.slice(0, 250)}`);
+    lastErr = `Error API Gemini [${model}] (${resp.status}): ${errText.slice(0, 200)}`;
+    if (![404, 429, 500, 503].includes(resp.status)) {
+      throw new Error(lastErr);
+    }
+    await new Promise((r) => setTimeout(r, 500));
   }
 
-  const json = await resp.json();
+  if (!json) {
+    throw new Error(lastErr || 'Tots els models de Gemini estan temporalment saturats (503).');
+  }
   const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
 
   try {
