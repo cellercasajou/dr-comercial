@@ -169,7 +169,7 @@ async function triggerRadarSync() {
     return;
   }
 
-  const BATCH_SIZE = 50;
+  const BATCH_SIZE = 20;
   radarState.syncing = true;
   radarState.cancelSync = false;
   radarState.syncProgress = {
@@ -207,7 +207,7 @@ async function triggerRadarSync() {
 
       try {
         const { data, error } = await state.supabaseClient.functions.invoke('sync-radar-noticies', {
-          body: { limit: BATCH_SIZE, offset, postsPerAccount: 3 }
+          body: { limit: BATCH_SIZE, offset, postsPerAccount: 2 }
         });
         if (error) throw error;
         if (data && data.ok === false) throw new Error(data.error || 'Error desconegut a la Edge Function');

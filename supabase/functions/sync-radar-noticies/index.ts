@@ -93,19 +93,19 @@ async function fetchLatestInstagramPosts(
   postsPerAccount = 3,
 ): Promise<ApifyPost[]> {
   // Actor apidojo/instagram-scraper (accepta startUrls)
-  const actorId = Deno.env.get('APIFY_INSTAGRAM_ACTOR') || 'apidojo~instagram-scraper';
+  const actorId = Deno.env.get('APIFY_INSTAGRAM_ACTOR') || 'apify~instagram-scraper';
   const endpoint = `https://api.apify.com/v2/acts/${actorId}/run-sync-get-dataset-items?token=${encodeURIComponent(apifyToken)}&timeout=120`;
 
-  const startUrls = handles.map((h) => `https://www.instagram.com/${h}/`);
+  const directUrls = handles.map((h) => `https://www.instagram.com/${h}/`);
 
   const resp = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      startUrls,
-      maxItems: handles.length * postsPerAccount,
-      resultsLimit: postsPerAccount,
+      directUrls,
       resultsType: 'posts',
+      resultsLimit: postsPerAccount,
+      onlyPostsNewerThan: '60 days',
     }),
   });
 
@@ -445,6 +445,7 @@ Deno.serve(async (req: Request) => {
         new_posts_checked: newPosts.length,
         alerts_created: insertedCount,
         gemini_errors: geminiErrorCount,
+        sample_raw: normalizedPosts.length === 0 ? rawPosts.slice(0, 2) : undefined,
       }),
       { headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } },
     );
