@@ -169,7 +169,7 @@ async function triggerRadarSync() {
     return;
   }
 
-  const BATCH_SIZE = 20;
+  const BATCH_SIZE = 8;
   radarState.syncing = true;
   radarState.cancelSync = false;
   radarState.syncProgress = {
