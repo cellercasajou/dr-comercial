@@ -16,7 +16,7 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-type RadarCategoria = 'viatge_espanya' | 'nou_celler' | 'esdeveniment';
+type RadarCategoria = 'viatge_espanya' | 'nou_celler' | 'esdeveniment' | 'actualitat';
 
 interface DistributorRow {
   id: string;
@@ -127,7 +127,7 @@ async function classifyPostWithGemini(
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${encodeURIComponent(geminiKey)}`;
 
   const prompt = `Ets un analista comercial d'un celler elaborador de vins escumosos de terrer del Penedès (Corpinnat / Catalunya).
-Analitza el següent text (caption) d'una publicació d'Instagram d'un importador/distribuïdor de vins i determina si representa una OPORTUNITAT COMERCIAL REAL.
+Analitza el següent text (caption) d'una publicació d'Instagram d'un importador/distribuïdor de vins i resumeix-ne la informació útil per conèixer l'activitat, l'estil, els clients i les novetats d'aquest distribuïdor.
 
 Importador: ${distributor.name} (${distributor.city ? distributor.city + ', ' : ''}${distributor.country})
 Text del post:
@@ -135,18 +135,19 @@ Text del post:
 ${caption.slice(0, 1800)}
 ---
 
-Classifica el post NOMÉS com a rellevant (rellevant: true) si compleix clarament UN d'aquests 3 criteris:
-1. "viatge_espanya": L'importador és ara o viatjarà aviat a Catalunya, Penedès, Barcelona o Espanya, visita cellers espanyols o assisteix a fires com Barcelona Wine Week, ProWein o RAW WINE.
-2. "nou_celler": Incorpora un nou celler o productor al seu catàleg, o destaca específicament vins escumosos (Corpinnat, Cava, Champagne de vigneron, Ancestral), vins naturals o de terrer.
-3. "esdeveniment": Organitza o participa en un tast professional (portfolio tasting), fira local de vins, sopar maridatge destacat o aniversari de l'empresa.
+Classifica el post com a rellevant (rellevant: true) en UNA d'aquestes 4 categories sempre que aporti informació útil sobre el distribuïdor o el seu mercat:
+1. "viatge_espanya": Viatja o és a Catalunya, Penedès, Barcelona o Espanya, visita cellers espanyols o assisteix a fires com Barcelona Wine Week, ProWein o RAW WINE.
+2. "nou_celler": Incorpora un nou celler/productor al catàleg, o destaca vins escumosos (Corpinnat, Cava, Champagne de vigneron, Ancestral), vins naturals o de terrer.
+3. "esdeveniment": Organitza o participa en un tast professional (portfolio tasting), fira local de vins, sopar maridatge destacat o aniversari.
+4. "actualitat": Qualsevol altra notícia o activitat comercial interessant del distribuïdor (vins o anyades que recomanen o destaquen, restaurants/bars/botigues on col·loquen els seus vins, visites a altres regions vinícoles, premis o mencions de premsa, canvis d'equip, noves obertures, campanyes o tendències de mercat).
 
-Si és una foto genèrica sense interès comercial clar, retorna {"rellevant": false}.
+Només retorna {"rellevant": false} si el post és completament buit de contingut (ex: només emojis, "Bon cap de setmana", o un avís d'horari de botiga sense res més).
 
 Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquest esquema exacte:
 {
   "rellevant": boolean,
-  "categoria": "viatge_espanya" | "nou_celler" | "esdeveniment",
-  "resum_ia": "Resum en català directe i accionable de màxim 2 frases curtes explicant l'oportunitat comercial."
+  "categoria": "viatge_espanya" | "nou_celler" | "esdeveniment" | "actualitat",
+  "resum_ia": "Resum en català clar i directe de 1-2 frases explicant què destaca el distribuïdor (vins, cellers, restaurants, esdeveniments o activitat)."
 }`;
 
   const resp = await fetch(endpoint, {
@@ -171,7 +172,7 @@ Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquest esquema exacte:
 
   try {
     const parsed = JSON.parse(rawText);
-    const validCats: RadarCategoria[] = ['viatge_espanya', 'nou_celler', 'esdeveniment'];
+    const validCats: RadarCategoria[] = ['viatge_espanya', 'nou_celler', 'esdeveniment', 'actualitat'];
     if (
       parsed &&
       parsed.rellevant === true &&
@@ -309,15 +310,17 @@ Deno.serve(async (req: Request) => {
             ? p.caption
             : (p.caption && typeof p.caption === 'object' ? p.caption.text : '') || p.text || '';
         const caption = String(rawCaption || '').trim();
-        const owner = (
-          p.owner?.username ||
-          p.ownerUsername ||
-          p.username ||
-          p.user?.username ||
-          p.author?.username ||
-          extractInstagramHandle(p.inputUrl || null) ||
-          ''
-        ).toLowerCase();
+        const candidateOwners = [
+          p.owner?.username,
+          p.ownerUsername,
+          p.username,
+          p.user?.username,
+          p.author?.username,
+          extractInstagramHandle(p.inputUrl || null),
+        ]
+          .filter(Boolean)
+          .map((x) => String(x).toLowerCase());
+        const owner = candidateOwners.find((h) => handleToDist.has(h)) || candidateOwners[0] || '';
         const rawTs = p.createdAt || p.timestamp || p.takenAt || p.taken_at;
         let publishedIso = new Date().toISOString();
         if (typeof rawTs === 'number') {
@@ -341,7 +344,7 @@ Deno.serve(async (req: Request) => {
           data_publicacio: publishedIso,
         };
       })
-      .filter((p) => p.url_post && p.caption.length >= 15 && handleToDist.has(p.owner));
+      .filter((p) => p.url_post && p.caption.length >= 8 && handleToDist.has(p.owner));
 
     // 3. Evitar duplicats comprovant url_post existents a radar_noticies
     const postUrls = Array.from(new Set(normalizedPosts.map((p) => p.url_post)));

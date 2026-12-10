@@ -37,6 +37,12 @@ const RADAR_CAT_META = {
     shortLabel: '🥂 Esdeveniment',
     badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
     accentBorder: 'border-l-sky-600'
+  },
+  actualitat: {
+    label: '📰 Actualitat & Activitat',
+    shortLabel: '📰 Actualitat',
+    badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+    accentBorder: 'border-l-indigo-500'
   }
 };
 
@@ -441,6 +447,7 @@ function renderRadarSection() {
   const countViatge = unreadItems.filter(i => i.categoria === 'viatge_espanya').length;
   const countCeller = unreadItems.filter(i => i.categoria === 'nou_celler').length;
   const countEvent = unreadItems.filter(i => i.categoria === 'esdeveniment').length;
+  const countActualitat = unreadItems.filter(i => i.categoria === 'actualitat').length;
 
   // Filtrar items per mostrar al mur cronològic
   const q = (radarState.searchQuery || '').toLowerCase().trim();
@@ -454,6 +461,7 @@ function renderRadarSection() {
     if (radarState.filterCategory === 'viatge_espanya' && item.categoria !== 'viatge_espanya') return false;
     if (radarState.filterCategory === 'nou_celler' && item.categoria !== 'nou_celler') return false;
     if (radarState.filterCategory === 'esdeveniment' && item.categoria !== 'esdeveniment') return false;
+    if (radarState.filterCategory === 'actualitat' && item.categoria !== 'actualitat') return false;
 
     if (q) {
       const dist = getDistributorByIdSafe(item.distribuidor_id);
@@ -545,12 +553,13 @@ function renderRadarSection() {
       })() : ''}
 
 
-      <!-- 4 Targetes de Resum Ràpid (Filtres clicables) -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+      <!-- 5 Targetes de Resum Ràpid (Filtres clicables) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-5">
         ${kpiCard('all_unread', '🔔', 'No llegides', countUnread, 'ring-amber-200', 'bg-rose-50 text-rose-700')}
         ${kpiCard('viatge_espanya', '📍', 'A Catalunya / Espanya', countViatge, 'ring-amber-200', 'bg-amber-100 text-amber-800')}
         ${kpiCard('nou_celler', '🍾', 'Nous Cellers', countCeller, 'ring-emerald-200', 'bg-emerald-50 text-emerald-700')}
         ${kpiCard('esdeveniment', '🥂', 'Esdeveniments', countEvent, 'ring-sky-200', 'bg-sky-50 text-sky-700')}
+        ${kpiCard('actualitat', '📰', 'Actualitat', countActualitat, 'ring-indigo-200', 'bg-indigo-50 text-indigo-700')}
       </div>
 
       <!-- Barra de cerca i control de llegides -->
