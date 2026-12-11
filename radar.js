@@ -47,6 +47,33 @@ const RADAR_CAT_META = {
   }
 };
 
+function formatCompactRadarSummary(rawSummary, distName) {
+  let text = String(rawSummary || '').trim();
+  if (!text) return '';
+
+  // Eliminar prefixos redundants tipus "L'importador britànic X...", "El distribuïdor X...", "L'equip de X..."
+  const escapedName = distName ? distName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+  const leadPatterns = [
+    escapedName ? new RegExp("^(?:L['’]importador(?:a)?|El distribuïdor|La distribuïdora|L['’]empresa|L['’]equip(?: de compres)?(?: d['’]| de)?|La botiga)(?:\\s+[a-zà-ÿA-ZÀ-Ÿ-]+){0,2}\\s+" + escapedName + "(?:\\s+(?:a|de|d['’])\\s+[A-ZÀ-Ÿ][a-zà-ÿ]+)?\\s+", 'i') : null,
+    escapedName ? new RegExp("^" + escapedName + "(?:\\s*\\([^)]*\\))?\\s+", 'i') : null,
+    /^(?:L['’]importador(?:a)?|El distribuïdor|La distribuïdora|L['’]empresa)(?:\s+[a-zà-ÿA-ZÀ-Ÿ-]+){0,2}\s+(?=ha |organitza|anuncia|destaca|incorpora|presenta|participa|celebra|viatja|visita|recomana|obre|llança|compta)/i
+  ].filter(Boolean);
+
+  for (const rx of leadPatterns) {
+    const next = text.replace(rx, '').trim();
+    if (next && next !== text && next.length >= 12) {
+      text = next;
+      break;
+    }
+  }
+
+  // Capitalitzar la primera lletra
+  if (text.length > 0) {
+    text = text.charAt(0).toUpperCase() + text.slice(1);
+  }
+  return text;
+}
+
 function escRadarHtml(s) {
   return String(s || '')
     .replace(/&/g, '&amp;')
@@ -671,7 +698,7 @@ function renderRadarSection() {
                 <img src="${escRadarHtml(item.imatge_url)}" alt="" loading="lazy" class="w-16 h-16 rounded-xl object-cover border border-stone-200 shrink-0">
               ` : ''}
               <p class="text-sm font-medium text-stone-800 leading-relaxed flex-1">
-                ${escRadarHtml(item.resum_ia)}
+                ${escRadarHtml(formatCompactRadarSummary(item.resum_ia, distName))}
               </p>
             </div>
 
@@ -936,7 +963,7 @@ function renderRadarReelsOverlay() {
 
             <div class="p-3.5 rounded-2xl bg-black/50 backdrop-blur-md border border-white/15">
               <p class="text-sm sm:text-[15px] font-semibold text-white leading-snug">
-                ${escRadarHtml(item.resum_ia)}
+                ${escRadarHtml(formatCompactRadarSummary(item.resum_ia, distName))}
               </p>
             </div>
 

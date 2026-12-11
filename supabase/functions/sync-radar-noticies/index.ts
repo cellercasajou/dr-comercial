@@ -153,7 +153,7 @@ Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquest esquema exacte:
 {
   "rellevant": boolean,
   "categoria": "viatge_espanya" | "nou_celler" | "esdeveniment" | "actualitat",
-  "resum_ia": "Resum en català clar i directe de 1-2 frases explicant què destaca el distribuïdor (vins, cellers, restaurants, esdeveniments o activitat)."
+  "resum_ia": "Titular ultra-breu en català (MÀXIM 1 frase curta de 8-18 paraules). PROHIBIT començar per 'El distribuïdor', 'L\'importador', 'L\'empresa' ni repetir el nom del distribuïdor (ja apareix en gran a la capçalera). Ves directe al gra (ex: 'Tast de Nadal amb 400 referències a Londres.', 'Incorpora nous escumosos de terrer al catàleg.', 'Destaca vins de Xarel·lo a restaurants de Tòquio.')."
 }`;
 
   const payload = JSON.stringify({
