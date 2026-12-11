@@ -2058,7 +2058,7 @@ function renderGridView(distributors, container) {
 }
 
 function renderTableView(distributors, container) {
-  container.className = 'w-full bg-white rounded-2xl sm:rounded-3xl border border-stone-200 shadow-xs overflow-hidden';
+  container.className = 'w-full';
 
   const igSvg = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>';
   const statusBadgeClass = (st) =>
@@ -2071,7 +2071,7 @@ function renderTableView(distributors, container) {
     const unreadRadar = typeof getUnreadRadarCountForDistributor === 'function' ? getUnreadRadarCountForDistributor(d.id) : 0;
     const loc = formatDistributorLocation(d);
     return `
-      <div onclick="openDetailModal('${d.id}')" class="px-3.5 py-3 active:bg-amber-50/70 cursor-pointer transition-colors">
+      <div onclick="openDetailModal('${d.id}')" class="bg-white rounded-2xl border border-stone-200/90 shadow-2xs px-4 py-3.5 active:scale-[0.99] active:border-amber-400 cursor-pointer transition-all">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
@@ -2175,10 +2175,10 @@ function renderTableView(distributors, container) {
   }).join('');
 
   container.innerHTML = `
-    <div class="md:hidden divide-y divide-stone-100">
+    <div class="md:hidden space-y-2.5">
       ${mobileRowsHtml}
     </div>
-    <div class="hidden md:block overflow-x-auto">
+    <div class="hidden md:block overflow-x-auto bg-white rounded-3xl border border-stone-200 shadow-xs">
       <table class="w-full text-left border-collapse text-xs sm:text-sm">
         <thead>
           <tr class="bg-stone-50 border-b border-stone-200 text-stone-600 font-bold text-xs uppercase tracking-wider">
