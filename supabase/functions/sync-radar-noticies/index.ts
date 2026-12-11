@@ -56,6 +56,7 @@ interface GeminiClassification {
   rellevant: boolean;
   categoria?: RadarCategoria;
   resum_ia?: string;
+  incis_casajou?: string;
 }
 
 function extractInstagramHandle(raw: string | null): string | null {
@@ -132,7 +133,7 @@ async function classifyPostWithGemini(
     'gemini-2.0-flash',
   ]));
 
-  const prompt = `Ets un analista comercial d'un celler elaborador de vins escumosos de terrer del Penedès (Corpinnat / Catalunya).
+  const prompt = `Ets l'assistent comercial de Celler Casajou (celler familiar del Penedès especialitzat en vins escumosos artesanals de terrer, llarga criança, ecològics i de mínima intervenció).
 Analitza el següent text (caption) d'una publicació d'Instagram d'un importador/distribuïdor de vins i resumeix-ne la informació útil per conèixer l'activitat, l'estil, els clients i les novetats d'aquest distribuïdor.
 
 Importador: ${distributor.name} (${distributor.city ? distributor.city + ', ' : ''}${distributor.country})
@@ -153,7 +154,8 @@ Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquest esquema exacte:
 {
   "rellevant": boolean,
   "categoria": "viatge_espanya" | "nou_celler" | "esdeveniment" | "actualitat",
-  "resum_ia": "Titular ultra-breu en català (MÀXIM 1 frase curta de 8-18 paraules). PROHIBIT començar per 'El distribuïdor', 'L\'importador', 'L\'empresa' ni repetir el nom del distribuïdor (ja apareix en gran a la capçalera). Ves directe al gra (ex: 'Tast de Nadal amb 400 referències a Londres.', 'Incorpora nous escumosos de terrer al catàleg.', 'Destaca vins de Xarel·lo a restaurants de Tòquio.')."
+  "resum_ia": "Titular ultra-breu en català (MÀXIM 1 frase curta de 8-18 paraules). PROHIBIT començar per 'El distribuïdor', 'L\'importador', 'L\'empresa' ni repetir el nom del distribuïdor (ja apareix en gran a la capçalera). Ves directe al gra.",
+  "incis_casajou": "OPCIONAL (deixa-ho buit '' si no hi ha cap angle especial). Només si el post representa una oportunitat concreta o encaix real per a Celler Casajou (ex: viatgen al Penedès/Catalunya, busquen escumosos de terrer/llarga criança/ecològics, fan un tast on enviar mostres, treballen amb restaurants del perfil de Casajou), escriu 1 frase molt curta (8-16 paraules) amb la recomanació comercial concreta."
 }`;
 
   const payload = JSON.stringify({
@@ -200,10 +202,15 @@ Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquest esquema exacte:
       typeof parsed.resum_ia === 'string' &&
       parsed.resum_ia.trim().length > 5
     ) {
+      const incis = typeof parsed.incis_casajou === 'string' ? parsed.incis_casajou.trim() : '';
+      const combinedSummary = incis.length > 5
+        ? `${parsed.resum_ia.trim()}\n💡 ${incis}`
+        : parsed.resum_ia.trim();
       return {
         rellevant: true,
         categoria: parsed.categoria,
-        resum_ia: parsed.resum_ia.trim(),
+        resum_ia: combinedSummary,
+        incis_casajou: incis || undefined,
       };
     }
   } catch {

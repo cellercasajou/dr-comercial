@@ -74,6 +74,14 @@ function formatCompactRadarSummary(rawSummary, distName) {
   return text;
 }
 
+function splitRadarSummaryAndCasajouTip(rawSummary, distName) {
+  const full = String(rawSummary || '').trim();
+  const parts = full.split(/\n\s*💡\s*/);
+  const main = formatCompactRadarSummary(parts[0] || '', distName);
+  const tip = parts.length > 1 ? parts.slice(1).join(' ').trim() : '';
+  return { main, tip };
+}
+
 function escRadarHtml(s) {
   return String(s || '')
     .replace(/&/g, '&amp;')
@@ -697,9 +705,20 @@ function renderRadarSection() {
               ${item.imatge_url ? `
                 <img src="${escRadarHtml(item.imatge_url)}" alt="" loading="lazy" class="w-16 h-16 rounded-xl object-cover border border-stone-200 shrink-0">
               ` : ''}
-              <p class="text-sm font-medium text-stone-800 leading-relaxed flex-1">
-                ${escRadarHtml(formatCompactRadarSummary(item.resum_ia, distName))}
-              </p>
+              ${(() => {
+                const { main, tip } = splitRadarSummaryAndCasajouTip(item.resum_ia, distName);
+                return `
+                  <div class="flex-1 space-y-2">
+                    <p class="text-sm font-medium text-stone-800 leading-relaxed">${escRadarHtml(main)}</p>
+                    ${tip ? `
+                      <div class="inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200/90 text-xs text-amber-950 font-semibold leading-snug">
+                        <span class="shrink-0">💡</span>
+                        <span><strong class="text-amber-900">Casajou:</strong> ${escRadarHtml(tip)}</span>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              })()}
             </div>
 
             ${hasCaption ? `
@@ -961,11 +980,20 @@ function renderRadarReelsOverlay() {
               </div>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-black/50 backdrop-blur-md border border-white/15">
-              <p class="text-sm sm:text-[15px] font-semibold text-white leading-snug">
-                ${escRadarHtml(formatCompactRadarSummary(item.resum_ia, distName))}
-              </p>
-            </div>
+            ${(() => {
+              const { main, tip } = splitRadarSummaryAndCasajouTip(item.resum_ia, distName);
+              return `
+                <div class="p-3.5 rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 space-y-2">
+                  <p class="text-sm sm:text-[15px] font-semibold text-white leading-snug">${escRadarHtml(main)}</p>
+                  ${tip ? `
+                    <div class="p-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs text-amber-100 font-semibold leading-snug flex items-start gap-1.5">
+                      <span class="shrink-0">💡</span>
+                      <span><strong class="text-amber-300">Casajou:</strong> ${escRadarHtml(tip)}</span>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            })()}
 
             ${hasCaption ? `
               <div>
