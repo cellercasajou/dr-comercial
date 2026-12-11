@@ -2058,78 +2058,142 @@ function renderGridView(distributors, container) {
 }
 
 function renderTableView(distributors, container) {
-  container.className = 'w-full overflow-x-auto bg-white rounded-3xl border border-stone-200 shadow-xs';
+  container.className = 'w-full bg-white rounded-2xl sm:rounded-3xl border border-stone-200 shadow-xs overflow-hidden';
+
+  const igSvg = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>';
+  const statusBadgeClass = (st) =>
+    st === 'Actiu' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
+    st === 'En negociació' ? 'bg-sky-50 text-sky-800 border-sky-200' :
+    st === 'Potencial' ? 'bg-amber-50 text-amber-900 border-amber-200' : 'bg-stone-100 text-stone-700 border-stone-200';
+
+  // Vista nativa compacta per a iPhone / Mòbil (sense scroll horitzontal)
+  const mobileRowsHtml = distributors.map(d => {
+    const unreadRadar = typeof getUnreadRadarCountForDistributor === 'function' ? getUnreadRadarCountForDistributor(d.id) : 0;
+    const loc = formatDistributorLocation(d);
+    return `
+      <div onclick="openDetailModal('${d.id}')" class="px-3.5 py-3 active:bg-amber-50/70 cursor-pointer transition-colors">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-sm text-stone-900 truncate">${d.name}</span>
+              ${d.instagram ? `<a href="${d.instagram}" target="_blank" onclick="event.stopPropagation()" class="text-rose-600 p-0.5 shrink-0" title="Obrir Instagram">${igSvg}</a>` : ''}
+            </div>
+            <div class="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-[11px] text-stone-500 mt-0.5">
+              <span class="font-semibold text-stone-700">${getCountryFlag(d.country)} ${d.country}</span>
+              ${loc ? `<span class="text-stone-400 truncate max-w-[180px]">· ${loc}</span>` : ''}
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusBadgeClass(d.status)}">
+              ${d.status}
+            </span>
+            ${d.priority === 'Molt alta' ? '<span class="text-[9px] text-rose-700 font-extrabold leading-none">⭐ Màxima</span>' : ''}
+          </div>
+        </div>
+
+        ${d.related_wineries ? `
+          <div class="mt-1.5 text-[11px] text-stone-700 truncate">
+            <span class="font-bold text-rose-900">🍷</span> ${d.related_wineries}
+          </div>
+        ` : (d.sparkling_focus ? `
+          <div class="mt-1.5 text-[11px] text-stone-500 truncate">${d.sparkling_focus}</div>
+        ` : '')}
+
+        <div class="mt-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            ${d.distribution_type ? `<span class="text-[10px] text-stone-400 truncate">${d.distribution_type}</span>` : ''}
+            ${unreadRadar > 0 ? `
+              <button type="button" onclick="event.stopPropagation(); openRadarForDistributor('${d.id}')"
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-extrabold shrink-0">
+                <span>📡</span>
+                <span>${unreadRadar > 1 ? unreadRadar + ' Novetats' : 'Novetat'}</span>
+              </button>
+            ` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+            <button type="button" onclick="openEditDistributorModal('${d.id}')" class="px-2.5 py-1 bg-stone-100 active:bg-stone-200 text-stone-700 font-bold rounded-lg text-[11px]">
+              Editar
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Vista taula clàssica per a Mac / iPad (md+)
+  const desktopRowsHtml = distributors.map(d => {
+    const unreadRadar = typeof getUnreadRadarCountForDistributor === 'function' ? getUnreadRadarCountForDistributor(d.id) : 0;
+    return `
+      <tr onclick="openDetailModal('${d.id}')" class="hover:bg-amber-50/40 cursor-pointer transition-colors">
+        <td class="py-3 px-4 font-bold text-stone-900">
+          <div class="flex items-center gap-1.5">
+            <span>${d.name}</span>
+            ${d.instagram ? `<a href="${d.instagram}" target="_blank" onclick="event.stopPropagation()" class="text-rose-600 hover:text-rose-800">${igSvg}</a>` : ''}
+          </div>
+          <div class="text-[11px] font-normal text-stone-500">${d.distribution_type || ''}</div>
+        </td>
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-1 font-semibold text-stone-800">
+            <span>${getCountryFlag(d.country)}</span>
+            <span>${d.country}</span>
+          </div>
+          <div class="text-[11px] text-stone-400">${formatDistributorLocation(d) || '-'}</div>
+        </td>
+        <td class="py-3 px-4">
+          <div class="flex flex-col gap-1 items-start">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusBadgeClass(d.status)}">
+              ${d.status}
+            </span>
+            ${d.priority === 'Molt alta' ? '<span class="text-[9px] text-rose-700 font-extrabold">⭐ Prioritat Màxima</span>' : ''}
+            ${unreadRadar > 0 ? `
+              <button type="button" onclick="event.stopPropagation(); openRadarForDistributor('${d.id}')"
+                class="mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[10px] font-extrabold transition-colors"
+                title="Veure novetats d'aquest distribuïdor al Radar">
+                <span>📡</span>
+                <span>${unreadRadar > 1 ? unreadRadar + ' Novetats' : 'Novetat'}</span>
+              </button>
+            ` : ''}
+          </div>
+        </td>
+        <td class="py-3 px-4 max-w-xs">
+          ${d.related_wineries ? `<div class="font-medium text-stone-800 truncate text-xs"><span class="font-bold text-rose-900">🍷</span> ${d.related_wineries}</div>` : ''}
+          ${d.sparkling_focus ? `<div class="text-stone-500 truncate text-[11px]">${d.sparkling_focus}</div>` : ''}
+        </td>
+        <td class="py-3 px-4 text-right">
+          <div class="flex items-center justify-end gap-1.5" onclick="event.stopPropagation()">
+            <button type="button" onclick="deleteDistributor('${d.id}')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 rounded-lg transition-all flex items-center justify-center" title="Eliminar distribuïdor">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+            </button>
+            <button type="button" onclick="openEditDistributorModal('${d.id}')" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold rounded-lg text-xs transition-all flex items-center gap-1" title="Editar distribuïdor">
+              <svg class="w-3 h-3 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Editar</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
   container.innerHTML = `
-    <table class="w-full text-left border-collapse text-xs sm:text-sm">
-      <thead>
-        <tr class="bg-stone-50 border-b border-stone-200 text-stone-600 font-bold text-xs uppercase tracking-wider">
-          <th class="py-3.5 px-4">Distribuïdor / Empresa</th>
-          <th class="py-3.5 px-4">País / Àmbit</th>
-          <th class="py-3.5 px-4">Estat & Prioritat</th>
-          <th class="py-3.5 px-4">Cellers a Cartera / Focus</th>
-          <th class="py-3.5 px-4 text-right">Accions</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-stone-100">
-        ${distributors.map(d => {
-          const c = (d.contacts || []).find(c => c.is_primary) || (d.contacts || [])[0] || {};
-          const phone = c.mobile || c.phone || d.phone || '';
-          return `
-            <tr onclick="openDetailModal('${d.id}')" class="hover:bg-amber-50/40 cursor-pointer transition-colors">
-              <td class="py-3 px-4 font-bold text-stone-900">
-                <div class="flex items-center gap-1.5">
-                  <span>${d.name}</span>
-                  ${d.instagram ? `<a href="${d.instagram}" target="_blank" onclick="event.stopPropagation()" class="text-rose-600 hover:text-rose-800"><i data-lucide="instagram" class="w-3.5 h-3.5"></i></a>` : ''}
-                </div>
-                <div class="text-[11px] font-normal text-stone-500">${d.distribution_type || ''}</div>
-              </td>
-              <td class="py-3 px-4">
-                <div class="flex items-center gap-1 font-semibold text-stone-800">
-                  <span>${getCountryFlag(d.country)}</span>
-                  <span>${d.country}</span>
-                </div>
-                <div class="text-[11px] text-stone-400">${formatDistributorLocation(d) || '-'}</div>
-              </td>
-              <td class="py-3 px-4">
-                <div class="flex flex-col gap-1 items-start">
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                    d.status === 'Actiu' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
-                    d.status === 'En negociació' ? 'bg-sky-50 text-sky-800 border-sky-200' :
-                    d.status === 'Potencial' ? 'bg-amber-50 text-amber-900 border-amber-200' : 'bg-stone-100 text-stone-700 border-stone-200'
-                  }">
-                    ${d.status}
-                  </span>
-                  ${d.priority === 'Molt alta' ? '<span class="text-[9px] text-rose-700 font-extrabold">⭐ Prioritat Màxima</span>' : ''}
-                  ${(typeof getUnreadRadarCountForDistributor === 'function' && getUnreadRadarCountForDistributor(d.id) > 0) ? `
-                    <button type="button" onclick="event.stopPropagation(); openRadarForDistributor('${d.id}')"
-                      class="mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[10px] font-extrabold transition-colors"
-                      title="Veure novetats d'aquest distribuïdor al Radar">
-                      <span>📡</span>
-                      <span>${getUnreadRadarCountForDistributor(d.id) > 1 ? getUnreadRadarCountForDistributor(d.id) + ' Novetats' : 'Novetat'}</span>
-                    </button>
-                  ` : ''}
-                </div>
-              </td>
-              <td class="py-3 px-4 max-w-xs">
-                ${d.related_wineries ? `<div class="font-medium text-stone-800 truncate text-xs"><span class="font-bold text-rose-900">🍷</span> ${d.related_wineries}</div>` : ''}
-                ${d.sparkling_focus ? `<div class="text-stone-500 truncate text-[11px]">${d.sparkling_focus}</div>` : ''}
-              </td>
-              <td class="py-3 px-4 text-right">
-                <div class="flex items-center justify-end gap-1.5" onclick="event.stopPropagation()">
-                  <button type="button" onclick="deleteDistributor('${d.id}')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 rounded-lg transition-all flex items-center justify-center" title="Eliminar distribuïdor">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
-                  </button>
-                  <button type="button" onclick="openEditDistributorModal('${d.id}')" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold rounded-lg text-xs transition-all flex items-center gap-1" title="Editar distribuïdor">
-                    <svg class="w-3 h-3 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                    <span>Editar</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join('')}
-      </tbody>
-    </table>
+    <div class="md:hidden divide-y divide-stone-100">
+      ${mobileRowsHtml}
+    </div>
+    <div class="hidden md:block overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-stone-50 border-b border-stone-200 text-stone-600 font-bold text-xs uppercase tracking-wider">
+            <th class="py-3.5 px-4">Distribuïdor / Empresa</th>
+            <th class="py-3.5 px-4">País / Àmbit</th>
+            <th class="py-3.5 px-4">Estat & Prioritat</th>
+            <th class="py-3.5 px-4">Cellers a Cartera / Focus</th>
+            <th class="py-3.5 px-4 text-right">Accions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-100">
+          ${desktopRowsHtml}
+        </tbody>
+      </table>
+    </div>
   `;
 }
 
