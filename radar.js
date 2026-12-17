@@ -310,6 +310,13 @@ async function triggerRadarSync() {
   }
 }
 
+function markRadarReadIfUnread(id) {
+  const item = (radarState.items || []).find(x => String(x.id) === String(id));
+  if (item && !item.llegit) {
+    toggleRadarRead(id, true);
+  }
+}
+
 async function toggleRadarRead(id, nextLlegit) {
   const item = radarState.items.find(x => String(x.id) === String(id));
   if (!item) return;
@@ -683,7 +690,7 @@ function renderRadarSection() {
 
               <div class="flex items-center gap-2 shrink-0">
                 ${item.url_post ? `
-                  <a href="${escRadarHtml(item.url_post)}" target="_blank" rel="noopener noreferrer"
+                  <a href="${escRadarHtml(item.url_post)}" target="_blank" rel="noopener noreferrer" onclick="markRadarReadIfUnread('${escRadarHtml(item.id)}')"
                     class="px-3 py-1.5 bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 text-white text-xs font-bold rounded-xl shadow-2xs flex items-center gap-1.5 transition-all">
                     <span>Obrir a Instagram</span>
                     <span>↗</span>
@@ -736,7 +743,7 @@ function renderRadarSection() {
             ` : ''}
             ${item.url_post ? `
               <div class="mt-2 text-[11px] text-stone-400 truncate">
-                Font: <a href="${escRadarHtml(item.url_post)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-800 font-mono">${escRadarHtml(item.url_post)}</a>
+                Font: <a href="${escRadarHtml(item.url_post)}" target="_blank" rel="noopener noreferrer" onclick="markRadarReadIfUnread('${escRadarHtml(item.id)}')" class="underline hover:text-amber-800 font-mono">${escRadarHtml(item.url_post)}</a>
               </div>
             ` : ''}
           </article>
@@ -942,7 +949,7 @@ function renderRadarReelsOverlay() {
             </button>
 
             ${item.url_post ? `
-              <a href="${escRadarHtml(item.url_post)}" target="_blank" rel="noopener noreferrer"
+              <a href="${escRadarHtml(item.url_post)}" target="_blank" rel="noopener noreferrer" onclick="markRadarReadIfUnread('${escRadarHtml(item.id)}')"
                 class="flex flex-col items-center gap-1 group">
                 <span class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 border border-white/25 flex items-center justify-center text-lg shadow-lg transition-transform active:scale-90">
                   ↗
