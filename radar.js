@@ -131,7 +131,7 @@ function updateRadarBadges(countOverride) {
     const el = document.getElementById(id);
     if (!el) return;
     if (totalUnread > 0) {
-      el.textContent = totalUnread > 99 ? '99+' : String(totalUnread);
+      el.textContent = String(totalUnread);
       el.classList.remove('hidden');
     } else {
       el.classList.add('hidden');
