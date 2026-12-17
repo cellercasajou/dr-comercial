@@ -44,7 +44,7 @@
   <!-- Leaflet (mapa interactiu, gratuït, sense API key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="map.css?v=115">
+  <link rel="stylesheet" href="map.css?v=116">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
@@ -118,7 +118,7 @@
 
   <!-- Top Navigation Bar (Optimitzat per a PC, iPad i iPhone - Sense desbordaments) -->
   <header class="bg-stone-900 text-white sticky top-0 z-30 shadow-md border-b border-stone-800 safe-top">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4 overflow-hidden">
+    <div class="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4 overflow-hidden">
       
       <!-- Brand & Title (Compacte a mòbil, complet a tauleta i escriptori) -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
@@ -140,7 +140,7 @@
       </div>
 
       <!-- Navegació Principal: Directori vs Radar de Notícies -->
-      <div class="flex items-center bg-stone-800/90 p-1 rounded-xl border border-stone-700/80 shrink-0">
+      <div class="flex items-center bg-stone-800/90 p-1 rounded-xl border border-stone-700/80 shrink-0 mx-auto lg:mx-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
         <button id="nav-sec-directori" type="button" onclick="switchMainSection('directori')"
           class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-700 text-white shadow-xs transition-all flex items-center gap-1.5">
           <span>📋</span>
@@ -155,7 +155,7 @@
       </div>
 
       <!-- Cloud Sync & Main Actions (Disseny responsive fluid per PC, iPad i iPhone) -->
-      <div class="flex items-center gap-1 sm:gap-2 lg:gap-2.5 shrink-0 ml-auto">
+      <div class="flex items-center gap-1 sm:gap-2 lg:gap-2.5 shrink-0">
         <!-- Sincronització Firebase 100% interna (invisible a la interfície) -->
         <div id="sync-status-badge" class="hidden"></div>
 
@@ -1341,10 +1341,10 @@ const firebaseConfig = {
   </nav>
 
   <!-- Scripts -->
-  <script src="data.js?v=115"></script>
-  <script src="map.js?v=115"></script>
-  <script src="radar.js?v=115"></script>
-  <script src="scanner.js?v=115"></script>
-  <script src="app.js?v=115"></script>
+  <script src="data.js?v=116"></script>
+  <script src="map.js?v=116"></script>
+  <script src="radar.js?v=116"></script>
+  <script src="scanner.js?v=116"></script>
+  <script src="app.js?v=116"></script>
 </body>
 </html>
