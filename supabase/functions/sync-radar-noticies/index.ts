@@ -146,7 +146,7 @@ ${caption.slice(0, 1800)}
 ---
 
 EXCLUSIONS OBLIGATÒRIES — Retorna SEMPRE {"rellevant": false} si el post és:
-- Un sopar maridatge, dinar maridatge, menú maridatge, "wine dinner" o proposta de maridatge gastronòmic (NO importar maridatges).
+- Qualsevol contingut de GASTRONOMIA o menjar: sopars/dinars maridatge, wine dinners, plats, receptes, menús, xefs, cuina, recomanacions de menjar o restaurants centrats en gastronomia (NO importar res de gastronomia).
 - Un esdeveniment, tast, fira o visita JA PASSAT (data anterior a avui ${new Date().toISOString().split('T')[0]}, o un post resum/agraïment en passat tipus "Gràcies per venir", "Quin gran tast vam fer", "Recap de la fira"). Només accepta esdeveniments FUTURS o en curs.
 - Un post sense contingut útil (només emojis, "Bon cap de setmana", o un avís d'horari de botiga).
 
@@ -154,14 +154,14 @@ Si NO entra en cap exclusió anterior, classifica el post com a rellevant (relle
 1. "viatge_espanya": Viatja properament o és ara a Catalunya, Penedès, Barcelona o Espanya, o assistirà a fires com Barcelona Wine Week, ProWein o RAW WINE.
 2. "nou_celler": Incorpora un nou celler/productor al catàleg, o destaca vins escumosos (Corpinnat, Cava, Champagne de vigneron, Ancestral), vins naturals o de terrer.
 3. "esdeveniment": Organitza o participarà properament (DATA FUTURA >= ${new Date().toISOString().split('T')[0]}) en un tast professional (portfolio tasting) o fira local de vins (MAI maridatges ni esdeveniments passats).
-4. "actualitat": Qualsevol altra notícia o activitat comercial interessant del distribuïdor (vins o anyades que recomanen o destaquen, restaurants/bars/botigues on col·loquen els seus vins, premis o mencions de premsa, canvis d'equip, noves obertures, campanyes o tendències de mercat).
+4. "actualitat": Qualsevol altra notícia o activitat comercial interessant del distribuïdor (vins o anyades que recomanen o destaquen, noves botigues o canals de distribució, premis o mencions de premsa, canvis d'equip, noves obertures, campanyes o tendències de mercat).
 
 Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquest esquema exacte:
 {
   "rellevant": boolean,
   "categoria": "viatge_espanya" | "nou_celler" | "esdeveniment" | "actualitat",
   "resum_ia": "Titular ultra-breu en català (MÀXIM 1 frase curta de 8-18 paraules). PROHIBIT començar per 'El distribuïdor', 'L\'importador', 'L\'empresa' ni repetir el nom del distribuïdor (ja apareix en gran a la capçalera). Ves directe al gra.",
-  "incis_casajou": "OPCIONAL (deixa-ho buit '' si no hi ha cap angle especial). Només si el post representa una oportunitat concreta o encaix real per a Celler Casajou (ex: viatgen al Penedès/Catalunya, busquen escumosos de terrer/llarga criança/ecològics, fan un tast on enviar mostres, treballen amb restaurants del perfil de Casajou), escriu 1 frase molt curta (8-16 paraules) amb la recomanació comercial concreta."
+  "incis_casajou": "OPCIONAL (deixa-ho buit '' si no hi ha cap angle especial). Només si el post representa una oportunitat concreta o encaix real per a Celler Casajou (ex: viatgen al Penedès/Catalunya, busquen escumosos de terrer/llarga criança/ecològics, fan un tast on enviar mostres), escriu 1 frase molt curta (8-16 paraules) amb la recomanació comercial concreta."
 }`;
 
   const payload = JSON.stringify({
