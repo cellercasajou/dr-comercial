@@ -123,6 +123,7 @@ async function classifyPostWithGemini(
   distributor: DistributorRow,
   caption: string,
   geminiKey: string,
+  publishedIso?: string,
 ): Promise<GeminiClassification> {
   const primaryModel = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
   const candidateModels = Array.from(new Set([
@@ -136,19 +137,24 @@ async function classifyPostWithGemini(
   const prompt = `Ets l'assistent comercial de Celler Casajou (celler familiar del Penedès especialitzat en vins escumosos artesanals de terrer, llarga criança, ecològics i de mínima intervenció).
 Analitza el següent text (caption) d'una publicació d'Instagram d'un importador/distribuïdor de vins i resumeix-ne la informació útil per conèixer l'activitat, l'estil, els clients i les novetats d'aquest distribuïdor.
 
+Data d'avui: ${new Date().toISOString().split('T')[0]}
+Data de publicació del post: ${(publishedIso || '').split('T')[0] || 'desconeguda'}
 Importador: ${distributor.name} (${distributor.city ? distributor.city + ', ' : ''}${distributor.country})
 Text del post:
 ---
 ${caption.slice(0, 1800)}
 ---
 
-Classifica el post com a rellevant (rellevant: true) en UNA d'aquestes 4 categories sempre que aporti informació útil sobre el distribuïdor o el seu mercat:
-1. "viatge_espanya": Viatja o és a Catalunya, Penedès, Barcelona o Espanya, visita cellers espanyols o assisteix a fires com Barcelona Wine Week, ProWein o RAW WINE.
-2. "nou_celler": Incorpora un nou celler/productor al catàleg, o destaca vins escumosos (Corpinnat, Cava, Champagne de vigneron, Ancestral), vins naturals o de terrer.
-3. "esdeveniment": Organitza o participa en un tast professional (portfolio tasting), fira local de vins, sopar maridatge destacat o aniversari.
-4. "actualitat": Qualsevol altra notícia o activitat comercial interessant del distribuïdor (vins o anyades que recomanen o destaquen, restaurants/bars/botigues on col·loquen els seus vins, visites a altres regions vinícoles, premis o mencions de premsa, canvis d'equip, noves obertures, campanyes o tendències de mercat).
+EXCLUSIONS OBLIGATÒRIES — Retorna SEMPRE {"rellevant": false} si el post és:
+- Un sopar maridatge, dinar maridatge, menú maridatge, "wine dinner" o proposta de maridatge gastronòmic (NO importar maridatges).
+- Un esdeveniment, tast, fira o visita JA PASSAT (data anterior a avui ${new Date().toISOString().split('T')[0]}, o un post resum/agraïment en passat tipus "Gràcies per venir", "Quin gran tast vam fer", "Recap de la fira"). Només accepta esdeveniments FUTURS o en curs.
+- Un post sense contingut útil (només emojis, "Bon cap de setmana", o un avís d'horari de botiga).
 
-Només retorna {"rellevant": false} si el post és completament buit de contingut (ex: només emojis, "Bon cap de setmana", o un avís d'horari de botiga sense res més).
+Si NO entra en cap exclusió anterior, classifica el post com a rellevant (rellevant: true) en UNA d'aquestes 4 categories:
+1. "viatge_espanya": Viatja properament o és ara a Catalunya, Penedès, Barcelona o Espanya, o assistirà a fires com Barcelona Wine Week, ProWein o RAW WINE.
+2. "nou_celler": Incorpora un nou celler/productor al catàleg, o destaca vins escumosos (Corpinnat, Cava, Champagne de vigneron, Ancestral), vins naturals o de terrer.
+3. "esdeveniment": Organitza o participarà properament (DATA FUTURA >= ${new Date().toISOString().split('T')[0]}) en un tast professional (portfolio tasting) o fira local de vins (MAI maridatges ni esdeveniments passats).
+4. "actualitat": Qualsevol altra notícia o activitat comercial interessant del distribuïdor (vins o anyades que recomanen o destaquen, restaurants/bars/botigues on col·loquen els seus vins, premis o mencions de premsa, canvis d'equip, noves obertures, campanyes o tendències de mercat).
 
 Retorna EXCLUSIVAMENT un objecte JSON vàlid amb aquest esquema exacte:
 {
@@ -409,7 +415,7 @@ Deno.serve(async (req: Request) => {
           const dist = handleToDist.get(post.owner);
           if (!dist) return null;
           try {
-            const result = await classifyPostWithGemini(dist, post.caption, geminiKey);
+            const result = await classifyPostWithGemini(dist, post.caption, geminiKey, post.data_publicacio);
             if (result.rellevant && result.categoria && result.resum_ia) {
               return {
                 distribuidor_id: dist.id,
