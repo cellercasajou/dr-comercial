@@ -74,7 +74,7 @@ function findLocalDistributorMatch(extracted) {
 
     if (targetEmail && Array.isArray(d.contacts)) {
       const hasMail = d.contacts.some(c => (c.email || '').trim().toLowerCase() === targetEmail);
-      if (hasMail) return { dist: d, reason: `Email (${targetEmail})` };
+      if (hasMail) return { dist: d, reason: `Correu (${targetEmail})` };
     }
 
     const dRaw = (d.name || '').trim().toLowerCase();
@@ -542,7 +542,7 @@ function renderScannerModalBody() {
             <input id="scan-f-website" type="text" value="${escScanHtml(ex.website)}" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl font-mono text-[11px]">
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-stone-600 mb-0.5">Email</label>
+            <label class="block text-[11px] font-bold text-stone-600 mb-0.5">Correu electrònic</label>
             <input id="scan-f-email" type="text" value="${escScanHtml(ex.email)}" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl">
           </div>
           <div>

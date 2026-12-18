@@ -378,7 +378,7 @@ function saveSupabaseConfigFromSettingsModal() {
   const url = (urlInp ? urlInp.value : '').trim().replace(/\/+$/, '');
   const key = (keyInp ? keyInp.value : '').trim();
   if (!url || !key) {
-    showToast("Introdueix tant la Project URL com l'Anon Key de Supabase.", 'error');
+    showToast("Introdueix tant la URL del projecte com la clau pública de Supabase.", 'error');
     return;
   }
   try {
@@ -2334,7 +2334,7 @@ function renderDetailModal() {
             ${emailAddr ? `
               <a href="mailto:${emailAddr}" 
                  class="px-3 py-2 bg-stone-900 hover:bg-black text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-2xs transition-all active:scale-95">
-                <i data-lucide="mail" class="w-3.5 h-3.5 text-amber-300"></i> Email
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-amber-300"></i> Correu
               </a>
             ` : ''}
           </div>
@@ -2510,7 +2510,7 @@ function renderDetailModal() {
                   ` : ''}
                   ${c.email ? `
                     <a href="mailto:${c.email}" class="px-3 py-1.5 bg-stone-900 hover:bg-black text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-2xs transition-colors">
-                      <i data-lucide="mail" class="w-3.5 h-3.5"></i> Email
+                      <i data-lucide="mail" class="w-3.5 h-3.5"></i> Correu
                     </a>
                   ` : ''}
                 </div>

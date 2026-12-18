@@ -295,9 +295,9 @@ async function triggerRadarSync() {
     if (radarState.cancelSync) {
       showToast(`Escaneig aturat: ${totalScanned} comptes revisats · ${totalCreated} noves alertes.`, 'info');
     } else if (totalCreated > 0) {
-      showToast(`Escaneig complet! ${totalCreated} noves alertes detectades en ${totalScanned} comptes (${totalChecked} posts analitzats).`, 'success');
+      showToast(`Escaneig complet! ${totalCreated} noves alertes detectades en ${totalScanned} comptes (${totalChecked} publicacions analitzades).`, 'success');
     } else {
-      showToast(`Escaneig complet: ${totalScanned} comptes revisats (${totalChecked} posts analitzats), cap novetat rellevant nova${batchErrors ? ` (${batchErrors} lots amb error)` : ''}.`, 'success');
+      showToast(`Escaneig complet: ${totalScanned} comptes revisats (${totalChecked} publicacions analitzades), cap novetat rellevant nova${batchErrors ? ` (${batchErrors} lots amb error)` : ''}.`, 'success');
     }
   } catch (err) {
     console.error('Error sincronitzant Radar:', err);
@@ -732,7 +732,7 @@ function renderRadarSection() {
               <div class="mt-2.5">
                 <button type="button" onclick="toggleRadarCaption('${escRadarHtml(item.id)}')"
                   class="text-[11px] font-bold text-stone-500 hover:text-amber-800 transition-colors">
-                  ${isExpanded ? '▾ Amagar text original del post' : '▸ Veure text original del post (caption)'}
+                  ${isExpanded ? '▾ Amagar text original de la publicació' : '▸ Veure text original de la publicació'}
                 </button>
                 ${isExpanded ? `
                   <div class="mt-2 p-3 bg-white rounded-xl border border-stone-200 text-xs text-stone-600 whitespace-pre-line leading-relaxed">
